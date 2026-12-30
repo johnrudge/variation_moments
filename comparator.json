@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VariationMoments.variation_eq",
+    "VariationMoments.variation_coefficients",
+    "VariationMoments.variation_finite_iff",
+    "VariationMoments.mellin_principal_parts",
+    "VariationMoments.mdim_reciprocal",
+    "VariationMoments.mdim_pi_pow_reciprocal",
+    "VariationMoments.level_pi_pow_zeta_three_pow",
+    "VariationMoments.mdim_pi_pow_zeta_three_pow_reciprocal",
+    "VariationMoments.mdim_binomial",
+    "VariationMoments.exists_continuation_set",
+    "VariationMoments.branch_representation",
+    "VariationMoments.rational_of_reducible",
+    "VariationMoments.branch_representation_gen",
+    "VariationMoments.rational_of_reducible_gen",
+    "VariationMoments.separation_from_diagonals",
+    "VariationMoments.transcendence_over_diagonals"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
