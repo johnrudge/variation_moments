@@ -1,5 +1,7 @@
-import SemialgMoments.Families.LiftAssemble
-import SemialgMoments.Families.LiftFinal
+module
+
+public import SemialgMoments.Families.LiftAssemble
+public import SemialgMoments.Families.LiftFinal
 
 /-!
 # Lemma lift, unconditionally
@@ -11,6 +13,8 @@ integral closure (KEY, CoreKey), the splitting idempotent (CoreIdem/CoreFlat/Cor
 faithfully flat descent (FlatDesc, LiftMid2).
 -/
 
+@[expose] public section
+
 namespace SemialgMoments.ArithVar.VarN.LiftLit
 
 /-- **Lemma lift** (variation.tex), as stated. -/
@@ -18,3 +22,5 @@ theorem statement : Statement :=
   statement_of_hyp5a (fun p => SemialgMoments.Families.LiftFun.hyp5aP_all p)
 
 end SemialgMoments.ArithVar.VarN.LiftLit
+
+end

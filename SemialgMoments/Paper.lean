@@ -18,6 +18,7 @@ public import SemialgMoments.Families.GapTaylor
 public import SemialgMoments.Families.Growth2
 public import SemialgMoments.Families.LatticeLit
 public import SemialgMoments.Families.LemmaCauchy
+public import SemialgMoments.Families.LiftDone
 public import SemialgMoments.Families.MGAny
 public import SemialgMoments.Families.MGLit
 public import SemialgMoments.Families.MellinLit
@@ -51,6 +52,7 @@ public import SemialgMoments.New.ArithVarVar
 public import SemialgMoments.New.BinomDim
 public import SemialgMoments.New.HodgeLevel
 public import SemialgMoments.New.LevelProducts
+public import SemialgMoments.New.LogField
 public import SemialgMoments.New.MZVLevel
 public import SemialgMoments.New.MassHypCor
 public import SemialgMoments.New.PeriodLevel
@@ -73,10 +75,6 @@ of the paper lists the places where a formal statement differs in form from the 
 
 The headline theorems are restated with self-contained definitions in `Challenge.lean` and proved
 in `Solution.lean`.
-
-Lemma 8.1 (Lemma lift) is `SemialgMoments.ArithVar.VarN.LiftLit.statement`, in
-`SemialgMoments/Families/LiftDone.lean`, which is built with the library. That file is not a
-`module`, so it is not imported here.
 -/
 
 @[expose] public section
@@ -174,6 +172,7 @@ alias cor_7_2_zeta_three_pow := SemialgMoments.MZV.zeta_three_pow_not_mem_saSpan
 
 /-! ## Sections 8 and 9 -/
 
+alias lem_8_1 := SemialgMoments.ArithVar.VarN.LiftLit.statement
 alias lem_8_2 := SemialgMoments.ArithVar.VarN.RayTop.Sing.pairing_path
 alias lem_8_2_sing := SemialgMoments.ArithVar.VarN.RayTop.Sing.pairing_sing
 alias prop_8_3 := SemialgMoments.ArithVar.VarN.RayTop.Sing.continuation_path
@@ -206,6 +205,13 @@ alias thm_10_7_any := SemialgMoments.ThmE.Analytic.thmD_any_gen
 alias thm_10_7_reducible_any := SemialgMoments.ThmE.Analytic.cor_reducible_any_gen
 alias lem_10_6_ring := SemialgMoments.HankelCongr.eventualLinRec_of_congr_ring
 alias lem_10_5_k := SemialgMoments.ThmE.Analytic.descent_coeff_k
+
+/-- Proposition 10.9: `ℚ̄(log α) ∩ π𝒫 = {0}` for real algebraic `α > 0`, `α ≠ 1`. -/
+alias prop_10_9 := SemialgMoments.LogField.logField_inter_piP
+/-- Proposition 10.9: sequences in `ℚ̄(log α)` satisfy the hypothesis of Theorem D′. -/
+alias prop_10_9_piFree := SemialgMoments.LogField.piFree_of_mem_logField
+/-- The example after Proposition 10.9: `M_m = log 2/(m+1)`. -/
+alias prop_10_9_log_two := SemialgMoments.LogField.piFree_log_two
 
 /-! ## Section 11 -/
 

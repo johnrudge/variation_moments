@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+module
+
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-!
 # Flatness descends along a faithfully flat extension
 
 If `T` is flat over `R` and faithfully flat over an `R`-algebra `S`, then `S` is flat over `R`.
 -/
+
+@[expose] public section
 
 open TensorProduct
 
@@ -28,3 +32,5 @@ theorem flat {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S
     Module.Flat.lTensor_preserves_injective_linearMap (M := T) f hf
 
 end FlatDesc
+
+end

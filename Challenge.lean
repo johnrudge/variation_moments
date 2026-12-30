@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
-# Monodromy, integration variables and diagonals of moment series
+# How many variables does a moment integral need?
 
 The headline theorems of the paper in `paper/`, with the definitions needed to state them. Only
 Mathlib is used.
@@ -17,7 +17,7 @@ Mathlib is used.
 Semialgebraic sets and functions are taken over the field of real algebraic numbers
 `algebraicClosure ℚ ℝ`, and `ℚ̄ = algebraicClosure ℚ ℂ`. Integrals are Mathlib's Bochner integrals
 for Lebesgue measure on `Fin n → ℝ`. The paper integrates over cubes `[0,1]^p`; integrals over `ℝ^p`
-give the same class of sequences (paper, Section 1), and are used here.
+give the same class of sequences (paper, Section 2.1), and are used here.
 -/
 
 open MeasureTheory Filter Topology
@@ -313,7 +313,7 @@ theorem mdim_binomial (r k : ℕ) (hk : 1 ≤ k) :
         (if r < k then ⊤ else (r : ℕ∞)) := by
   sorry
 
-/-- **Proposition continuation** (the hypotheses of Theorem D can be met): for every presentation,
+/-- **Proposition continuation** (the continuation data in Theorem D exist): for every presentation,
 the generating function converges on a disc `‖t‖ < ρ`, and there are a finite set `S` of algebraic
 numbers containing `0` and `0 < τ < ρ` with `(0, τ] ∩ S = ∅` such that the germ of `G` at `τ`
 continues along every path in `ℂ ∖ S`. -/

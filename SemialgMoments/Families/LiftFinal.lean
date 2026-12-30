@@ -1,13 +1,15 @@
-import SemialgMoments.Families.LiftHyp
-import SemialgMoments.Families.LiftMid2
-import SemialgMoments.Families.ShiftPS
-import SemialgMoments.Families.TaylorAn
-import SemialgMoments.Families.PowerNormal
-import SemialgMoments.Families.LiftNorm2
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+module
+
+public import SemialgMoments.Families.LiftHyp
+public import SemialgMoments.Families.LiftMid2
+public import SemialgMoments.Families.ShiftPS
+public import SemialgMoments.Families.TaylorAn
+public import SemialgMoments.Families.PowerNormal
+public import SemialgMoments.Families.LiftNorm2
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 /-!
 # Lemma lift, step 5a: local Artin–Mazur, proved
@@ -17,6 +19,8 @@ point `x ∈ Ω`, the Taylor map `A → ℂ⟦Z⟧` and the shifted embedding `k
 satisfy the hypotheses of `LiftMid2.isEtaleAt` (KEY: flatness via the trace dual, unramifiedness
 via derivations), with `B` the integral closure of `k[X]` in `Frac A`.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 
@@ -210,3 +214,5 @@ theorem hyp5aP_all (p : ℕ) : Hyp5aP k p :=
   fun _ hΩ A hc han hft hic halg x => etaleAtEval_all hΩ A hc han hft hic halg x
 
 end SemialgMoments.Families.LiftFun
+
+end

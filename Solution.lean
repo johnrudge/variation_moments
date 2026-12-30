@@ -23,7 +23,7 @@ public import SemialgMoments.Families.ContinuationPath
 public import SemialgMoments.Families.ThmCAtom
 
 /-!
-# Monodromy, integration variables and diagonals of moment series: proved solution
+# How many variables does a moment integral need?: proved solution
 
 The definitions and statements are those of `Challenge.lean`, word for word. Comparator checks that
 they agree and that only the permitted axioms are used. The section *Comparison* identifies the
@@ -34,7 +34,7 @@ The headline theorems of the paper in `paper/`, with the definitions needed to s
 Semialgebraic sets and functions are taken over the field of real algebraic numbers
 `algebraicClosure ℚ ℝ`, and `ℚ̄ = algebraicClosure ℚ ℂ`. Integrals are Mathlib's Bochner integrals
 for Lebesgue measure on `Fin n → ℝ`. The paper integrates over cubes `[0,1]^p`; integrals over `ℝ^p`
-give the same class of sequences (paper, Section 1), and are used here.
+give the same class of sequences (paper, Section 2.1), and are used here.
 -/
 
 open MeasureTheory Filter Topology
@@ -546,7 +546,7 @@ theorem mdim_binomial (r k : ℕ) (hk : 1 ≤ k) :
   · exact ⟨SemialgMoments.binom_mdim_eq_uncond hk (not_lt.1 hrk),
       SemialgMoments.catalan_mdim_eq_uncond hk (not_lt.1 hrk)⟩
 
-/-- **Proposition continuation** (the hypotheses of Theorem D can be met): for every presentation,
+/-- **Proposition continuation** (the continuation data in Theorem D exist): for every presentation,
 the generating function converges on a disc `‖t‖ < ρ`, and there are a finite set `S` of algebraic
 numbers containing `0` and `0 < τ < ρ` with `(0, τ] ∩ S = ∅` such that the germ of `G` at `τ`
 continues along every path in `ℂ ∖ S`. -/

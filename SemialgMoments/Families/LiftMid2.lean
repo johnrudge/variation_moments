@@ -1,6 +1,8 @@
-import SemialgMoments.Families.LiftMid
-import SemialgMoments.Families.CoreDer
-import Mathlib.RingTheory.Kaehler.Basic
+module
+
+public import SemialgMoments.Families.LiftMid
+public import SemialgMoments.Families.CoreDer
+public import Mathlib.RingTheory.Kaehler.Basic
 
 /-!
 # The middle step at an arbitrary point
@@ -9,6 +11,8 @@ import Mathlib.RingTheory.Kaehler.Basic
 vanish through the splitting idempotent `e`, then faithfully flat descent of `Ω`).  No condition
 `𝔪_T = n T` is needed, so this applies at every evaluation point.
 -/
+
+@[expose] public section
 
 open Algebra Module IsLocalRing TensorProduct
 
@@ -149,3 +153,5 @@ theorem isEtaleAt [Algebra.FinitePresentation R A]
   exact LocEtale.isEtaleAt q
 
 end LiftMid2
+
+end

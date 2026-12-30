@@ -1,4 +1,4 @@
-Integration variables, monodromy and powers of pi in moment sequences: formalization
+How many variables does a moment integral need? (formalization)
 
 This repository contains files derived from the OpenAI mathematics repository
 (https://github.com/openai/math, directory lean/OAI/, commit

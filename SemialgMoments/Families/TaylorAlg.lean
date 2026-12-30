@@ -1,6 +1,9 @@
-import Mathlib.RingTheory.MvPowerSeries.Derivative
-import Mathlib.GroupTheory.Submonoid.Centralizer
-import Mathlib.Data.Finsupp.Weight
+module
+
+public import Mathlib.RingTheory.MvPowerSeries.Derivative
+public import Mathlib.GroupTheory.Submonoid.Centralizer
+public import Mathlib.Data.Finsupp.Weight
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # The formal Taylor map of commuting derivations
@@ -10,6 +13,8 @@ hom `ev : S → F` into a field of characteristic zero. Then
 `τ f = Σ_m ev(∂^m f) / m! · Z^m` is a ring hom `S → F⟦Z⟧` with `∂/∂Z_i ∘ τ = τ ∘ d i` and
 constant term `ev`.
 -/
+
+@[expose] public section
 
 open MvPowerSeries
 
@@ -171,3 +176,5 @@ noncomputable def tauHom : S →+* MvPowerSeries σ F where
 end tau
 
 end TaylorAlg
+
+end

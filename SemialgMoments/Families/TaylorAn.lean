@@ -1,6 +1,8 @@
-import SemialgMoments.Families.AnDeriv
-import SemialgMoments.Families.TaylorAlg
-import SemialgMoments.Families.LiftBuild
+module
+
+public import SemialgMoments.Families.AnDeriv
+public import SemialgMoments.Families.TaylorAlg
+public import SemialgMoments.Families.LiftBuild
 
 /-!
 # The Taylor ring hom `anC Ω → ℂ⟦Z⟧` at a point
@@ -8,6 +10,8 @@ import SemialgMoments.Families.LiftBuild
 `taylor hΩ x : anC Ω →+* ℂ⟦Z⟧` sends `f` to its Taylor series at `x`: constant term `f x`,
 constants to constants and the coordinate `z_i` to `x_i + Z_i`.
 -/
+
+@[expose] public section
 
 open MvPowerSeries
 
@@ -82,3 +86,5 @@ theorem taylor_coord (x : Ω) (i : Fin p) :
     · simp [Pi.single_apply, h, Ne.symm h]
 
 end SemialgMoments.Families.LiftFun
+
+end

@@ -1,6 +1,8 @@
-import SemialgMoments.Families.LiftFun
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import SemialgMoments.Families.LiftFun
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Partial derivatives on `anC Ω`
@@ -9,6 +11,8 @@ For open `Ω`, `pd hΩ v : anC Ω →+ anC Ω` is the directional derivative alo
 any analytic extension. It satisfies the Leibniz rule and directional derivatives commute
 (symmetry of second derivatives).
 -/
+
+@[expose] public section
 
 open Set Filter Topology ContDiff
 
@@ -82,3 +86,5 @@ theorem pd_comm (hΩ : IsOpen Ω) (v w : Fin p → ℝ) (h : anC Ω) :
   exact ((extF_an h y y.2).contDiffAt (n := ω)).isSymmSndFDerivAt_of_omega v w
 
 end SemialgMoments.Families.LiftFun
+
+end

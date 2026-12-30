@@ -8,7 +8,9 @@ This repository contains three kinds of code that are not original to it:
 
 All of the OpenAI code comes from <https://github.com/openai/math>, directory `lean/OAI/`, commit
 `0a7d702ba75db81ba09de7600adeefcd637588c1`, under the Apache License 2.0 (`LICENSE`,
-`vendor/LICENSE`). The rest of `SemialgMoments/` is original to this project.
+`vendor/LICENSE`). The rest of `SemialgMoments/` is not vendored: it was
+written for this project or for the companion project `mass_moments` by the same author, and some of
+it adapts proofs of `Problem26/` and of the OpenAI library.
 
 ## `OAI/` and `Problem26/`
 
@@ -80,8 +82,8 @@ repository's `lean/LICENSE`. Copyright for those files remains with their origin
   * `etTowerX`, `ETZX`, `ETX`, `etTower`, `ETZ` and `ET` in `Deep/Et/Adic` are `@[reducible] def`
     instead of `abbrev`.
 
-Module paths and declaration names are unchanged. `SemialgMoments/`, `Challenge.lean`
-and `Solution.lean` are original work of this project.
+Module paths and declaration names are unchanged. `Challenge.lean` and
+`Solution.lean` are original work of this project.
 
 ## `SemialgMoments/OAIExt/`
 
@@ -120,7 +122,7 @@ coefficients with multiple zeta values (`Hoffman.Realization.assembled`).
 
 **The vendored files are modified** (Apache-2.0 §4(b)):
 
-* **Module selection.** 101 modules: the 95 upstream modules that contain a declaration in the
+* **Module selection.** 99 modules: the 93 upstream modules that contain a declaration in the
   dependency closure of the results of `MZVLevel.lean` and are in neither `cube_moments` nor
   `OAIExt`, plus 6 *restoration* modules (`…/Restored.lean`, below). Five further needed modules
   and two restorations are taken from `OAIExt`, which holds the same upstream sources.
@@ -132,7 +134,7 @@ coefficients with multiple zeta values (`Hoffman.Realization.assembled`).
   here. For each, `OAIVendor.X.Restored` holds the upstream file with every declaration removed that
   is still present (and not private) in the pruned copy, and `public import`s the pruned copy. So
   nothing is declared twice and `cube_moments` is untouched; its build is reused.
-* **Declaration trimming.** In the 95 copied modules, declarations that depend on modules not
+* **Declaration trimming.** In the 93 copied modules, declarations that depend on modules not
   included are deleted, together with `variable`/`open`/`include`/`attribute` lines (or binder
   groups within them) that mention deleted declarations. Every remaining declaration is unchanged.
 * **Import rewriting.** Imports of omitted modules are replaced by their nearest included

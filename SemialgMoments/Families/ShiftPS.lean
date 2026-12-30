@@ -1,9 +1,11 @@
-import SemialgMoments.Families.PSFlat
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.RingTheory.RingHom.Flat
-import Mathlib.RingTheory.Ideal.UFD
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+module
+
+public import SemialgMoments.Families.PSFlat
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-!
 # The shifted embedding `k[X] → ℂ⟦Z⟧`, `X ↦ a + Z`
@@ -11,6 +13,8 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 * `ShiftPS.maximalIdeal_eq`: the maximal ideal of `F⟦Z⟧` (char 0, finitely many variables) is
   `(Z₁, …, Z_p)`.
 -/
+
+@[expose] public section
 
 open MvPowerSeries
 
@@ -245,3 +249,5 @@ theorem maximalIdeal_eq_map (a : σ → k) :
 end hyps
 
 end ShiftPS
+
+end

@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.Smooth.Fiber
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.Flat.Localization
+module
+
+public import Mathlib.RingTheory.Smooth.Fiber
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # Étale at a prime from local flatness and unramifiedness
@@ -9,6 +11,8 @@ A finitely presented `R`-algebra `S` that is unramified at a prime `q`, and whos
 `S_q` is flat over `R`, is étale at `q`.  (Mathlib's `IsEtaleAt.of_isUnramifiedAt_of_flat`
 assumes global flatness.)
 -/
+
+@[expose] public section
 
 open TensorProduct IsLocalRing
 
@@ -61,3 +65,5 @@ theorem isEtaleAt {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
   exact Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
 
 end LocEtale
+
+end

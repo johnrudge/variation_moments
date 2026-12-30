@@ -13,7 +13,7 @@ coefficients with multiple zeta values (`Hoffman.Realization.assembled`).
 
 **The vendored files are modified** (Apache-2.0 §4(b)):
 
-* **Module selection.** 101 modules: the 95 upstream modules that contain a declaration in the
+* **Module selection.** 99 modules: the 93 upstream modules that contain a declaration in the
   dependency closure of the results of `MZVLevel.lean` and are in neither `cube_moments` nor
   `OAIExt`, plus 6 *restoration* modules (`…/Restored.lean`, below). Five further needed modules
   and two restorations are taken from `OAIExt`, which holds the same upstream sources.
@@ -25,7 +25,7 @@ coefficients with multiple zeta values (`Hoffman.Realization.assembled`).
   here. For each, `OAIVendor.X.Restored` holds the upstream file with every declaration removed that
   is still present (and not private) in the pruned copy, and `public import`s the pruned copy. So
   nothing is declared twice and `cube_moments` is untouched; its build is reused.
-* **Declaration trimming.** In the 95 copied modules, declarations that depend on modules not
+* **Declaration trimming.** In the 93 copied modules, declarations that depend on modules not
   included are deleted, together with `variable`/`open`/`include`/`attribute` lines (or binder
   groups within them) that mention deleted declarations. Every remaining declaration is unchanged.
 * **Import rewriting.** Imports of omitted modules are replaced by their nearest included
@@ -34,8 +34,8 @@ coefficients with multiple zeta values (`Hoffman.Realization.assembled`).
 No toolchain port was needed: the files compile unchanged under Lean `v4.35.0-rc2` /
 Mathlib `0653561`.
 
-`tools/oaivendor/` regenerates this directory byte for byte (`python3 -I tools/oaivendor/gen.py
-vendor`); its `README.md` describes how the inputs were computed.
+The selection and trimming were done by a script (declaration closure followed by trimming), which
+is not part of this repository.
 
 ## `OAIVendor.RectU`: rectilinearisation and Stokes with real parameters
 

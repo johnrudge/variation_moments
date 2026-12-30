@@ -1,4 +1,6 @@
-import SemialgMoments.Families.CoreFlat
+module
+
+public import SemialgMoments.Families.CoreFlat
 
 /-!
 # Derivations vanish through a splitting idempotent
@@ -7,6 +9,8 @@ import SemialgMoments.Families.CoreFlat
 every `R`-derivation `D : B → M` into a `T`-module (with `B` acting through `ψ`) vanishes.
 Hence `B → T` is unramified.
 -/
+
+@[expose] public section
 
 open TensorProduct
 
@@ -44,3 +48,5 @@ theorem der_zero (ψ : B →ₐ[R] T) (e : B ⊗[R] T) (h1 : CoreFlat.Ψ ψ e = 
   simpa using this.symm
 
 end CoreDer
+
+end

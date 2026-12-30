@@ -1,12 +1,14 @@
-import SemialgMoments.Families.CoreKey
-import SemialgMoments.Families.CoreFlat
-import SemialgMoments.Families.CoreDesc
-import SemialgMoments.Families.FlatDesc
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Separable
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import SemialgMoments.Families.LocEtale
+module
+
+public import SemialgMoments.Families.CoreKey
+public import SemialgMoments.Families.CoreFlat
+public import SemialgMoments.Families.CoreDesc
+public import SemialgMoments.Families.FlatDesc
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.LocalRing.ResidueField.Separable
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import SemialgMoments.Families.LocEtale
 
 /-!
 # The middle step: `B_𝔭` is flat and unramified over `R`
@@ -15,6 +17,8 @@ import SemialgMoments.Families.LocEtale
 that is flat over `R` and has `𝔪_T = n T`.  With KEY's hypotheses on `T`, the localization
 `B_𝔭` at `𝔭 = ψ⁻¹ 𝔪_T` is flat over `R` and unramified at `𝔭`.
 -/
+
+@[expose] public section
 
 open Algebra Module IsLocalRing
 
@@ -224,3 +228,5 @@ theorem isEtaleAt [Algebra.FinitePresentation R A]
 end
 
 end LiftMid
+
+end
