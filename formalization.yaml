@@ -7,9 +7,10 @@ project:
   description: >-
     A Lean 4 / Mathlib proof of the results of a paper on moment sequences given by integrals of
     powers of semialgebraic functions over the real algebraic numbers, and on the number of
-    integration variables they need. The differences of branches of the generating function of a
-    presentation in n variables are exactly 2 pi i times parameter integrals in n-1 variables
-    (Theorem A); the coefficients of these variations lie in pi times spaces of integrals with a
+    integration variables they need. For n >= 1, as G runs over the generating functions of all
+    presentations in at most n variables, the differences of two branches of the same G are exactly
+    2 pi i times the parameter integrals in n-1 variables; each parameter integral arises from some
+    G, which depends on it (Theorem A); the coefficients of these variations lie in pi times spaces of integrals with a
     controlled number of variables (Theorem B); the principal parts of Mellin transforms of measures
     with such moments are integrals with a controlled number of variables (Theorem C). With the
     theorem that 1/pi is not a Kontsevich-Zagier period, from the OpenAI library, and a level bound

@@ -8,8 +8,13 @@ observables `f_ν` and densities `b_ν` over the real algebraic numbers, and ask
 integration variables such a sequence needs. Its first theorem identifies the jumps of the
 generating function `G(t) = Σ M_m t^m` exactly:
 
-> **Theorem A.** The differences of two branches of `G` on the positive ray, for presentations in
-> at most `n` variables, are exactly `2πi` times the parameter integrals in `n − 1` variables.
+> **Theorem A.** Let `n ≥ 1`. As `G` runs over the generating functions of all presentations in at
+> most `n` variables, the differences of two branches of the same `G` on the positive ray are exactly
+> `2πi` times the parameter integrals in `n − 1` variables.
+
+So for each such `G` every difference is `2πi` times a parameter integral, and every parameter
+integral arises from some `G`. The function `G` depends on the parameter integral: a single `G` does
+not give all of them (a rational `G` gives only `0`).
 
 ```lean
 theorem VariationMoments.variation_eq (n : ℕ) (Δ : ℝ → ℂ) : InV n Δ ↔ InTwoPiI n Δ
@@ -44,7 +49,7 @@ The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound` an
 
 | theorem | paper | content |
 |---|---|---|
-| `variation_eq` | Theorem A | variations in `n` variables are `2πi` times parameter integrals in `n − 1` variables |
+| `variation_eq` | Theorem A | the variations of all `G` with presentations in at most `n` variables, taken together, are exactly `2πi` times the parameter integrals in `n − 1` variables |
 | `variation_coefficients` | Theorem B | the coefficient of `t^β (log t)^j` of a variation lies in `π 𝒮_{n−1−j}` |
 | `variation_finite_iff` | Theorem B | a finite expansion is a variation in `n` variables iff `n ≥ 1 + j + ℓ(c/π)` for all its terms |
 | `mellin_principal_parts` | Theorem C | principal parts of the Mellin transform of a measure on `[0, c]` (atom at `0` allowed) with presented moments |
