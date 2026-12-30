@@ -5,7 +5,7 @@ public import SemialgMoments.Families.MonoAny
 /-!
 # Corollary mono at `p = 0`, with the same `e`, and Corollary reducible (algebraic case)
 
-variation.tex, Corollary mono: "for every `p ∈ Σ` there is an integer `e > 0` with
+The paper, Corollary mono: "for every `p ∈ Σ` there is an integer `e > 0` with
 `(T^e - 1)^n W = 0`, `(T^e - 1)^{n+1} V = 0`. At `p = 0`, with the straight path,
 `(T^e - 1)^n V = 0`." `cor_mono_zero_any` gives all three for one `e` at `p = 0`, for every
 admissible `Σ ∋ 0`: the continuation of `G` from inside the disc is a `2πi`-periodic branch on the

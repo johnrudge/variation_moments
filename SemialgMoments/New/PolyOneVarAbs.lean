@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.BranchOneVarPow
 
 /-!
-# Claim 11.4 from acquired terms with invariant orbit sums
+# The branch space claim from acquired terms with invariant orbit sums
 
 An abstract criterion, for germs and actual continuations, behind the one-variable case with
 polynomial observables (`New/PolyOneVarClaim.lean`).
@@ -69,7 +69,8 @@ theorem periodic_mul {V : Type*} {f : ℕ → V} {N : ℕ} (hper : ∀ n, f (n +
 
 variable {S : Set ℂ} {t₀ : ℂ}
 
-/-- **Claim 11.4 from acquired terms with invariant orbit sums.**  See the file header. -/
+/-- **The branch space claim from acquired terms with invariant orbit sums.**  See the file header.
+-/
 theorem claimAt_of_orbitSum (h0 : t₀ ∉ S) {Y : GermAt t₀} (hY : Y ≠ 0) {ι : Type} [Fintype ι]
     (A : ι → GermAt t₀)
     (hbr : ∀ γ : Loop S t₀, ∃ m : ι → ℂ, Cont γ.1 Y (Y + ∑ i, m i • A i))

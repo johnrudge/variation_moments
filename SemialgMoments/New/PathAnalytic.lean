@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 /-!
 # The mixed moments of the disc-to-square family are analytic in the parameter
 
-This supplies the last input of survey Proposition 7.6 ("All mixed moments vary analytically for
+This supplies the last input of the analytic path argument ("All mixed moments vary analytically for
 `0 ≤ u < 1`") and concludes the proposition (`analyticPathStatement`).
 
 For `u < 1` the vertical stretch `y ↦ y (1 - u x²)^{-1/2}` maps the unit disc onto
@@ -258,9 +258,9 @@ theorem analyticOnNhd_domTable (s : Fin 2 →₀ ℕ) :
   refine setIntegral_congr_fun measurableSet_Ioo fun x hx => ?_
   rw [cfac_ofReal (base_pos ht (abs_lt.2 hx)).le]
 
-/-! ### Survey Proposition 7.6 -/
+/-! ### The analytic path argument -/
 
-/-- **Survey Proposition 7.6, formal-series form.**  In the disc-to-square family, outside a
+/-- **The analytic path argument, formal-series form.**  In the disc-to-square family, outside a
 countable set of parameters `u ∈ [0,1)`, every nonzero polynomial without constant term has a
 moment series `Σ_m (∫_{pathDomain u} f^m) t^m` that is transcendental over `ℂ(t)`. -/
 theorem analytic_path_series :
@@ -273,14 +273,14 @@ theorem analytic_path_series :
   rw [← momSeries_domTable (isBounded_pathDomain hu.2.le)]
   exact h u hu hnot f hf hf0
 
-/-- **Survey Proposition 7.6 (analytic path argument).**  In the disc-to-square family, outside
+/-- **The analytic path argument.**  In the disc-to-square family, outside
 a countable set of parameters, every nonconstant complex polynomial has a transcendental moment
 series, and the same holds after rescaling each domain. -/
 theorem analyticPathStatement : AnalyticPathStatement :=
   analyticPathStatement_of_analytic_moments analyticOnNhd_domTable
 
 open scoped Pointwise in
-/-- The rescaling clause of `AnalyticPathStatement` covers the survey's "after scaling each
+/-- The rescaling clause of `AnalyticPathStatement` covers the "after scaling each
 domain to area `π`": each member of the family has a rescaling of area exactly `π`. -/
 theorem exists_scale_area_pi {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) :
     ∃ c : ℝ, c ≠ 0 ∧ volume (c • pathDomain u) = ENNReal.ofReal Real.pi := by

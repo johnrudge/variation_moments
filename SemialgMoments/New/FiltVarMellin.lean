@@ -9,16 +9,15 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # Filtered variation, the sharp test: the Mellin limit
 
-Advice note of 20 December, §2 step 3 and §3.  Everything here is unconditional.
+Everything here is unconditional.
 
 * `mellinJ ε w j = ∫₀^ε t^{w-1} (log t)^j dt`, with the recurrence `mellinJ_succ` (integration by
   parts) and `mellinJ_zero`.
 * `tendsto_mellinJ`: `w^{j+1} ∫₀^ε t^{w-1} (log t)^j dt → (-1)^j j!` as `w ↓ 0`, for every
-  `ε > 0`.  This is the note's formula `[w^{-j-1}] ∫₀^ε t^{w-β-1} t^β (log t)^j dt = (-1)^j j!`.
+  `ε > 0`.  This is the formula `[w^{-j-1}] ∫₀^ε t^{w-β-1} t^β (log t)^j dt = (-1)^j j!`.
 * `polyVar k j t = -2πi π^k (log t)^j / (j! t)`: the variation of `G = π^k Li_{j+1}(t)/t` about
   `t = 1` (see `polyG_continuation` in `FiltVarPolylog.lean`).
-* `mellin_polyVar`: `w^d ∫₀^ε t^w (γG - G)(t)/(2πi) dt → (-1)^d π^k` as `w ↓ 0` (`d = j + 1`),
-  the first Lean target named in §3 of the note; the sign and constant there are confirmed.
+* `mellin_polyVar`: `w^d ∫₀^ε t^w (γG - G)(t)/(2πi) dt → (-1)^d π^k` as `w ↓ 0` (`d = j + 1`).
 -/
 
 @[expose] public section

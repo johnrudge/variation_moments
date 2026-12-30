@@ -9,7 +9,7 @@ public import SemialgMoments.New.MassHypCor
 # Proposition `gap`: the upper bound
 
 `Δ_q(t) = 2πi A (log(1+t))^q` with `A ∈ 𝒮_ℓ` lies in `𝒱_{q+1+ℓ}` (`gap_upper`), hence in every
-`𝒱_n` with `n ≥ q + 1 + ℓ` (`InV.mono`).  The proof is the manuscript's: formula (log),
+`𝒱_n` with `n ≥ q + 1 + ℓ` (`InV.mono`).  The proof is the paper's: formula (log),
 `log(1+r) = ∫_0^1 r/(1 + r v) dv`, puts `A (log(1+r))^q` in `ℐ_{ℓ+q}` with the mass bound
 (`InIM.mul_log1p_pow`), the germ extends holomorphically to the slit disc, and the realisation
 half of Theorem A (`thmA_superset`) applies.

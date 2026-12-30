@@ -8,9 +8,9 @@ public import SemialgMoments.New.ArithVarNLerayCalc
 # `LocTrivHyp` from a controlled lift of `∂/∂u`
 
 `LocTrivHyp 𝔇` (local triviality of `U : (Y, D) → ℂ` on compacta, as an explicit isotopy, paper
-§4.3) is derived here from a first-order hypothesis, `CtrlLiftHyp 𝔇`: off a finite set, near the
-fibres over a closed disc `B̄(s₀, 3r)` there is a smooth vector field `ξ` on an open neighbourhood
-`G₀` of `Y ∩ U⁻¹(B̄(s₀, 3r))` in `ℂ^N` with
+Section 8.3) is derived here from a first-order hypothesis, `CtrlLiftHyp 𝔇`: off a finite set, near
+the fibres over a closed disc `B̄(s₀, 3r)` there is a smooth vector field `ξ` on an open
+neighbourhood `G₀` of `Y ∩ U⁻¹(B̄(s₀, 3r))` in `ℂ^N` with
 
 * `D eqs_i (ξ) = 0` (tangent to the level sets of the equations of `Y`),
 * `DU (ξ) = 1` (a lift of `∂/∂u`),

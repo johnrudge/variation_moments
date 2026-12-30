@@ -5,7 +5,7 @@ public import SemialgMoments.Families.SingTransLit
 /-!
 # Lemma transportlemma for classes transported by ambient homeomorphisms
 
-variation.tex, Section `trivial`: the *transport* along a path is a family of diffeomorphisms
+The paper, Section `trivial`: the *transport* along a path is a family of diffeomorphisms
 `Ψ_τ` of `Y` preserving `D` which carry the fibre over the starting point to the fibre over `s_τ`;
 a transported family of classes is `η_r = (Ψ_r)_* η_{r₁}`. Here `Ψ_r` may be any family of
 homeomorphisms of `Y`, jointly continuous with their inverses, preserving `D` and carrying
@@ -286,7 +286,7 @@ theorem isTransportCS_of_amb {sr : ℝ → ℂ} {Jr : Set ℝ} (hJ : IsOpen Jr) 
     simpa only [h0] using this
   refine ⟨hZ0, (hη Z₁ h₁ hη₁ r hrJ).trans ((relS_clsS_iff _ _).2 R.symm)⟩
 
-/-- **Lemma transportlemma, fibre pair, for ambient transports** (variation.tex): for an
+/-- **Lemma transportlemma, fibre pair, for ambient transports** (the paper): for an
 algebraic cube datum, every ray `s(r) = a + ξ r` or `ξ / r` (`a, ξ` algebraic, `ξ ≠ 0`,
 `0 < r < r₀`), every family `η_r = (Ψ_r)_* η_{r₁}` transported by ambient homeomorphisms of `Y`
 preserving `D` and carrying fibres to fibres, and closed forms `ρ_r` on the fibre pairs, zero on
@@ -316,7 +316,7 @@ theorem continuousOn_rayS (a ξ : ℂ) (inv : Bool) (r₀ : ℝ) :
     exact (continuousOn_const.add (continuousOn_const.mul
       Complex.continuous_ofReal.continuousOn))
 
-/-- **Lemma transportlemma, complement pair, for ambient transports** (variation.tex). -/
+/-- **Lemma transportlemma, complement pair, for ambient transports** (the paper). -/
 theorem transportlemma_comp_amb (h𝔇 : 𝔇.Alg) (a ξ : ℂ) (ha : a ∈ Problem26.KZ.Qbar)
     (hξ : ξ ∈ Problem26.KZ.Qbar) (hξ0 : ξ ≠ 0) (inv : Bool) (r₀ : ℝ) (hr₀ : 0 < r₀) (q : ℕ)
     (A : AmbTrans 𝔇 (rayS a ξ inv) (Ioo 0 r₀))

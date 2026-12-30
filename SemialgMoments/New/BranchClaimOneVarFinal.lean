@@ -44,7 +44,7 @@ theorem ArcDecompQ.regHyp {M : ℕ → ℂ} {r : ℝ} {K : ℕ} {φ ρ : Fin K �
     (fun z hz => Or.inr (Set.mem_iUnion.2 ⟨k, hz⟩)) h0
     (D.decomp.off_arc k _ hnorm (ne_zero_of_notMem_singSet h0))
 
-/-- **Claim 11.4 for an arc decomposition over `ℚ̄`, unconditionally.** -/
+/-- **The branch space claim for an arc decomposition over `ℚ̄`, unconditionally.** -/
 theorem claimFor_of_arcDecompQ {M : ℕ → ℂ} {r : ℝ} {K : ℕ} {φ ρ : Fin K → ℂ → ℂ}
     {a b : Fin K → ℝ} {p : Fin K → ℂ[X][X]} {R : ℂ → ℂ} {S₀ : Set ℂ}
     (D : ArcDecompQ M r φ ρ a b p R S₀) (hM : ∀ m, M m ∈ Problem26.KZ.Qbar)

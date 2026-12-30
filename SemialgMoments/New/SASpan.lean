@@ -266,7 +266,7 @@ theorem saSpan_mul_le (i j : ℕ) : saSpan i * saSpan j ≤ saSpan (i + j) := by
   exact hr.mul hs
 
 /-- **`𝒦_d ⊆ 𝒮_d`.**  Together with `saSpan_le_kzSpan` this is the sandwich
-`𝒦_d ⊆ 𝒮_d ⊆ 𝒦_{d+1}` of the survey, §10. -/
+`𝒦_d ⊆ 𝒮_d ⊆ 𝒦_{d+1}`. -/
 theorem kzSpan_le_saSpan (d : ℕ) : kzSpan d ≤ saSpan d := by
   refine Submodule.span_le.mpr ?_
   rintro _ ⟨r, ⟨n, hn, hr⟩, rfl⟩
@@ -333,7 +333,7 @@ theorem saSpan_lt (d : ℕ) : saSpan d < saSpan (d + 1) :=
 
 /-- **The exact level of `π^j`.**  For `j ≥ 1`, `π^j` lies in `𝒮_d` precisely when `d ≥ j`:
 expressing `π^j` as a `ℚ̄`-combination of semialgebraic integrals needs exactly `j` variables,
-no fewer.  This is the first row of the dimension table of the survey, §10. -/
+no fewer.  This is the first row of the table of dimensions. -/
 theorem pi_pow_mem_saSpan_iff {j d : ℕ} (hj : 1 ≤ j) :
     ((Real.pi : ℂ) ^ j ∈ saSpan d) ↔ j ≤ d := by
   obtain ⟨e, rfl⟩ : ∃ e, j = e + 1 := ⟨j - 1, by omega⟩

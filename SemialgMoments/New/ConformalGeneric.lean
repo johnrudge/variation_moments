@@ -4,9 +4,9 @@ public import SemialgMoments.New.ConformalRelation
 public import Mathlib.Combinatorics.Nullstellensatz
 
 /-!
-# Theorem `thm:conformal`(2): generically `δ_hol(P𝔻) = ⌈2√n⌉ - 1`
+# Conformal images of the disc: generically `δ_hol(P𝔻) = ⌈2√n⌉ - 1`
 
-Quadrature manuscript, Theorem `thm:conformal`(2), via Proposition `prop:hol`(2).
+
 
 Write `P_a(t) = a₀ t + a₁ t² + ⋯ + a_{n-1} tⁿ` (`polyOf a`).  The main result, `generic_deltaHol`,
 gives a nonzero polynomial `S` in `2n` variables such that for every `a` with `P_a` injective on
@@ -16,10 +16,9 @@ the disc and `S(a, ā) ≠ 0`,
 
 `exists_ab_ne_zero` shows that `{a : S(a, ā) = 0}` is a proper subset of `ℂⁿ`.  Writing
 `a = x + iy`, it is the zero set of the real and imaginary parts of `S(x+iy, x-iy)`, so it is a
-proper real algebraic subset of `ℂⁿ = ℝ²ⁿ`: this is the manuscript's notion of "generic".
+proper real algebraic subset of `ℂⁿ = ℝ²ⁿ`: this is the meaning of "generic".
 
-The manuscript passes through Lemma `closed` (projective elimination) and an algebraically
-independent point.  Here the polynomial `S` is produced directly by `exists_relation`, a
+The polynomial `S` is produced directly by `exists_relation`, a
 transcendence-degree count in a universal ring, so no elimination theory is needed.
 -/
 
@@ -121,7 +120,7 @@ theorem Lam_one (y : ℕ → ℂ) (hn : 1 ≤ n) : Lam y n 1 = y 0 := by
     intro h; exact hi (Fin.ext (by simp [h]))
   · intro h; exact absurd (Finset.mem_univ _) h
 
-/-- **A witness has no constant term** (proof of Proposition `prop:hol`(2)): otherwise `q` is a
+/-- **A witness has no constant term** (used for the generic lower bound): otherwise `q` is a
 unit modulo `zⁿ` and `1` is a combination of its positive powers. -/
 theorem coeff_zero_eq_zero_of_Lam (hn : 1 ≤ n) {y : ℕ → ℂ} (hy0 : y 0 ≠ 0) {q : ℂ[X]}
     (hW : ∀ m, 1 ≤ m → Lam y n (q ^ m) = 0) : q.coeff 0 = 0 := by
@@ -236,8 +235,8 @@ theorem eval_aeval_Mgen (a : Fin n → ℂ) (Q : MvPolynomial (Fin n) ℂ) :
     (MvPolynomial.aeval (R := ℂ) (ab a)) Q
   exact this
 
-/-- **Theorem `thm:conformal`(2).**  There is a nonzero polynomial `S` in `2n` variables such that,
-whenever `P_a` is injective on the disc and `S(a, ā) ≠ 0`, `P_a` has degree `n` and
+/-- **The generic value of `δ_hol(P𝔻)`.**  There is a nonzero polynomial `S` in `2n` variables such
+that, whenever `P_a` is injective on the disc and `S(a, ā) ≠ 0`, `P_a` has degree `n` and
 `δ_hol(P_a 𝔻) = ⌈2√n⌉ - 1`. -/
 theorem generic_deltaHol (n : ℕ) (hn : 1 ≤ n) :
     ∃ S : MvPolynomial (Fin n ⊕ Fin n) ℂ, S ≠ 0 ∧

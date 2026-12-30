@@ -12,7 +12,7 @@ public import SemialgMoments.New.ArithVarTwoFinal
 `varInclusion_two_of_arcPerDecomp2 : ArcPerDecomp2 → VarInclusion 2`.
 
 The hypothesis `ArcPerDecomp2` (Lemma lift + the coarea/Green formula in dimension two, in a
-generic plane model) is the only unproved input; the continuation analysis of §4 (local system of
+generic plane model) is the only unproved input; the continuation analysis (local system of
 periods, admissible germs, propagation along the continuations, transport to the ray) is proved.
 -/
 

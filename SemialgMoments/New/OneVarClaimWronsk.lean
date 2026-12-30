@@ -172,7 +172,8 @@ theorem ArcDecomp.wronskHyp_of_gen (D : ArcDecomp M r φ ρ a b p R S₀) {t₀ 
   rw [germ_avgFun]
   exact hker v hv
 
-/-- **Claim 11.4 for an arc decomposition over `ℚ̄`, from `WronskGen`, `RegHyp`, `QbarHyp`.** -/
+/-- **The branch space claim for an arc decomposition over `ℚ̄`, from `WronskGen`, `RegHyp`,
+`QbarHyp`.** -/
 theorem claimFor_of_arcDecompQ_gen (D : ArcDecompQ M r φ ρ a b p R S₀)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0)
     (H : ∀ t₀ : ℝ, 0 < t₀ → t₀ < r →

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.RingTheory.Complex
 
 /-!
-# Holomorphic witnesses (survey, Proposition 7.3)
+# Holomorphic witnesses (the holomorphic witness bound)
 
 The mechanism: for an injective polynomial `P` with `P 0 = 0`, the area moments of the image
 `P '' 𝔻` pull back to integrals over `𝔻` against the Jacobian `‖P'‖²`, and orthogonality
@@ -53,8 +53,8 @@ theorem integral_ball_eq_disc (h : ℂ → ℂ) :
   rw [← integral_indicator measurableSet_ball]
   congr 1; ext w; by_cases hw : w ∈ ball (0 : ℂ) 1 <;> simp [disc, Set.indicator, hw]
 
-/-- **Proposition 7.3, the vanishing half.**  If `P` is a nonconstant polynomial with `P 0 = 0`
-that is injective on the unit disc, then every area moment of `P '' 𝔻` of order at least
+/-- **The holomorphic witness bound, the vanishing half.**  If `P` is a nonconstant polynomial with
+`P 0 = 0` that is injective on the unit disc, then every area moment of `P '' 𝔻` of order at least
 `deg P` vanishes: `P` itself is a witness of degree `deg P`. -/
 theorem moment_image_eq_zero {P : Polynomial ℂ} {j : ℕ}
     (hP : P.natDegree ≠ 0) (h0 : P.eval 0 = 0)
@@ -92,8 +92,8 @@ theorem moment_image_eq_zero {P : Polynomial ℂ} {j : ℕ}
 
 /-! ### The balancing step
 
-The survey minimises `k + l` subject to `k l ≥ n`, giving `⌈2√n⌉`, via "the largest product at
-sum `s` is `⌊s²/4⌋`".  Both halves are elementary and are recorded here in the integer form that
+The minimum of `k + l` subject to `k l ≥ n` is `⌈2√n⌉`, since the largest product at sum `s` is
+`⌊s²/4⌋`.  Both halves are elementary and are recorded here in the integer form that
 avoids real ceilings: the reachable sums `s` are exactly those with `s² ≥ 4n`. -/
 
 /-- AM–GM: a product of at least `n` forces the sum to satisfy `(k+l)² ≥ 4n`. -/
@@ -151,12 +151,12 @@ theorem integral_image_two_term {P : Polynomial ℂ} {k m : ℕ} (b c : ℂ)
   rw [MeasureTheory.integral_const_mul,
     moment_image_eq_zero hP h0 hinj (le_trans hk (by omega)), mul_zero]
 
-/-- **The general vanishing lemma behind Proposition 7.3.**  For any polynomial `g`, the
-observable `z^k · g(z)` has vanishing `m`-th moment on `P 𝔻` as soon as `deg P ≤ k·m`: every
+/-- **The general vanishing lemma behind the holomorphic witness bound.**  For any polynomial `g`,
+the observable `z^k · g(z)` has vanishing `m`-th moment on `P 𝔻` as soon as `deg P ≤ k·m`: every
 exponent appearing in `(z^k g(z))^m = z^{km} g(z)^m` is at least `km`, and those moments vanish.
 
 This is the `l`-term form of `integral_image_two_term` (take `g = Σ bᵢ zⁱ`), and it is what makes
-the survey's balanced choice `k ≈ l ≈ √n` possible.  It is unconditional; what the full bound
+the balanced choice `k ≈ l ≈ √n` possible.  It is unconditional; what the full bound
 `δ(P𝔻) ≤ ⌈2√n⌉ - 1` still needs is the *solvability* of the remaining low-order conditions,
 which is the projective dimension theorem. -/
 theorem integral_image_pow_mul {P : Polynomial ℂ} {k m : ℕ} (g : Polynomial ℂ)

@@ -8,8 +8,8 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 For a Gate (Nash) function `f` on the closed cube and a coordinate `j`, the divided difference
 `(f(y) - f(y|_{y_j = 0})) / y_j` extends to a Gate function on the closed cube (`gate_peel`).
-This is the regularity input of the variable count in survey Lemma 10.5: it lets a Taylor
-monomial be split off in one variable without leaving the class of units.
+This is the regularity input of the variable count in the filtered principal parts lemma: it lets a
+Taylor monomial be split off in one variable without leaving the class of units.
 -/
 
 @[expose] public section

@@ -7,7 +7,7 @@ public import SemialgMoments.Families.LatticeLit
 /-!
 # Section branch for every admissible `Σ`
 
-variation.tex states Theorem D, Corollary reducible and the lemmas of Section `branch` for any
+The paper states Theorem D, Corollary reducible and the lemmas of Section `branch` for any
 finite `Σ ∋ 0, ∞` such that `G` continues along every path in `ℂ ∖ Σ` from the disc of
 convergence, and any base point `t₀ > 0` of the disc with `(0, t₀] ∩ Σ = ∅`. Here `Σ = S ∪ {∞}`
 with `S` an arbitrary finite subset of `ℂ`, and "`G` continues off `Σ`" is a germ

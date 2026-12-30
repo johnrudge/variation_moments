@@ -477,7 +477,7 @@ theorem qbarHyp_arcDecompQ (D : ArcDecompQ M r φ ρ a b p R S₀) {t₀ : ℝ} 
     (hreg : ∀ k, (t₀ : ℂ)⁻¹ ∈ Regular (p k)) (q : Sheet p → ℚ) : QbarHyp p hreg q :=
   qbarHyp_of_qbar D.qbar ht₀ hreg q
 
-/-- **Claim 11.4 for an arc decomposition over `ℚ̄`, from `RegHyp` alone.** -/
+/-- **The branch space claim for an arc decomposition over `ℚ̄`, from `RegHyp` alone.** -/
 theorem claimFor_of_arcDecompQ_reg (D : ArcDecompQ M r φ ρ a b p R S₀)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0)
     (H : ∀ t₀ : ℝ, 0 < t₀ → t₀ < r →

@@ -9,7 +9,7 @@ public import SemialgMoments.ThmE.AlgPoint
 equations and stability). Points of a variety `𝒵` over `ℚ` near the data keep the three
 properties; the parameters outside the finitely many used ones are set to `0`. The last step of
 the proof, finding a point of `𝒵` with algebraic coordinates near the data (Tarski–Seidenberg in
-the manuscript), is `AlgPoint.exists_algebraic_point`. `specialHyp_of_stability` derives
+the paper), is `AlgPoint.exists_algebraic_point`. `specialHyp_of_stability` derives
 `SpecialHyp`, and `theoremE'` is Theorem E from `StabilityHyp` and `ModelHyp`.
 -/
 

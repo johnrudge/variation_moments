@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Basic
 
 **`exists_etale_away`**: let `A` be a finitely presented noetherian `R`-algebra and `χᵢ : A → ℝ`
 real points at which `A` is étale over `R`. Then there is `f ∈ A` with `χᵢ(f) ≠ 0` for all `i`
-and `A_f` étale over `R`. As in the manuscript, `f = Σ g_j²` for generators `g_j` of the ideal of
+and `A_f` étale over `R`. As in the paper, `f = Σ g_j²` for generators `g_j` of the ideal of
 the non-étale locus; the reality of the points makes `χᵢ(f) > 0`.
 -/
 

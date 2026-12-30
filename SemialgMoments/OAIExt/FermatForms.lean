@@ -4,18 +4,17 @@ public import SemialgMoments.OAIExt.LindemannWeierstrass
 public import SemialgMoments.New.RealTopFactorialCor
 
 /-!
-# Bridge 5, Corollary 1.2D: tied maximisers and Fermat forms
+# The factorial functional with a real top layer: tied maximisers and Fermat forms
 
-`New/RealTopFactorialCor.lean` proves Bridge 5 Theorem 1.2 and Corollaries 1.2A–C.
-Corollary 1.2D was left out because its proof ends in Lindemann–Weierstrass, which
+`New/RealTopFactorialCor.lean` proves the asymptotic theorem and its corollaries. The case of
+tied maximisers is separate because its proof ends in Lindemann–Weierstrass, which
 Mathlib does not have.  `OAIExt/LindemannWeierstrass.lean` now supplies it, and this
 file completes the corollary.
 
 The arithmetic content is `sum_exp_pos_ne_zero`: a sum `∑ w_j exp(λ_j)` with algebraic
 exponents `λ_j` and positive algebraic weights `w_j` cannot vanish.  The exponents need
-*not* be distinct — the grouping by distinct values, which is the step the note performs
-in one line, is carried out here, and positivity of the weights is what makes each
-grouped coefficient non-zero.
+*not* be distinct — the grouping by distinct values, is carried out here, and positivity of the
+weights is what makes each grouped coefficient non-zero.
 
 This is what settles the tied-maximiser case: for a Fermat form `R_d = ∑ xᵢ^d` the
 maximisers `e₁, …, e_a` all have the same critical value, so the distinct-critical-value
@@ -25,9 +24,9 @@ tests do not apply, but the weights `1/a` are positive and algebraic.
 
 The corollary is stated in the weak-limit form of `factorial_realTop_weak`, with the
 limit measure given as an explicit finite atomic measure with positive weights.  Two
-steps of the note are hypotheses rather than conclusions here:
+steps are hypotheses rather than conclusions here:
 
-* that the `λ_j` are algebraic — in the note this follows because each maximiser `τ_j` is
+* that the `λ_j` are algebraic — this follows because each maximiser `τ_j` is
   an isolated point of a semialgebraic set over `ℝ_alg`, hence has algebraic coordinates;
 * the Nullstellensatz descent replacing an arbitrary complex `q` by one over `ℚ̄`.
 
@@ -108,7 +107,7 @@ lemma integral_atomic {ι : Type} {α : Type} [MeasurableSpace α] [MeasurableSi
 
 variable {a b : ℕ}
 
-/-- **Bridge 5, Corollary 1.2D.**  Suppose the normalised measures converge along `l` to a
+/-- **Tied maximisers.**  Suppose the normalised measures converge along `l` to a
 finite atomic measure `∑ w_j δ_{τ_j}` with strictly positive algebraic weights, and that the
 exponents `λ_j = q_{d-1}(τ_j, 0) / (d c R(τ_j))` are algebraic.  Then `L(f^{2ℓ})` does not
 vanish along that subsequence, for all large indices — *even when several maximisers are

@@ -6,7 +6,7 @@ public import SemialgMoments.New.BranchClaimOp
 public import SemialgMoments.New.VarRational
 
 /-!
-# Survey Claim 11.4 from the variation statement (Var)
+# The branch space claim from the variation statement (Var)
 
 `New/BranchClaimStatement.lean` states the claim for actual analytic continuations.  This file
 proves it **conditionally**, for the power series `Y = Σ M_m t^m` of any sequence of algebraic
@@ -19,8 +19,7 @@ numbers, from hypotheses on the actual branch space `V` at a base point `t₀ > 
   `D (b - Y)` at `0` along the positive ray, the coefficients of `t^n (log t)^0`, `n ∈ ℤ`, lie
   in `π𝒫`.  (`NilssonData`: the germ is continued along the segment `(0, t₀]` and expanded as
   `Σ_j (log t)^j t^{-K} φ_j(t^{1/e})` near `0⁺`; `nilCoeff` reads the coefficients.)  This is the
-  arithmetic input; for semialgebraic pairs it is `notes/var_proof.md`, proved there for pairs of
-  dimension `≤ 1` and reduced to cited theorems in general.
+  arithmetic input.
 * `hrat` — the rational structure: the monodromy operators are combinations, with coefficients
   in a subfield `F ⊆ 𝒫`, of finitely many of them.
 * `hker` — an operator `D` over `ℚ̄[t]` whose kernel on `V` is the radical of `V` (the
@@ -222,7 +221,7 @@ def nilMap (ht₀ : 0 < t₀) {Y : GermAt (t₀ : ℂ)} (D : DiffOp) (e d K : �
     obtain ⟨_, _, hN⟩ := hφ
     exact nilCoeff_smul c (hN.analytic 0) m
 
-/-- **Claim 11.4 from (Var).**  See the file header for the hypotheses. -/
+/-- **The branch space claim from (Var).**  See the file header for the hypotheses. -/
 theorem claimAt_of_var (hr : 0 < r) (hs : ∀ t : ℂ, ‖t‖ < r → Summable fun m => M m * t ^ m)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0) (ht₀ : 0 < t₀) (htr : t₀ < r)
     (h0 : (t₀ : ℂ) ∉ S)
@@ -417,7 +416,7 @@ theorem claimAt_of_varHyp (hr : 0 < r) (hs : ∀ t : ℂ, ‖t‖ < r → Summab
   obtain ⟨hc, hfin, ⟨F, hF, hrat⟩, ⟨D, hD, hker, ⟨e, d, K, hnil⟩, hreg⟩, hvar⟩ := H
   exact claimAt_of_var hr hs hM hne ht₀ htr h0 hc F hF hrat D hD hker e d K hnil hreg hvar
 
-/-- **Claim 11.4 for a series with algebraic coefficients, from (Var) and the structural
+/-- **The branch space claim for a series with algebraic coefficients, from (Var) and the structural
 hypotheses at every base point of `(0, r)` off `S`.** -/
 theorem claimFor_of_varHyp (hr : 0 < r) (hs : ∀ t : ℂ, ‖t‖ < r → Summable fun m => M m * t ^ m)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0) (hS : S.Finite)
@@ -426,7 +425,7 @@ theorem claimFor_of_varHyp (hr : 0 < r) (hs : ∀ t : ℂ, ‖t‖ < r → Summa
 
 end Main
 
-/-- **Survey Claim 11.4, conditionally.**  If every semialgebraic pair over `ℝ_alg` with
+/-- **The branch space claim, conditionally.**  If every semialgebraic pair over `ℝ_alg` with
 algebraic moments, not all zero, satisfies the hypotheses `VarHyp` at the base points of some
 interval `(0, r)` inside the disc of convergence, off a finite set, then `BranchSpaceClaim`
 holds. -/

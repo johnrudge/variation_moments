@@ -11,8 +11,8 @@ constant.  It is again a nice pair, it has no atoms, and its moments are
 `M_m - Σ_a a^m μ({f = a})`.
 
 `alg_sub_poly_div` is the elementary fact that subtracting a rational power series preserves
-algebraicity over `ℂ[t]`; combined with the splitting it reduces Theorem 1 (1) of
-`notes/bridges/bridge2_arnold_vassiliev.md` to the case of a pair without atoms
+algebraicity over `ℂ[t]`; combined with the splitting it reduces the statement for
+algebraic generating functions to the case of a pair without atoms
 (`alg_general_of_atomfree`).
 -/
 

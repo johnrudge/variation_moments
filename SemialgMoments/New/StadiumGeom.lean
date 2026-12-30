@@ -4,7 +4,7 @@ public import SemialgMoments.New.Transform
 public import SemialgMoments.New.Semicircle
 
 /-!
-# The stadium `S_r`: area and moments (quadrature paper, Theorem `thm:stadium`)
+# The stadium `S_r`: area and moments
 
 `S_r` (`stadium r`, defined in `New/Transform.lean`) is the set of points at distance `< r` from the
 segment `[-cπ, cπ] × {0}`, `c = (1 - r²)/(4r)`.  For `0 < r < 1`:

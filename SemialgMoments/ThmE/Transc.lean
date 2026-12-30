@@ -3,7 +3,7 @@ module
 public import SemialgMoments.ThmE.Mom1.TheoremE9
 
 /-!
-# Corollary `transc` of the variation manuscript
+# Corollary `transc` of the paper
 
 From Theorem E (`theoremE₉`):
 

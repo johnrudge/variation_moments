@@ -6,10 +6,10 @@ public import SemialgMoments.New.AlgGen2
 public import SemialgMoments.New.BranchClaimStatement
 
 /-!
-# Theorem A, the inclusion `2πi ℐ_{n-1} ⊆ 𝒱_n` (paper §2, Lemma 2.2 and "The construction")
+# Theorem A, the inclusion `2πi ℐ_{n-1} ⊆ 𝒱_n` (paper Section 5.1)
 
-Given `P ∈ ℐ_q` with the conclusions of Lemma 2.1 (mass bound; holomorphic extension to a slit
-disc), the germ `-∫_a^b P(u)/(u-t) du` has a one-term presentation of dimension `q + 1` with
+Given `P ∈ ℐ_q` with the mass bound and a holomorphic extension to a slit
+disc, the germ `-∫_a^b P(u)/(u-t) du` has a one-term presentation of dimension `q + 1` with
 observable `1/u` on `[a, b] × ℝ^q`, and one positive circuit about `a` changes it by `2πi P`.
 -/
 

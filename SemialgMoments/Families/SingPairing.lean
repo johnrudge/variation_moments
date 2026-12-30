@@ -10,7 +10,7 @@ public import SemialgMoments.Families.SingPerC
 A family `κ_τ ∈ Λ_{s_τ}` is a **transport** along `s_τ = γ τ` (`IsTransportS`) if near every
 time `τ₀` it is obtained from one relative cycle `Z` of `(Y ∖ F_{s_{τ₀}}, D ∖ F_{s_{τ₀}})` by a
 jointly continuous deformation `Ψ_τ`, `Ψ_{τ₀} = id`, through maps of pairs on the support of `Z`:
-`κ_τ = [(Ψ_τ)_* Z]`. (The manuscript's transport is `(Ψ_τ)_*` for the trivialising isotopy of
+`κ_τ = [(Ψ_τ)_* Z]`. (The paper's transport is `(Ψ_τ)_*` for the trivialising isotopy of
 §`trivial`; any deformation of pairs gives the same classes.)
 
 **`pairing_sing`** (Lemma `pairing`): then `τ ↦ ⟨κ_τ⟩(s_τ)` is the analytic continuation of the germ

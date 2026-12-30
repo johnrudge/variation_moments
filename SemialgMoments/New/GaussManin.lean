@@ -8,9 +8,9 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
-# Gauss–Manin regularity (paper, `prop:gm`) as an explicit hypothesis
+# Gauss–Manin regularity as an explicit hypothesis
 
-The paper's Proposition `prop:gm` (`paper/paper.tex`, section "Growth of the moments") reads:
+Gauss–Manin regularity is the following statement:
 
 > Let `(μ,f)` be a pair over `k`.  There is a finite set `E' ⊂ K` such that the germ `H` at `∞`
 > of `H(s) = Σ_m M_m s^{-m-1}` continues analytically along every path in `ℂ ∖ E'` that starts
@@ -34,9 +34,9 @@ arithmetic results need.
 * `IsBranchOn E' ρ H S F`: `F` is a branch of `H` on `S` — holomorphic on `S`, and its germ at
   some point of `S` is the terminal germ of an analytic continuation of `H` along a path in
   `ℂ ∖ E'` starting in `‖s‖ > ρ`.  Not vacuous: `isBranchOn_of_singleValued`.
-* `GaussManinData P E' ρ H`: the conclusion of `prop:gm` for the pair `P` with data `(E', ρ, H)`.
-  Satisfiable: `gaussManinData_emptyPair`.
-* `GaussManinRegularity`: `prop:gm` itself.
+* `GaussManinData P E' ρ H`: the conclusion of Gauss–Manin regularity for the pair `P` with data
+  `(E', ρ, H)`. Satisfiable: `gaussManinData_emptyPair`.
+* `GaussManinRegularity`: the regularity statement itself.
 * `GermSingleValuedOff ρ H`: `H` extends to one function holomorphic off *some* finite set.
   Satisfiable: `germSingleValuedOff_of_germIs`.
 
@@ -48,8 +48,8 @@ arithmetic results need.
 * `exists_analyticAt_eventuallyEq`: **the paper's `cor:poles`** — a single-valued continuation of
   `H` holomorphic off a finite set `W` has at worst a *removable* singularity at every point of
   `W ∖ E'`.  So the singularities of a single-valued germ really do lie in the Gauss–Manin
-  exceptional set.  This is the only use of the continuation clause of `prop:gm`.
-* `bridgeTwo_of_singleValued`, `bridgeTwo_of_gaussManin`: **survey Claim 10.3 (Bridge 2) for a
+  exceptional set.  This is the only use of the continuation clause of Gauss–Manin regularity.
+* `bridgeTwo_of_singleValued`, `bridgeTwo_of_gaussManin`: **the algebraic-transform claim for a
   pair whose germ at `∞` is single-valued**: `M*_m ∈ π𝒫` for every `m`, and the set of atoms is
   finite.  No hypothesis on the moments, and none that `H` is algebraic; the singular set of the
   continuation is an arbitrary finite set, not required to be `E'` or to consist of algebraic
@@ -59,24 +59,25 @@ arithmetic results need.
 * `polyPair_not_germSingleValuedOff`, `polyPair_not_germSingleValued`: **the germ at `∞` of a
   nonzero polynomial cube moment series over `ℚ̄` with nonconstant observables is not
   single-valued** — it admits no single-valued holomorphic continuation to the complement of any
-  finite set.  This is the one-branch case of the first step of the survey's proof of
-  Proposition 11.1 (positive dilations).
+  finite set.  This is the one-branch case of the first step of the proof of
+  the dilation independence theorem.
 
 ## What is *not* derived, and why
 
-* The general case of Claim 10.3 allows `H` algebraic over `ℂ(s)` with **nontrivial monodromy**.
-  The survey handles it by comparing two continuations through the relative tube formula and
-  averaging over the branches.  Neither step is a consequence of `prop:gm`.
-* Proposition 11.1 needs *infinitely many* branches, not merely more than one.  Passing from
-  "finitely many branches" to the single-valued case needs the monodromy action on the finite set
-  of branches and the elementary symmetric functions of germs, which are not formalised; and the
-  passage from `ℚ̄` to arbitrary complex coefficients is the Nullstellensatz specialisation of
-  `theorem_alg_ii`, which transfers algebraic relations but not an analytic condition such as
-  single-valuedness.  The remaining steps of Proposition 11.1 are in
+* The general case of the algebraic-transform claim allows `H` algebraic over `ℂ(s)` with
+  **nontrivial monodromy**. It can be handled by comparing two continuations through the relative
+  tube formula and averaging over the branches.  Neither step is a consequence of Gauss–Manin
+  regularity.
+* The dilation independence theorem needs *infinitely many* branches, not merely more than one.
+  Passing from "finitely many branches" to the single-valued case needs the monodromy action on the
+  finite set of branches and the elementary symmetric functions of germs, which are not formalised;
+  and the passage from `ℚ̄` to arbitrary complex coefficients is the Nullstellensatz specialisation
+  of `theorem_alg_ii`, which transfers algebraic relations but not an analytic condition such as
+  single-valuedness.  The remaining steps of the dilation independence theorem are in
   `SemialgMoments.Independence.Dilations` and `SemialgMoments.New.Dilations`.
-* Claim 10.3 in full is *not* the single-valued case: an algebraic germ can be genuinely
-  multivalued (the arcsine law has `H(s) = (s²-1)^{-1/2}`), which is exactly why the survey's
-  proof averages over the branches.
+* The algebraic-transform claim in full is *not* the single-valued case: an algebraic germ can be
+  genuinely multivalued (the arcsine law has `H(s) = (s²-1)^{-1/2}`), which is exactly why a
+  proof has to average over the branches.
 -/
 
 @[expose] public section
@@ -136,9 +137,9 @@ def IsBranchOn (E' : Finset ℂ) (ρ : ℝ) (H : ℂ → ℂ) (S : Set ℂ) (F :
     ∃ (γ : I → ℂ) (G : I → ℂ → ℂ), Continuous γ ∧ (∀ t, γ t ∉ (E' : Set ℂ)) ∧ ρ < ‖γ 0‖ ∧
       IsContinuation γ G ∧ G 0 =ᶠ[𝓝 (γ 0)] H ∧ γ 1 ∈ S ∧ G 1 =ᶠ[𝓝 (γ 1)] F
 
-/-! ## The statement of `prop:gm` -/
+/-! ## The statement of Gauss–Manin regularity -/
 
-/-- **The conclusion of `prop:gm` for the pair `P`, with the data `(E', ρ, H)`.**
+/-- **The conclusion of Gauss–Manin regularity for the pair `P`, with the data `(E', ρ, H)`.**
 
 * `qbar`: `E' ⊂ K`.  For `k` the real algebraic numbers, `K = k(i)` is all of `ℚ̄`.
 * `germ`: `H` is the germ at `∞` of `Σ_m M_m s^{-m-1}`, which converges for `‖s‖ > ρ`.
@@ -171,7 +172,7 @@ structure GaussManinData (P : SemialgPair) (E' : Finset ℂ) (ρ : ℝ) (H : ℂ
       ∃ (C : ℝ) (M : ℕ) (r' : ℝ), 0 < r' ∧ r' ≤ r ∧
         ∀ s ∈ sector e α β r', ‖F s‖ ≤ C / ‖s - e‖ ^ M
 
-/-- **Gauss–Manin regularity (paper, `prop:gm`).**  Every semialgebraic pair over the real
+/-- **Gauss–Manin regularity.**  Every semialgebraic pair over the real
 algebraic numbers admits Gauss–Manin data.
 
 Not proved: the proof uses the comparison theorem and the regularity theorem for the Gauss–Manin
@@ -214,8 +215,8 @@ theorem gaussManinData_emptyPair : GaussManinData emptyPair ∅ 0 (fun _ => 0) w
 the monodromy of `H` is trivial, and `H` has no essential boundary.
 
 Note that the finite set is arbitrary; it is **not** required to be the Gauss–Manin exceptional
-set `E'`.  That they may be taken equal is the paper's `cor:poles`, which is derived below
-(`exists_analyticAt_eventuallyEq`) from the continuation clause of `prop:gm`.
+set `E'`.  That they may be taken equal is a consequence, which is derived below
+(`exists_analyticAt_eventuallyEq`) from the continuation clause of Gauss–Manin regularity.
 
 This hypothesis holds whenever the germ is rational (`SemialgPair.GermIs`).  Constructing such a
 `Φ` from triviality of the monodromy representation is the globalisation half of the monodromy
@@ -285,9 +286,9 @@ theorem exists_continuation_analyticAt {P : SemialgPair} {E' : Finset ℂ} {ρ :
 
 /-! ## Moderate growth gives meromorphy -/
 
-/-- **The analytic consequence of `prop:gm`.**  If the germ at `∞` has a single-valued analytic
-continuation `Φ` to `ℂ ∖ W` (`W` any finite set containing `E'`), then `Φ` is *meromorphic* at
-each point of `E'`: the moderate growth of the branches turns every point of `E'` into at worst
+/-- **The analytic consequence of Gauss–Manin regularity.**  If the germ at `∞` has a single-valued
+analytic continuation `Φ` to `ℂ ∖ W` (`W` any finite set containing `E'`), then `Φ` is *meromorphic*
+at each point of `E'`: the moderate growth of the branches turns every point of `E'` into at worst
 a pole, excluding an essential singularity. -/
 theorem meromorphicAt_of_singleValued {P : SemialgPair} {E' W : Finset ℂ} {ρ ρ₁ : ℝ}
     {H Φ : ℂ → ℂ} (hD : GaussManinData P E' ρ H) (hρρ₁ : ρ ≤ ρ₁) (hρ₁ : 0 ≤ ρ₁)
@@ -542,9 +543,9 @@ to the complement of a finite set `W ⊇ E'`, then at every point `b ∉ E'` the
 germ of a function analytic at `b`: `Φ` has at worst a removable singularity there, so the
 singularities of `Φ` really do lie in the Gauss–Manin exceptional set.
 
-This is the only place where the *continuation* clause of `prop:gm` does the work.  The proof is
-the classical one: continue `H` along a path running from `‖s‖ > ρ` into `b`, note that `Φ` is a
-continuation along every initial segment of that path (its interior avoids `W`), so `Φ` agrees
+This is the only place where the *continuation* clause of Gauss–Manin regularity does the work.  The
+proof is the classical one: continue `H` along a path running from `‖s‖ > ρ` into `b`, note that `Φ`
+is a continuation along every initial segment of that path (its interior avoids `W`), so `Φ` agrees
 with the terminal branch near a point close to `b`, and conclude by the identity theorem on the
 punctured disc, which is connected. -/
 theorem exists_analyticAt_eventuallyEq {P : SemialgPair} {E' : Finset ℂ} {ρ : ℝ} {H : ℂ → ℂ}
@@ -650,9 +651,9 @@ theorem exists_analyticAt_eventuallyEq {P : SemialgPair} {E' : Finset ℂ} {ρ :
     exact ⟨norm_pos_iff.2 (sub_ne_zero.2 hz2), hz1⟩
   exact eventually_of_mem hUmem fun z hz => hEq hz
 
-/-! ## Survey Claim 10.3 (Bridge 2) for a single-valued germ -/
+/-! ## The algebraic-transform claim for a single-valued germ -/
 
-/-- **Survey Claim 10.3 (Bridge 2), conditional on Gauss–Manin regularity, for a pair whose germ
+/-- **The algebraic-transform claim, conditional on Gauss–Manin regularity, for a pair whose germ
 at `∞` is single-valued.**  Every `M*_m` lies in `π𝒫`.
 
 There is no hypothesis on the moments, and none that `H` is algebraic: the singular set of `Φ`
@@ -661,10 +662,10 @@ and moderate growth makes every remaining point of `E'` a pole, so `theorem_mero
 applies.  In particular this contains `bridgeTwo_rational` (a rational germ is single-valued off
 its poles) but is strictly more general.
 
-What is *not* covered is the case the survey's proof is really about: `H` algebraic over `ℂ(s)`
-with nontrivial monodromy.  There `prop:gm` gives moderate growth of each branch separately, and
-the survey compares two continuations by the relative tube formula and averages over the
-branches.  Neither step follows from `prop:gm`. -/
+What is *not* covered is the case the proof is really about: `H` algebraic over `ℂ(s)`
+with nontrivial monodromy.  There Gauss–Manin regularity gives moderate growth of each branch
+separately, and one has to compare two continuations by the relative tube formula and average over
+the branches. Neither step follows from Gauss–Manin regularity. -/
 theorem bridgeTwo_of_singleValued {P : SemialgPair} {E' : Finset ℂ} {ρ : ℝ} {H : ℂ → ℂ}
     (hD : GaussManinData P E' ρ H) (hsv : GermSingleValuedOff ρ H) :
     {a : ℂ | P.mass {a} ≠ 0}.Finite ∧ ∀ m, piP (P.momentStar m) := by
@@ -683,7 +684,7 @@ theorem bridgeTwo_of_singleValued {P : SemialgPair} {E' : Finset ℂ} {ρ : ℝ}
   have hΦdW : ∀ s ∉ (W : Set ℂ), DifferentiableAt ℂ Φ s := by
     intro s hs
     exact hΦd s fun h => hs (by simp only [hWdef, Finset.coe_union, Set.mem_union]; exact Or.inr h)
-  -- the points at which `Φ` may be singular but which `prop:gm` does not account for
+  -- the points at which `Φ` may be singular but which Gauss–Manin regularity does not account for
   set D : Finset ℂ := Z \ E' with hDdef
   have hDW : ∀ d ∈ D, d ∈ W := by
     intro d hd
@@ -792,12 +793,12 @@ theorem bridgeTwo_rational_of_gaussManin (hGM : GaussManinRegularity) (P : Semia
   obtain ⟨E', ρ, H, hD⟩ := hGM P
   exact (bridgeTwo_of_singleValued hD (germSingleValuedOff_of_germIs hD hr)).2 m
 
-/-! ## Towards survey Proposition 11.1: the germ of a moment series has nontrivial monodromy
+/-! ## Towards the dilation independence theorem: nontrivial monodromy
 
-The survey's proof of Proposition 11.1 opens with: *"Continuation of `G` has infinitely many
+The proof of the dilation independence theorem opens with: *"Continuation of `G` has infinitely many
 branches.  Otherwise the elementary symmetric functions of its branches would be single-valued
 with at most poles at the exceptional points by the moderate growth theorem.  They would be
-rational, contradicting Theorem `th:poly`."*
+rational, contradicting the transcendence theorem for polynomials."*
 
 The case of one branch — a single-valued germ — is formalised here for polynomial cube data over
 `ℚ̄`: Gauss–Manin regularity forbids it outright.  The step from "finitely many branches" to "one
@@ -863,11 +864,11 @@ theorem polyPair_mass_eq_zero {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPoly
 /-- **The germ at `∞` of a nonzero polynomial moment series over `ℚ̄` is not single-valued**, if
 Gauss–Manin regularity holds and no `f_i` is constant.
 
-This is the one-branch case of the first step of the survey's proof of Proposition 11.1.  The
-argument is the survey's: a single-valued germ has moderate growth, so it is meromorphic with
-poles in `ℚ̄`; Bridge 2 then puts every moment in `π𝒫`; the moments of polynomial cube data over
-`ℚ̄` are algebraic; and `π𝒫 ∩ ℚ̄ = {0}` (which is where `1/π ∉ 𝒫` enters).  So all the moments
-vanish, contrary to hypothesis. -/
+This is the one-branch case of the first step of the proof of the dilation independence theorem.
+The argument: a single-valued germ has moderate growth, so it is meromorphic with
+poles in `ℚ̄`; the algebraic-transform claim then puts every moment in `π𝒫`; the moments of
+polynomial cube data over `ℚ̄` are algebraic; and `π𝒫 ∩ ℚ̄ = {0}` (which is where `1/π ∉ 𝒫` enters).
+So all the moments vanish, contrary to hypothesis. -/
 theorem polyPair_not_germSingleValuedOff {r : ℕ} {n : Fin r → ℕ}
     (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ) (hf : ∀ i s, (f i).coeff s ∈ KZ.Qbar)
     (hh : ∀ i s, (h i).coeff s ∈ KZ.Qbar) (hnc : ∀ i c, f i ≠ MvPolynomial.C c)

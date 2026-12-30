@@ -5,21 +5,21 @@ public import SemialgMoments.New.CauchyAlgebraic
 public import SemialgMoments.New.ConseqBase
 
 /-!
-# The analytic path argument for the disc-to-square family (survey, Proposition 7.6)
+# The analytic path argument for the disc-to-square family
 
 `New/PathMinors.lean` proves the path argument for an abstract analytic path of moment tables.
-This file specialises it to the survey's family `pathDomain u` (defined in `New/Transform.lean`).
+This file specialises it to the family `pathDomain u` (defined in `New/Transform.lean`).
 
 * `isAlgebraic_mk_of_algebraicAtInfty`: if the transform `H(s) = ∫ dA/(s - f)` is algebraic near
   infinity, the formal moment series is algebraic over `ℂ[t]`.
-* `exists_noConst_of_algebraicAtInfty`: removing the constant term.  The survey's substitution
+* `exists_noConst_of_algebraicAtInfty`: removing the constant term.  The substitution
   `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))` is, for `H`, the translation `H_{f+c}(s) = H_f(s-c)`.
 * `square_transcendental`: at `u = 1` the domain is the square `(-1,1)²`, where every nonconstant
-  polynomial has a transcendental moment series (Theorem 1.10(ii), survey `th:poly`).
+  polynomial has a transcendental moment series (Theorem 1.10(ii)).
 * `tendsto_domTable_pathDomain`: the moments tend to those of the square as `u → 1⁻`.
 * `momSeries_domTable_smul`: rescaling the domain.
-* `analyticPathStatement_of_analytic_moments`: Proposition 7.6, given that the moments are
-  analytic in `u`.  That last input is proved in `New/PathAnalytic.lean`.
+* `analyticPathStatement_of_analytic_moments`: the analytic path argument, given that the moments
+  are analytic in `u`.  That last input is proved in `New/PathAnalytic.lean`.
 -/
 
 @[expose] public section
@@ -254,7 +254,7 @@ theorem momSeries_domTable (hΩ : Bornology.IsBounded Ω) (f : MvPolynomial (Fin
 
 /-! ### Removing the constant term
 
-The survey removes the constant term of `f` by the substitution
+The argument removes the constant term of `f` by the substitution
 `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))`.  For the transform `H(s) = s⁻¹ G(s⁻¹)` that substitution
 is the translation `H_{f+c}(s) = H_f(s - c)`. -/
 
@@ -315,7 +315,7 @@ end Planar
 /-! ### The limiting square
 
 At `u = 1` the domain is the open square `(-1,1)²`.  Up to a null set this is the polytope
-`[-1,1]²`, so Theorem 1.10(ii) of the paper (the survey's Theorem `th:poly`) applies: every
+`[-1,1]²`, so Theorem 1.10(ii) of the paper applies: every
 nonconstant polynomial has a transcendental moment series. -/
 
 theorem isPolytopeUnion_square : IsPolytopeUnion (Set.Icc (-1 : Fin 2 → ℝ) 1) := by
@@ -540,12 +540,12 @@ theorem isAlgebraic_of_smul {a : ℂ} (ha : a ≠ 0) {G : PowerSeries ℂ}
   have h1 := h.smul (a⁻¹ • (1 : Polynomial ℂ))
   rwa [smul_assoc, one_smul, smul_smul, inv_mul_cancel₀ ha, one_smul] at h1
 
-/-- **Survey Proposition 7.6, conditional on the analyticity of the moments.**
+/-- **The analytic path argument, conditional on the analyticity of the moments.**
 
 *Hypothesis* (the only input not proved in this file; it is `analyticOnNhd_domTable` in
 `New/PathAnalytic.lean`): each mixed moment
-`u ↦ ∫_{pathDomain u} x^i y^j` is real-analytic on `[0,1)`.  The survey asserts this in the
-caption of its figure ("All mixed moments vary analytically for `0 ≤ u < 1`").
+`u ↦ ∫_{pathDomain u} x^i y^j` is real-analytic on `[0,1)`.  In other words, all mixed
+moments vary analytically for `0 ≤ u < 1`.
 
 *Conclusion*: `AnalyticPathStatement` — outside a countable set of parameters, for every
 rescaling of the domain (in particular the one of area `π`), every nonconstant complex

@@ -6,18 +6,18 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
-# Theorem `thm:conformal`(1): `2 ≤ δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`
+# Conformal images of the disc: `2 ≤ δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`
 
 * `coeff_one_ne_zero_of_injOn` : a polynomial injective on the disc with `P(0) = 0` has
-  `P'(0) ≠ 0` (the manuscript's remark "`a₁ ≠ 0` for such `P`").  If `P = c t^r u(t)` with
+  `P'(0) ≠ 0` (so `a₁ ≠ 0` for such `P`).  If `P = c t^r u(t)` with
   `r ≥ 2`, `u(0) = 1`, then `P = c φ^r` for the local coordinate `φ = t u^{1/r}`, and two points
   with `φ`-values `η` and `ζη`, `ζ = e^{2πi/r}`, have the same image.
-* `two_le_deltaHol` : no holomorphic witness has degree one.  This is the manuscript's argument
-  for `f = αz + γ`: the cutoff `∫ zⁿ = 0` forces `γ = 0`, and then `μ_{n-1} = π a₁ⁿ ā_n ≠ 0`.
+* `two_le_deltaHol` : no holomorphic witness has degree one.  The argument, for
+  `f = αz + γ`: the cutoff `∫ zⁿ = 0` forces `γ = 0`, and then `μ_{n-1} = π a₁ⁿ ā_n ≠ 0`.
 * `conformal_one` : `δ ≤ δ_hol`, `2 ≤ δ_hol` and `δ_hol ≤ ⌈2√n⌉ - 1` together.
 
-The manuscript's `2 ≤ δ` also excludes witnesses `αz + βz̄ + γ` with `αβ ≠ 0`, via part (4),
-that is via Theorem `thm:disc`.  That theorem is not formalised, so `2 ≤ δ` is not stated here.
+The bound `2 ≤ δ` also excludes witnesses `αz + βz̄ + γ` with `αβ ≠ 0`. This needs the disc theorem,
+which is a hypothesis in `New/ConformalDisc.lean`, so `2 ≤ δ` is not stated here.
 -/
 
 @[expose] public section
@@ -244,7 +244,7 @@ theorem two_le_deltaHol {P : ℂ[X]} (h0 : P.eval 0 = 0) (hn : 2 ≤ P.natDegree
     (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
     (mul_ne_zero (pow_ne_zero _ ha1) ((_root_.map_ne_zero _).mpr hlead)))) h1
 
-/-- **Theorem `thm:conformal`(1), holomorphic form.**  For `P` with `P(0) = 0`, of degree
+/-- **Conformal images of the disc, holomorphic form.**  For `P` with `P(0) = 0`, of degree
 `n ≥ 2`, injective on the disc:
 
   `δ(P𝔻) ≤ δ_hol(P𝔻)`,  `2 ≤ δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`. -/

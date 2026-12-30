@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.ThmCDens
 
 /-!
-# Lemma `stieltjes` of the variation manuscript
+# Lemma `stieltjes` of the paper
 
 Let `H(s) = C ∫ dμ(z)/(s - f₀(z))` be the Cauchy transform of the measure `C · (f₀)_* μ`. If `H`
 extends across an interval of the real axis from above and from below, by functions `H⁺` and `H⁻`

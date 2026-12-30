@@ -8,11 +8,11 @@ public import SemialgMoments.New.ArithVarNHyp
 **`varInclusion_of_hyps`**: `LiftHyp n`, `LocSysHyp`, `LerayHyp` (for the cube data of dimension
 `≤ n`) and `TransportHyp n` imply `VarInclusion n`.
 
-Proved here (paper §4.5): the seed (the standard cube avoids `F_s` for `|s|` large, so the moment
-series is a `B`-germ near `t = 0`), the passage `t ↔ s = 1/t` and the sum over the pieces of the
-local systems (`tSys_branchSys`), the comparison of two branches by the Leray hypothesis applied to
-the difference of the two chains (`tSys_diff`), and, through `inTwoPiI_of_branchSys`, the handling
-of the two paths of `VarOf` (through singular points as well) and of the ray.
+Proved here (paper Section 8.4): the seed (the standard cube avoids `F_s` for `|s|` large, so the
+moment series is a `B`-germ near `t = 0`), the passage `t ↔ s = 1/t` and the sum over the pieces of
+the local systems (`tSys_branchSys`), the comparison of two branches by the Leray hypothesis applied
+to the difference of the two chains (`tSys_diff`), and, through `inTwoPiI_of_branchSys`, the
+handling of the two paths of `VarOf` (through singular points as well) and of the ray.
 -/
 
 @[expose] public section

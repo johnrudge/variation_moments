@@ -6,11 +6,11 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-!
-# `VarInclusion n`: the geometric objects of the paper (§4), concretely
+# `VarInclusion n`: the geometric objects of the paper (Section 8), concretely
 
 This file sets up, with Mathlib only, the objects of the paper's proof of `𝒱_n ⊆ 2πi ℐ_{n-1}`
-(paper, §4.1–§4.5), so that the classical inputs can be stated as narrow hypotheses about them
-(`New/ArithVarNHyp.lean`).
+(paper, Sections 8.1–8.4), so that the classical inputs can be stated as narrow hypotheses about
+them (`New/ArithVarNHyp.lean`).
 
 * `CubeDatum`: the output of Lemma lift.  A smooth affine variety
   `Y = {y ∈ ℂ^{p+k} : P₁(y) = ⋯ = P_k(y) = 0, h(y) ≠ 0}` cut out by complex polynomials (over `ℚ̄`

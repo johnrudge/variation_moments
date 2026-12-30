@@ -9,7 +9,7 @@ public import SemialgMoments.Families.MonoZero
 
 `thmD_any`, `cor_reducible_any` and `cor_algebraic_any` state Theorem D and Corollary reducible
 in the fraction field `FN` of the Nilsson ring, with the monodromy group `Γ` the free group on the
-loops. Here they are restated with the objects of the manuscript only: germs at the base point,
+loops. Here they are restated with the objects of the paper only: germs at the base point,
 continuation along loops, the span `V` of the continuations of `G` and the span `W` of the
 differences `γG - G`, subspaces of `V` stable under continuation along every loop, and rational
 functions as quotients of polynomials.
@@ -31,7 +31,7 @@ namespace SemialgMoments.ThmE.Analytic
 
 open SemialgMoments.ArithVar SemialgMoments.Monodromy SemialgMoments.DiffWr
 
-/-! ## The objects of the manuscript -/
+/-! ## The objects of the paper -/
 
 /-- The germ `u` at `a` continues along `γ` from `a` to `b`, ending with the germ `v`. -/
 def GContTo {a b : ℂ} (γ : Path a b) (u : Germ (𝓝 a) ℂ) (v : Germ (𝓝 b) ℂ) : Prop :=

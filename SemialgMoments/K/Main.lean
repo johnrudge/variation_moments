@@ -16,7 +16,7 @@ Definitions needed to read the statements:
 `[IsRealClosed k]` is Mathlib's class. By `isRealClosed_iff` it says that every real number which is
 algebraic over `k` lies in `k`.
 
-The numbers are those of the manuscript `manuscripts/mass/mass.tex`. `K/Special.lean` compares the
+The numbers are those of the companion paper on `mass_moments`. `K/Special.lean` compares the
 case `k = ℝ_alg` with `SemialgMoments.Main`, and treats `k = ℝ`.
 -/
 

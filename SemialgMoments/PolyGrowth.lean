@@ -5,7 +5,7 @@ public import SemialgMoments.PolyThms
 /-!
 # Exponential growth for polynomials with arbitrary complex coefficients
 
-`theorem_poly_ii` (paper, `thm:poly` (ii)) and `corollary_cubegrowth` (paper, `cor:cubegrowth`),
+`theorem_poly_ii` (paper, `thm:poly` (ii)) and `corollary_cubegrowth`,
 deduced from the growth theorem over `ℝ`, stated as `PolyGrowth`.
 -/
 

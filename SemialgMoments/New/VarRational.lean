@@ -5,14 +5,14 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-# Claim 11.4: the rational structure of the monodromy supplies the combination of branches
+# The branch space claim: the combination of branches from the rational structure
 
 `New/BranchArith.lean` proves the arithmetic branch theorem
 (`BranchArith.trivialCosocle_of_periodCoeff`): period coefficient data `PeriodCoeff ρ Y U c` for
 the radical `U`, **together with one combination `Z = Σ a_g · gY` of branches, with weights in `𝒫`
-summing to `1`, that is invariant modulo `U`**, give survey Claim 11.4.  The combination was a
+summing to `1`, that is invariant modulo `U`**, give the branch space claim.  The combination was a
 hypothesis there; on paper it comes from the rational structure of the local system
-(`notes/questions/q1_globally_bounded_collapse.md`, Theorem 1: lift the idempotent of the trivial
+(lift the idempotent of the trivial
 block of the semisimple quotient of the image of `ℚ[Γ]`).
 
 This file proves that step.  The rational structure enters only through
@@ -40,8 +40,8 @@ and acts on every subquotient).
   `Σ a_g = 1`, mapping `V` into **every** maximal proper invariant subspace with non-trivial
   quotient.  (Products of the combinations for the single subspaces; a minimal range exists
   because `V` is finite-dimensional.)
-* `trivialCosocle_of_rational` — **Claim 11.4 from period coefficient data on the radical and the
-  rational structure**: the combination `Z` is no longer a hypothesis.
+* `trivialCosocle_of_rational` — **The branch space claim from period coefficient data on the
+  radical and the rational structure**: the combination `Z` is no longer a hypothesis.
 
 ## Checks
 
@@ -49,16 +49,16 @@ and acts on every subquotient).
   satisfies `hfin` over `ℚ̄` with the two loops `1, γ`, the line `⟨1/t⟩` is the radical, and the
   theorem returns `TrivialCosocle`, in agreement with `BranchArith.logModel_claim`.
 * Guard for `hfin`: `guard_fin` — for the character with eigenvalue `1 + π`
-  (`BranchArith.powRep`) the radical is `0`, period coefficient data exist for it, and Claim 11.4
-  fails; so `hfin` cannot be dropped.  `powRep_not_fin` is the contrapositive: no finite set of
-  powers of `1 + π` spans all of them over `ℚ̄`.
+  (`BranchArith.powRep`) the radical is `0`, period coefficient data exist for it, and the branch
+  space claim fails; so `hfin` cannot be dropped.  `powRep_not_fin` is the contrapositive: no finite
+  set of powers of `1 + π` spans all of them over `ℚ̄`.
 * Guard for `simple` in the core: `guard_simple` — for `logRep` (not simple) `1` is not in the
   span of the `ρ g - 1`, although `hfin` holds and the action is non-trivial.
 
 ## What is not formalised
 
 That the branch space of a `SemialgPair` satisfies `hfin`, and the period coefficient data for
-its radical (clause `var` is the statement (Var) of the write-up).
+its radical (clause `var` is the statement (Var)).
 -/
 
 open Problem26 Finset
@@ -592,7 +592,8 @@ theorem exists_combo_mod_radical [FiniteDimensional ℂ V]
   rw [← hx]
   exact augGraph_preserves ρ F hT0 hM (hTMv x)
 
-/-- **Claim 11.4 from period coefficient data on the radical and the rational structure.**
+/-- **The branch space claim from period coefficient data on the radical and the rational
+structure.**
 
 Let `V` be finite-dimensional, let every `ρ g` be an `F`-combination of finitely many of them,
 `F ⊆ 𝒫` a subfield of `ℂ`, and let `U` be the radical (the intersection of the maximal proper

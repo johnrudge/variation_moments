@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!
-# Survey Claim 10.4 (fixed dimension): the first row cannot be lowered
+# The fixed-dimension claim: the first row cannot be lowered
 
 For every `n ≥ 0` there is a one-term semialgebraic pair in exactly `n + 1` real variables whose
 transform is `H(s) = π^{n+1}/s`: take
@@ -19,14 +19,14 @@ The observable is the Cayley transform of the first coordinate, so `∫ f^m g = 
 Consequences, all unconditional:
 
 * `sharpPair_moment`, `sharpPair_momentStar`, `sharpPair_algebraicGerm`: the pair.
-* `exists_pair_pi_pow`: `π^k/s` is realised with `k` variables (the upper bound in the survey's
-  remark after "Why neither bound can be lowered").
+* `exists_pair_pi_pow`: `π^k/s` is realised with `k` variables (the upper bound).
 * `fixedDimension_first_row_sharp`: in `FixedDimensionStatement` the space `π𝒮_{n-1}` cannot be
   replaced by `π𝒮_{n-2}` for any `n ≥ 1`; equivalently, the hypothesis `IsPolyData` cannot be
   dropped from `FixedDimensionPolyStatement`.
 * `fixedDimension_dim_guard`: the hypothesis "at most `n` variables" cannot be dropped from
   `FixedDimensionStatement`: with `n + 1` variables the conclusion for `n` fails.
-* `fixedDimension_pi_pow_exact`: conditional on Claim 10.4, `π^k/s` needs exactly `k` variables.
+* `fixedDimension_pi_pow_exact`: conditional on the fixed-dimension claim, `π^k/s` needs exactly `k`
+  variables.
 -/
 
 @[expose] public section
@@ -256,7 +256,7 @@ theorem sharpPair_algebraicGerm (n : ℕ) : (sharpPair n).AlgebraicGerm := by
   rw [SemialgPair.AlgebraicGerm, h]
   exact PS.alg_C ℂ _
 
-/-! ## Consequences for Claim 10.4 -/
+/-! ## Consequences for the fixed-dimension claim -/
 
 /-- **`π^k/s` is realised in `k` variables** (`k ≥ 1`), by a pair without atoms. -/
 theorem exists_pair_pi_pow {k : ℕ} (hk : 1 ≤ k) :
@@ -266,10 +266,10 @@ theorem exists_pair_pi_pow {k : ℕ} (hk : 1 ≤ k) :
   exact ⟨sharpPair n, sharpPair_N n, sharpPair_algebraicGerm n, sharpPair_mass n,
     sharpPair_momentStar n⟩
 
-/-- **The first row of Claim 10.4 cannot be lowered.**  For every `n ≥ 1` there is a pair in `n`
-variables with algebraic (indeed rational) transform for which the conclusion of the *second*
-row fails: `M*_0 = π^n` is non-zero when `n = 1`, and is not in `π𝒮_{n-2}` when `n ≥ 2`.  So
-`π𝒮_{n-1}` is best possible in `FixedDimensionStatement`, and the hypothesis `IsPolyData` cannot
+/-- **The first row of the fixed-dimension claim cannot be lowered.**  For every `n ≥ 1` there is a
+pair in `n` variables with algebraic (indeed rational) transform for which the conclusion of the
+*second* row fails: `M*_0 = π^n` is non-zero when `n = 1`, and is not in `π𝒮_{n-2}` when `n ≥ 2`.
+So `π𝒮_{n-1}` is best possible in `FixedDimensionStatement`, and the hypothesis `IsPolyData` cannot
 be dropped from `FixedDimensionPolyStatement`. -/
 theorem fixedDimension_first_row_sharp {n : ℕ} (hn : 1 ≤ n) :
     ∃ P : SemialgPair, (∀ i, P.N i ≤ n) ∧ P.AlgebraicGerm ∧
@@ -302,8 +302,8 @@ theorem fixedDimension_first_row_sharp {n : ℕ} (hn : 1 ≤ n) :
       have := (pi_pow_mem_saSpan_iff hd).1 hy
       omega
 
-/-- **The dimension hypothesis of Claim 10.4 cannot be dropped.**  For every `n ≥ 1` there is a
-pair with algebraic transform, in `n + 1` variables, for which `M*_0 ∉ π𝒮_{n-1}`. -/
+/-- **The dimension hypothesis of the fixed-dimension claim cannot be dropped.**  For every `n ≥ 1`
+there is a pair with algebraic transform, in `n + 1` variables, for which `M*_0 ∉ π𝒮_{n-1}`. -/
 theorem fixedDimension_dim_guard {n : ℕ} (hn : 1 ≤ n) :
     ∃ P : SemialgPair, (∀ i, P.N i ≤ n + 1) ∧ P.AlgebraicGerm ∧
       ¬ ∃ y ∈ saSpan (n - 1), P.momentStar 0 = (Real.pi : ℂ) * y := by
@@ -316,9 +316,9 @@ theorem fixedDimension_dim_guard {n : ℕ} (hn : 1 ≤ n) :
   have := (pi_pow_mem_saSpan_iff hn).1 hy
   omega
 
-/-- **Conditional on Claim 10.4, `π^k/s` needs exactly `k` variables** (survey §10, the remark
-after "Why neither bound can be lowered", first half).  The realisation in `k` variables is
-unconditional (`exists_pair_pi_pow`); only the lower bound uses the claim. -/
+/-- **Conditional on the fixed-dimension claim, `π^k/s` needs exactly `k` variables**.  The
+realisation in `k` variables is unconditional (`exists_pair_pi_pow`); only the lower bound uses the
+claim. -/
 theorem fixedDimension_pi_pow_exact (h : FixedDimensionStatement) {n k : ℕ} (hn : 1 ≤ n)
     (hk : 1 ≤ k) :
     (∃ P : SemialgPair, (∀ i, P.N i ≤ n) ∧ P.AlgebraicGerm ∧

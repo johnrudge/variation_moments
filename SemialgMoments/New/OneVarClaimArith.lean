@@ -7,7 +7,7 @@ public import SemialgMoments.New.CurveContour
 /-!
 # The arithmetic step for algebraic acquired terms (Hankel congruence, `π ∉ ℚ̄`)
 
-Steps 4–5 of `notes/var_proof.md` §3, for a power series `Y = Σ M_m t^m` with algebraic
+The arithmetic steps, for a power series `Y = Σ M_m t^m` with algebraic
 coefficients whose branches are `Y + 2πi Σ_i n_i A_i`, the `A_i` being finitely many germs
 permuted by the loops.
 

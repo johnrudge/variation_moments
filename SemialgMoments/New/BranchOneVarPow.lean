@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
-# Survey Claim 11.4 (branch space) for the observable `x^k`: multivalued acquired terms
+# The branch space claim for the observable `x^k`: multivalued acquired terms
 
 `New/BranchClaimOneVar.lean` proves the claim for the observable `x` against polynomial
 densities on intervals, where every difference `γY - Y` is single-valued and the monodromy is
@@ -21,8 +21,8 @@ through `μ_k` and is not unipotent (for `x²` on `(0,1)` see `New/BranchOneVarS
 `W = ℂ·t^{-1/2}` and the circle about `0` acts on `W` by `-1`).
 
 **Candid remark: no arithmetic is used, and none is needed.**  The endpoints are arbitrary real
-numbers and the coefficients of the densities arbitrary complex numbers.  `var_proof.md` §3
-proves the one-variable case through "finite quotient, averaging, Wronskian, Hankel congruence,
+numbers and the coefficients of the densities arbitrary complex numbers.  One can also
+prove the one-variable case through "finite quotient, averaging, Wronskian, Hankel congruence,
 `π` transcendental".  For polynomial observables and polynomial densities that detour is
 unnecessary: the moment series is holomorphic at `t = 0`, so the local monodromy `r` at `0`
 fixes `Y`; the acquired terms are functions of `t^{1/k}` (total ramification at `0`), so `r` has
@@ -464,10 +464,11 @@ theorem branches_powLog (H : PowLog k ρ S R q u L Yf) (hk : 0 < k) {t₀ : ℝ}
   obtain ⟨m, hm⟩ := cont_powLog H hk ht0 ht1 γ hre
   exact ⟨ζ, hζ, m, hγ.unique hm⟩
 
-/-! ### 4. Claim 11.4 for germs of logarithmic type in a `k`-th root -/
+/-! ### 4. The branch space claim for germs of logarithmic type in a `k`-th root -/
 
-/-- **Claim 11.4 for germs of logarithmic type in a `k`-th root.**  At every `t₀ ∈ (0, ρ^k)`
-outside `S`, the germ of `Yf` (if nonzero) satisfies the conclusion of Claim 11.4.
+/-- **The branch space claim for germs of logarithmic type in a `k`-th root.**  At every
+`t₀ ∈ (0, ρ^k)` outside `S`, the germ of `Yf` (if nonzero) satisfies the conclusion of the branch
+space claim.
 
 The differences `γY - Y` are combinations of the multivalued functions `q_i(ζ z^{1/k})`, which
 the monodromy permutes through the cyclic group `μ_k`; the monodromy is not unipotent.  The
@@ -738,8 +739,8 @@ theorem powLog_interval (hk : 0 < k) {ρ : ℝ} (hρ : 0 < ρ)
     · exact key _ (hab j).1
     · exact key _ (hab j).2
 
-/-- **Claim 11.4 for the observable `x^k` against polynomial densities on finitely many real
-intervals** (`k ≥ 1`): the moments are `M_m = Σ_j ∫_{a_j}^{b_j} x^{km} p_j(x) dx`.
+/-- **The branch space claim for the observable `x^k` against polynomial densities on finitely many
+real intervals** (`k ≥ 1`): the moments are `M_m = Σ_j ∫_{a_j}^{b_j} x^{km} p_j(x) dx`.
 
 No hypothesis on the endpoints or on the coefficients of the densities: **no arithmetic is
 used**, although for `k ≥ 2` the acquired terms `p_j(ζ t^{-1/k}) ζ t^{-1/k}` are multivalued and
@@ -769,8 +770,8 @@ theorem claimFor_interval_pow (hk : 0 < k) (hne : ∃ m, intervalMoment n a b p 
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0]
   exact h1
 
-/-- Claim 11.4 for every semialgebraic pair whose moments are those of the observable `x^k`
-against polynomial densities on finitely many intervals. -/
+/-- The branch space claim for every semialgebraic pair whose moments are those of the observable
+`x^k` against polynomial densities on finitely many intervals. -/
 theorem claimFor_pair_of_interval_pow (hk : 0 < k) (P : SemialgPair)
     (hP : ∀ m, P.moment m = intervalMoment n a b p (k * m)) (hne : ∃ m, P.moment m ≠ 0) :
     ClaimFor P.moment := by

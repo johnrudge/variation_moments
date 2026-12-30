@@ -4,7 +4,7 @@ public import SemialgMoments.New.GaussRealTop
 public import SemialgMoments.New.RealTopFactorialCor
 
 /-!
-# Gaussian integrals with a real top layer: Theorem 2.2 of bridge 5 and its corollaries
+# Gaussian integrals with a real top layer: the asymptotic theorem and its corollaries
 
 `f = c R(x) + q(x)`, `c ≠ 0`, `R ∈ ℝ[x₁,…,x_n]` homogeneous of degree `d ≥ 2`, `R ≠ 0`,
 `q ∈ ℂ[x]` of degree `≤ d - 2`, `E(g) = ∫_{ℝ^n} g(x) exp(-|x|²) dx` (`gaussL`).
@@ -45,7 +45,7 @@ def gaussRatio (c : ℂ) (R : MvPolynomial (Fin n) ℝ) (q : MvPolynomial (Fin n
 def gTop (d : ℕ) (q : MvPolynomial (Fin n) ℂ) (ω : eSphere n) : ℂ :=
   evalR (homogeneousComponent (d - 2) q) (WithLp.ofLp (ω : EuclideanSpace ℝ (Fin n)))
 
-/-- **Bridge 5, Theorem 2.2, asymptotic form.** -/
+/-- **Real top layer, Gaussian case, asymptotic form.** -/
 theorem gauss_realTopAsymp {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}
     (hq : q.totalDegree + 2 ≤ d) :
@@ -117,7 +117,7 @@ theorem gP_ne_zero {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin n) ℝ} (hR :
     simp only [Complex.ofReal_zero, mul_zero] at h2
     exact_mod_cast h2
 
-/-- **Bridge 5, Theorem 2.2.** -/
+/-- **Real top layer, Gaussian case.** -/
 theorem gauss_realTop_weak {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}
     (hq : q.totalDegree + 2 ≤ d) {l : ℕ → ℕ} (hl : Tendsto l atTop atTop)
@@ -140,7 +140,7 @@ theorem gauss_realTop_weak {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolyno
   refine h2.congr fun j => ?_
   rw [gaussRatio_eq hn hR, div_div]
 
-/-- **Bridge 5, Theorem 2.2, constant case.** -/
+/-- **Real top layer, Gaussian case, constant case.** -/
 theorem gauss_realTop_const {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}
     (hq : q.totalDegree + 2 ≤ d) {w : ℂ}
@@ -158,7 +158,8 @@ theorem gauss_realTop_const {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolyn
   rw [gaussRatio, h0, zero_div] at hl
   exact hl rfl
 
-/-- **Bridge 5, Theorem 2.2, item 1.** If `deg q ≤ d - 3` then `E(f^{2ℓ}) ~ c^{2ℓ} E(R^{2ℓ})`. -/
+/-- **Real top layer, Gaussian case, item 1.** If `deg q ≤ d - 3` then
+`E(f^{2ℓ}) ~ c^{2ℓ} E(R^{2ℓ})`. -/
 theorem gauss_realTop_gap_three {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}
     (hq : q.totalDegree + 3 ≤ d) :
@@ -168,8 +169,8 @@ theorem gauss_realTop_gap_three {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvP
     rw [gTop, homogeneousComponent_eq_zero (d - 2) q (by omega), evalR, map_zero, mul_zero, zero_div]
   rwa [Complex.exp_zero] at h
 
-/-- **Bridge 5, Theorem 2.2, item 2.** If `p_{d-2}/c` has real coefficients then `E(f^{2ℓ}) ≠ 0`
-for all large `ℓ`. -/
+/-- **Real top layer, Gaussian case, item 2.** If `p_{d-2}/c` has real coefficients then
+`E(f^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 theorem gauss_realTop_real {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}
     (hq : q.totalDegree + 2 ≤ d)
@@ -202,8 +203,8 @@ theorem gauss_realTop_real {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolyno
   rw [h0, zero_div] at hl
   exact hl rfl
 
-/-- **Bridge 5, Theorem 2.2, item 3.** If the maximisers of `|R|` on the sphere are among `±ω₀`,
-then `E(f^{2ℓ})/(c^{2ℓ} E(R^{2ℓ})) → exp(2 p_{d-2}(ω₀)/(d c R(ω₀)))`; in particular
+/-- **Real top layer, Gaussian case, item 3.** If the maximisers of `|R|` on the sphere are among
+`±ω₀`, then `E(f^{2ℓ})/(c^{2ℓ} E(R^{2ℓ})) → exp(2 p_{d-2}(ω₀)/(d c R(ω₀)))`; in particular
 `E(f^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 theorem gauss_realTop_antipodal {d : ℕ} (hn : 1 ≤ n) (hd : 2 ≤ d) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin n) ℂ}

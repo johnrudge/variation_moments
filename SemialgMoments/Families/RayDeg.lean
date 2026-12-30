@@ -5,7 +5,7 @@ public import SemialgMoments.Families.Rays1Aff
 /-!
 # Corollary raycoeff with the bound on the degree in `log r`
 
-The manuscript sets `𝒮_q = 0` for `q < 0`, so the coefficient of `r^β (log r)^j` of a branch
+The paper sets `𝒮_q = 0` for `q < 0`, so the coefficient of `r^β (log r)^j` of a branch
 vanishes for `j > n`. `coeff_of_inI`, `raycoeff1_ray`, `raycoeff1_aff` state membership in
 `saSpan (n - j)` with truncated subtraction; the versions here add the vanishing.
 -/

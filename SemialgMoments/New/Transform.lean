@@ -4,9 +4,9 @@ public import SemialgMoments.New.Witness
 public import SemialgMoments.R.Pair
 
 /-!
-# The transform `H` and the degree invariants (survey, §7)
+# The transform `H` and the degree invariants
 
-`H_{Ω,f}(s) = ∫_Ω dA/(s - f)`.  The survey minimises `deg f` subject to each of five
+`H_{Ω,f}(s) = ∫_Ω dA/(s - f)`.  We minimise `deg f` subject to each of five
 requirements on `H`, giving `δ ≥ δ_simp ≥ δ_rat ≥ δ_alg` and `δ ≥ δ_ev ≥ δ_rat`.
 Each requirement is read as a condition on the germ of `H` at infinity.
 -/
@@ -74,7 +74,7 @@ def deltaSimp (Ω : Set ℂ) : ℕ∞ :=
   sInf ((fun f : MvPolynomial (Fin 2) ℂ => (f.totalDegree : ℕ∞)) ''
     {f | 0 < f.totalDegree ∧ SimplePolesAtInfty (cauchy Ω f)})
 
-/-- **`δ_alg ≤ δ_rat`**, the first link of the survey's chain. -/
+/-- **`δ_alg ≤ δ_rat`**, the first link of the chain. -/
 theorem deltaAlg_le_deltaRat (Ω : Set ℂ) : deltaAlg Ω ≤ deltaRat Ω := by
   refine le_sInf ?_
   rintro b ⟨f, ⟨hpos, hrat⟩, rfl⟩
@@ -96,14 +96,13 @@ structure PolyAuto where
   left_inv : ∀ z, invFun (toFun z) = z
   right_inv : ∀ z, toFun (invFun z) = z
 
-/-! ### Statements of the survey's §7–§8 claims
+/-! ### Statements of further claims
 
-The following are *statements*, written as `Prop`-valued definitions, not theorems.  The survey
-attributes each to an external note and gives no proof that is complete within it; several it
-calls "proposed".  Recording them in Lean fixes their meaning precisely and lets any future
+The following are *statements*, written as `Prop`-valued definitions, not theorems.  None
+is proved here. Recording them in Lean fixes their meaning precisely and lets any future
 proof be checked against the intended claim.  Nothing below is asserted. -/
 
-/-- **Survey Claim 7.1 (polynomial images of the disc).**  Not proved here: the survey's argument
+/-- **The orbit claim (polynomial images of the disc).**  Not proved here: the argument
 rests on the Deligne invariant cycle theorem. -/
 def OrbitClaim : Prop :=
   ∀ T : PolyAuto, ∀ Ω : Set ℂ, Ω = T.toFun '' (ball 0 1) →
@@ -114,21 +113,21 @@ def OrbitClaim : Prop :=
 def planeSet (Ω : Set ℂ) : Set (Fin 2 → ℝ) :=
   {p | (⟨p 0, p 1⟩ : ℂ) ∈ Ω}
 
-/-- The conclusion of survey Claim 8.3 for a polynomial `f` of degree `d`: the top homogeneous
+/-- The conclusion of the leading-form claim for a polynomial `f` of degree `d`: the top homogeneous
 part `f_d` has a linear factor `ℓ` of multiplicity `k > d/2`, and for `d ≥ 3` the same `ℓ`
 divides `f_{d-1}`. -/
 def HasMajorityFactor (f : MvPolynomial (Fin 2) ℂ) (d : ℕ) : Prop :=
   ∃ (ℓ : MvPolynomial (Fin 2) ℂ) (k : ℕ), ℓ.totalDegree = 1 ∧ d < 2 * k ∧
     ℓ ^ k ∣ f.homogeneousComponent d ∧ (3 ≤ d → ℓ ∣ f.homogeneousComponent (d - 1))
 
-/-- **Survey Claim 8.3 (leading form).**  For a bounded *semialgebraic* planar domain of positive
+/-- **The leading-form claim.**  For a bounded *semialgebraic* planar domain of positive
 area (arbitrary real parameters), if the transform of `P(f)` is rational for some nonconstant
 `P`, the top homogeneous part `f_d` (`d ≥ 2`) has a linear factor of multiplicity `> d/2`, and for
 `d ≥ 3` the same factor divides `f_{d-1}`.
 
 Proved **conditionally** in `New/LeadingForm.lean`:
-`leadingFormClaim_of_moveLemma : MoveLemma → LeadingFormClaim`.  The algebraic half of the proof
-proposed in `notes/shape/structure.tex` (Theorem `infty`) is formalised there
+`leadingFormClaim_of_moveLemma : MoveLemma → LeadingFormClaim`.  The algebraic half of a
+proposed proof is formalised there
 (`LeadingForm.widthIneq_of_not_hasMajorityFactor`: failing the leading-form condition implies the
 width inequality at every level).  The transcendental half, Lemma `move`, is the explicit
 hypothesis `MoveLemma`; it transports the area chain in `ℂ²` using Hardt triviality, the
@@ -190,7 +189,7 @@ theorem not_pow_dvd_sumsq (ℓ : MvPolynomial (Fin 2) ℂ) (k : ℕ) (hℓ : ℓ
   have : (C 2 * X 1 : MvPolynomial (Fin 2) ℂ) = 0 := by simp at hb
   exact mul_ne_zero (by simp) (X_ne_zero 1) this
 
-/-- The survey's remark after Claim 8.3: `x² + y²` fails the leading-form test, so (granting
+/-- The remark after the leading-form claim: `x² + y²` fails the leading-form test, so (granting
 `LeadingFormClaim`) no polynomial with this top part has a rational transform on a bounded
 semialgebraic domain. -/
 theorem not_hasMajorityFactor_sumsq :
@@ -201,12 +200,12 @@ theorem not_hasMajorityFactor_sumsq :
   rw [homogeneousComponent_of_mem hhom] at hdvd
   simp at hdvd
   exact not_pow_dvd_sumsq ℓ k hℓ (by omega) hdvd
-/-- **The disc-to-square family** of the survey (§7, "From the disc to a square"): for
+/-- **The disc-to-square family**: for
 `0 ≤ u < 1` the component containing the origin of `x² + y² - u x² y² < 1`, that is
 `|x| < 1`, `|y| < √((1 - x²)/(1 - u x²))`, written without division.
 
 Sanity checks below: `pathDomain 0` is the unit disc, `pathDomain 1` is the open square
-`(-1,1)²`, inside the strip `|x| < 1` membership is the survey's inequality
+`(-1,1)²`, inside the strip `|x| < 1` membership is the inequality
 (`mem_pathDomain_iff`), and for `u < 1` the sublevel set `x² + y² - u x² y² < 1` does not meet
 the lines `x = ±1` (`not_sublevel_of_abs_re_eq_one`), so the component of the origin stays in the
 strip. -/
@@ -245,7 +244,7 @@ theorem pathDomain_one : pathDomain 1 = {z : ℂ | |z.re| < 1 ∧ |z.im| < 1} :=
   constructor <;> intro h <;> nlinarith
 
 open scoped Pointwise in
-/-- **Survey Proposition 7.6 (analytic path argument).**  In the disc-to-square family
+/-- **The analytic path argument.**  In the disc-to-square family
 `pathDomain u`, `0 ≤ u < 1`, outside a countable set of parameters every nonconstant complex
 polynomial has a transcendental moment series; and the same holds after rescaling each domain
 (in particular after scaling it to area `π`).
@@ -253,7 +252,7 @@ polynomial has a transcendental moment series; and the same holds after rescalin
 "Transcendental moment series" is expressed through the transform `H(s) = s⁻¹ G(s⁻¹)`.
 
 An earlier version of this definition took the family as a *parameter* `Ωfam : ℝ → Set ℂ` and so
-never said which family the survey means.
+never said which family is meant.
 
 Proved in `New/PathAnalytic.lean` (`SemialgMoments.Path.analyticPathStatement`). -/
 def AnalyticPathStatement : Prop :=
@@ -264,7 +263,7 @@ def AnalyticPathStatement : Prop :=
 /-- The half-length of the stadium's core segment, `c = (1 - r²)/(4r)`. -/
 def stadiumC (r : ℝ) : ℝ := (1 - r ^ 2) / (4 * r)
 
-/-- **The stadium `S_r`** of the survey, §8: for `0 < r < 1` the points within distance `r` of
+/-- **The stadium `S_r`**: for `0 < r < 1` the points within distance `r` of
 the horizontal segment from `-cπ` to `cπ`, where `c = (1-r²)/(4r)`.
 
 The factor `π` in the half-length is essential and is not decoration: it makes the total area
@@ -285,10 +284,10 @@ theorem zero_mem_stadium {r : ℝ} (hr : 0 < r) (hr1 : r < 1) : (0 : ℂ) ∈ st
     positivity
   simpa using mul_nonneg hc Real.pi_pos.le
 
-/-- **Survey Proposition 8.1 (stadium).**  Every nonconstant complex polynomial on `S_r` has
+/-- **The stadium theorem.**  Every nonconstant complex polynomial on `S_r` has
 transcendental moment series, and every mixed moment lies in `π ℚ[π²]`.
 
-Not proved.  The transcendence half depends on the method of survey Proposition 7.6 (proved for
+Not proved.  The transcendence half depends on the method of the analytic path argument (proved for
 the disc-to-square family in `New/PathAnalytic.lean`); the moment half is proved
 for the disc in `New/DiscMoments.lean` (`mixed_moment_disc`), which is the cap contribution. -/
 def StadiumStatement : Prop :=
@@ -299,7 +298,7 @@ def StadiumStatement : Prop :=
       (∫ z in stadium (r : ℝ), z.re ^ i * z.im ^ j)
         = Real.pi * ((p.map (algebraMap ℚ ℝ)).eval (Real.pi ^ 2)))
 
-/-- **Survey Claim 7.7 (matching finitely many measurements).**  For every `N` there are two
+/-- **The matching claim (matching finitely many measurements).**  For every `N` there are two
 domains of area `π` agreeing on all moments of total order `≤ N`, one with no algebraic witness
 at any degree and the other carrying a witness `z^k` for some `k > N`. -/
 def MatchingStatement : Prop :=
@@ -309,12 +308,12 @@ def MatchingStatement : Prop :=
       (∫ z in Ω₁, z.re ^ i * z.im ^ j) = ∫ z in Ω₂, z.re ^ i * z.im ^ j) ∧
     deltaAlg Ω₁ = ⊤ ∧ ∃ k : ℕ, N < k ∧ IsWitness Ω₂ (Zpoly ^ k)
 
-/-- The survey's "lens" `L = {|y| < √3/2, |x| < √(1-y²) - 1/4}` (§8): two circular arcs, from
+/-- The "lens" `L = {|y| < √3/2, |x| < √(1-y²) - 1/4}`: two circular arcs, from
 the unit circles centred at `±1/4`, joined by two horizontal segments. -/
 def lens : Set ℂ :=
   {z : ℂ | |z.im| < Real.sqrt 3 / 2 ∧ |z.re| < Real.sqrt (1 - z.im ^ 2) - 1 / 4}
 
-/-- The survey's sixfold oval `O_d = {r² < 1 + d cos 6θ}` (§8), origin included, written
+/-- The sixfold oval `O_d = {r² < 1 + d cos 6θ}`, origin included, written
 polynomially: `r⁸ < r⁶ + d · Re z⁶` away from the origin. -/
 def oval (d : ℝ) : Set ℂ :=
   {z : ℂ | z = 0 ∨ ‖z‖ ^ 8 < ‖z‖ ^ 6 + d * (z ^ 6).re}
@@ -326,17 +325,16 @@ theorem zero_mem_lens : (0 : ℂ) ∈ lens := by
 
 theorem zero_mem_oval (d : ℝ) : (0 : ℂ) ∈ oval d := Or.inl rfl
 
-/-- The lower-bound form `b ≤ δ_rat Ω` used in survey Claim 8.2. -/
+/-- The lower-bound form `b ≤ δ_rat Ω` used in the lens and oval claim. -/
 def BoundaryRestrictionStatement (Ω : Set ℂ) (b : ℕ) : Prop :=
   (b : ℕ∞) ≤ deltaRat Ω
 
-/-- **Survey Claim 8.2 (restrictions from the boundary)**, in full: `δ_rat(L) ≥ 4`,
+/-- **The lens and oval claim (restrictions from the boundary)**, in full: `δ_rat(L) ≥ 4`,
 `δ_rat(O_d) ≥ 5` for rational `0 < d < 1`, and on `L` rationality in any degree forces `x + iy`
 or `x - iy` to divide the top homogeneous part.  The quantification is over all complex
 coefficients.
 
-Not proved here; the survey calls the bounds *proposed*.  The arguments in
-`notes/quadrature/cubic_traces_dec18.md` and `three_levels_dec18.md` rest on `LeadingFormClaim`,
+Not proved here. The proposed arguments rest on `LeadingFormClaim`,
 on traces over the monodromy of the normalised complex boundary curve, and (for the divisibility
 clause) on the invariant cycle argument behind `OrbitClaim` together with either `1/π ∉ 𝒫` or a
 further proposed planar residue theorem. -/

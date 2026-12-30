@@ -4,7 +4,7 @@ public import SemialgMoments.New.PolyOneVarLocal
 public import SemialgMoments.New.BranchArith
 
 /-!
-# Claim 11.4 from permuted acquired terms and rigidity of rational averages
+# The branch space claim from permuted acquired terms and rigidity of rational averages
 
 Abstract part of milestones B3–B7 (one-variable pairs with algebraic acquired terms).
 
@@ -13,7 +13,7 @@ Abstract part of milestones B3–B7 (one-variable pairs with algebraic acquired 
   `W = span {γY - Y}` depends only on `P g`, and suppose that for every finite average
   `Z = |s|⁻¹ Σ_{g ∈ s} gY` the differences of `Y` lie in the span of the differences of `Z`
   (*rigidity*).  Then every simple quotient of `V` is trivial.
-  The proof is steps 2–3 of `notes/var_proof.md` §3: for a maximal invariant `M` not containing
+  The proof: for a maximal invariant `M` not containing
   `W`, the average over representatives of the image of `P` lies in `M`.
 * `claimAt_of_perm_rigid` — the same for germs and actual continuations: if along every loop
   `Y` continues to `Y + c Σ_i n_i A_i` (`n_i ∈ ℤ`) and the finitely many germs `A_i` are permuted,
@@ -110,7 +110,7 @@ section Germs
 
 variable {S : Set ℂ} {t₀ : ℂ}
 
-/-- **Claim 11.4 from permuted acquired terms and rigidity.**  See the file header. -/
+/-- **The branch space claim from permuted acquired terms and rigidity.**  See the file header. -/
 theorem claimAt_of_perm_rigid (h0 : t₀ ∉ S) {Y : GermAt t₀} (hY : Y ≠ 0) {ι : Type} [Fintype ι]
     (A : ι → GermAt t₀) (c : ℂ)
     (hbr : ∀ γ : Loop S t₀, ∃ (π : Equiv.Perm ι) (n : ι → ℤ),

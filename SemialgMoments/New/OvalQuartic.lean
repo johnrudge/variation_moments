@@ -3,17 +3,16 @@ module
 public import SemialgMoments.New.OvalMoment
 
 /-!
-# The sixfold oval: the last quartic is not a witness (survey Claim 8.2, oval half)
+# The sixfold oval: the last quartic is not a witness (the lens and oval claim, oval half)
 
-`notes/quadrature/three_levels_dec18.md`, §2 argues `δ_rat(Ω_{2h}) ≥ 5`.  Its trace arithmetic
-(§2.1–§2.3) reduces a degree-four polynomial with rational transform to a single *exact witness
+The proposed proof of `δ_rat(Ω_{2h}) ≥ 5` uses a trace arithmetic (`New/OvalTrace.lean`) which
+reduces a degree-four polynomial with rational transform to a single *exact witness
 candidate*, equation (6):
 
   `f = (z+b)²((z+b)(w+e) - 2)`, `w = z̄`,
 
-all of whose positive moments would have to vanish.  §2.4 then excludes (6) by computing
-moments; the note delegates the `h = 3` computation to a script and an earlier audit of this
-repository had the `h ≥ 4` second moment only numerically.  This file makes §2.4 exact.
+all of whose positive moments would have to vanish.  This file excludes (6) by computing moments
+exactly.
 
 ## What is proved (all unconditional)
 
@@ -23,7 +22,7 @@ repository had the `h ≥ 4` second moment only numerically.  This file makes §
   closed form** as polynomials in `b, e, d`.
 * `lastQ_certificate` — the elimination: with `4be = 2 - 3d²` the moments 2, 3, 4 become
   `a₂X + c₂`, `a₃X + c₃`, `a₄X² + b₄X + c₄` in `X = b⁶`; the two resultants in `d` have gcd `d`
-  resp. `d²`, with an explicit Bézout identity.  (The note: "their numerators have gcd one".)
+  resp. `d²`, with an explicit Bézout identity.
 * `lastQ_not_witness_three`, `not_isWitness_lastQuartic` — **(6) is not a witness on `O_d`**
   for `0 < |d| ≤ 1` and all complex `b, e`; `lastQ_conj_not_witness_three` for the candidate
   with `z` and `z̄` exchanged.
@@ -33,8 +32,8 @@ repository had the `h ≥ 4` second moment only numerically.  This file makes §
 * `lastQ_not_witness_four`, `lastQ_not_witness_five` — (6) is not a witness on `Ω_8`, `Ω_10`
   (`b = 0` included, via the exact `h`-th moment).
 * `integral_quadCoord_pow_pos`, `quadCoord_not_eventually_zero` — the moments of order `6j` of
-  the quadratic coordinate `z + c z̄²` are positive for all `j`: the positivity invoked in
-  `cubic_traces_dec18.md` §4.3 and in the shifted-square case of §2.3.
+  the quadratic coordinate `z + c z̄²` are positive for all `j`: this positivity is used
+  for the cubic case and for the shifted-square case.
 
 ## Guards
 
@@ -46,7 +45,7 @@ repository had the `h ≥ 4` second moment only numerically.  This file makes §
 
 The reduction to (6): the trace identity (4), the integrality condition (5), the pole-order
 tables on the genus-two normalisation, the cubic count, and the leading-form theorem
-(`LeadingFormClaim`).  For `2h ≥ 12` with `b = 0` the note's monotonicity argument for the
+(`LeadingFormClaim`).  For `2h ≥ 12` with `b = 0` the monotonicity argument for the
 `h`-th moment is not formalised (the cases `h = 3, 4, 5` are done by exact computation).  No
 hypothesis standing in for the reduction is introduced: given the theorems here, any such
 hypothesis would be equivalent to `δ_rat(O_d) ≥ 5` itself, hence could not be shown non-vacuous.
@@ -117,7 +116,7 @@ theorem mu1_2_2 (d : ℝ) : mu 1 d 2 2 = (1/2) * d ^ 2 + (1/3) := by
 
 /-! ### The last quartic and the expansion of its powers -/
 
-/-- The exact witness candidate (6) of `three_levels_dec18.md`, §2.3:
+/-- The exact witness candidate (6):
 `f = (z+b)²((z+b)(w+e) - 2)` with `w = z̄`. -/
 def lastQ (b e z : ℂ) : ℂ := (z + b) ^ 2 * ((z + b) * ((starRingEnd ℂ) z + e) - 2)
 
@@ -227,7 +226,7 @@ theorem integral_lastQ_four {d : ℝ} (hd : |d| ≤ 1) (b e : ℂ) :
 
 /-! ### The last quartic is not a witness on the sixfold oval -/
 
-/-- The elimination behind §2.4 for `b ≠ 0`, as a polynomial certificate: with
+/-- The elimination for `b ≠ 0`, as a polynomial certificate: with
 `4be = 2 - 3d²` (first moment) the second, third and fourth moments become
 `a₂X + c₂ = 0`, `a₃X + c₃ = 0`, `a₄X² + b₄X + c₄ = 0` in `X = b⁶`, and the two resultants in `d`
 are coprime up to a power of `d`. -/
@@ -318,8 +317,8 @@ theorem lastQ_certificate {d : ℝ} (hd0 : d ≠ 0) (b e : ℂ)
 
 /-- **The last quartic is not an exact witness on the sixfold oval**: for `0 < |d| ≤ 1` and all
 complex `b`, `e`, one of the first four moments of `f = (z+b)²((z+b)(z̄+e) - 2)` on
-`O_d = {r² < 1 + d cos 6θ}` is nonzero.  This is §2.4 of `three_levels_dec18.md` for `h = 3`,
-with every moment computed exactly rather than by the note's script.
+`O_d = {r² < 1 + d cos 6θ}` is nonzero.  Every moment is computed
+exactly.
 
 The hypothesis `d ≠ 0` is necessary: see `lastQ_zero_witness_disc`. -/
 theorem lastQ_not_witness_three {d : ℝ} (hd0 : d ≠ 0) (hd : |d| ≤ 1) (b e : ℂ) :
@@ -429,7 +428,7 @@ theorem integral_lastQ_two_gen {h : ℕ} (hh : 4 ≤ h) {d : ℝ} (hd : |d| ≤ 
   simp [Finset.sum_range_succ, lastQCoef, Nat.choose, e00, e11, e22, z]
   ring
 
-/-- **The fact the earlier audit had only numerically**: for harmonics `2h ≥ 8`, once the first
+/-- **The second moment for higher harmonics**: for harmonics `2h ≥ 8`, once the first
 moment of the last quartic vanishes (`b ≠ 0`), its second moment is
 `-π b⁴ (27d⁴ - 28d² - 4)/16 = π b⁴ D`, `D = (4 + 28d² - 27d⁴)/16`. -/
 theorem integral_lastQ_two_of_first {h : ℕ} (hh : 4 ≤ h) {d : ℝ} (hd : |d| ≤ 1) {b : ℂ}
@@ -664,7 +663,7 @@ theorem conj_mem_ovalH {h : ℕ} {d : ℝ} {z : ℂ} :
   rw [← map_pow, Complex.conj_re]
 
 /-- The oval is symmetric under complex conjugation, so the candidate with the roles of `z` and
-`z̄` exchanged ("exchange … as necessary" in §2.3) has the same moments. -/
+`z̄` exchanged has the same moments. -/
 theorem integral_ovalH_comp_conj (h : ℕ) (d : ℝ) (F : ℂ → ℂ) :
     ∫ z in ovalH h d, F ((starRingEnd ℂ) z) = ∫ z in ovalH h d, F z := by
   have hmp : MeasurePreserving (Complex.conjLIE : ℂ → ℂ) volume volume :=
@@ -699,7 +698,7 @@ theorem evC_Wpoly (z : ℂ) : evC Wpoly z = (starRingEnd ℂ) z := by
     h1, ite_false]
   apply Complex.ext <;> simp
 
-/-- The last quartic (6) of `three_levels_dec18.md` as a plane polynomial. -/
+/-- The last quartic (6) as a plane polynomial. -/
 def lastQuartic (b e : ℂ) : MvPolynomial (Fin 2) ℂ :=
   (Zpoly + MvPolynomial.C b) ^ 2 *
     ((Zpoly + MvPolynomial.C b) * (Wpoly + MvPolynomial.C e) - 2)
@@ -713,8 +712,8 @@ theorem evC_lastQuartic (b e z : ℂ) : evC (lastQuartic b e) z = lastQ b e z :=
     lastQ]
   simp
 
-/-- **Survey Claim 8.2, oval half, the final step**: the one quartic that the trace arithmetic
-of `three_levels_dec18.md` §2.3 does not exclude is not a witness on `O_d`, `0 < d < 1`. -/
+/-- **The lens and oval claim, oval half, the final step**: the one quartic that the trace
+arithmetic does not exclude is not a witness on `O_d`, `0 < d < 1`. -/
 theorem not_isWitness_lastQuartic {d : ℝ} (hd0 : 0 < d) (hd1 : d < 1) (b e : ℂ) :
     ¬ IsWitness (SemialgMoments.oval d) (lastQuartic b e) := by
   rintro ⟨-, hw⟩
@@ -761,10 +760,9 @@ theorem mu_diag_pos (h : ℕ) {d : ℝ} (hd : 0 ≤ d) (i : ℕ) : 0 < mu h d i 
   · omega
 
 /-- **The moments of order `6j` of the quadratic coordinate `g = z + c z̄²` on the sixfold oval
-are positive**, for every real `c ≠ 0` and every `0 ≤ d ≤ 1`.  This is the positivity used twice
-in the notes (`cubic_traces_dec18.md` §4.3 and the shifted-square case of
-`three_levels_dec18.md` §2.3, where `c = ±√(2/d)`): in the expansion of `g^{6j}` only the terms
-`z^a z̄^{2(6j-a)}` with `a` even survive, all with nonnegative coefficient and nonnegative
+are positive**, for every real `c ≠ 0` and every `0 ≤ d ≤ 1`.  This is the positivity used in the
+cubic case and in the shifted-square case, where `c = ±√(2/d)`: in the expansion of `g^{6j}` only
+the terms `z^a z̄^{2(6j-a)}` with `a` even survive, all with nonnegative coefficient and nonnegative
 moment, and the diagonal term `a = 4j` is strictly positive. -/
 theorem integral_quadCoord_pow_pos {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1) {c : ℝ} (hc : c ≠ 0)
     (j : ℕ) :

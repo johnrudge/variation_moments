@@ -8,7 +8,7 @@ public import SemialgMoments.Families.StieltjesW
 
 `thmC_complex`: the statement of Theorem C for `ν = (f₀)_*(g μ)`, with `μ` a finite measure, `g` a
 bounded measurable complex weight and `f₀ > 0` a.e. bounded. Every finite complex Borel measure on
-`(0, c]` has this form (polar decomposition `dν = g d|ν|`, `|g| = 1`), so this is the manuscript's
+`(0, c]` has this form (polar decomposition `dν = g d|ν|`, `|g| = 1`), so this is the paper's
 generality. The moments are `M_m = ∫ g f₀^m dμ`, and the Mellin transform is `∫ g f₀^w dμ`.
 
 The proof is that of `thmC_mero`, with `raysAbs` for the Cauchy transform `cTw` and the weighted

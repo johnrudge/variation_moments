@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 public import Mathlib.Analysis.Convex.PathConnected
 
 /-!
-# Claim 11.4 does not depend on the base point or on the choice of the singular set
+# The branch space claim does not depend on the base point or on the choice of the singular set
 
 `ClaimAt S t₀ Y` (`New/BranchClaimStatement.lean`) is stated for a singular set `S` and a base
 point `t₀`.  This file proves the two invariance statements that the statement file mentions

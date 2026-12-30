@@ -5,7 +5,7 @@ public import SemialgMoments.New.ArithVarDefs
 /-!
 # Arithmetic variation: stability of the coefficient bound under `ℚ̄(t)[∂_t]`
 
-The last step of Theorem B of `paper/arithmetic_variation.tex`: a convergent Puiseux–log expansion
+The last step of Theorem B of the paper: a convergent Puiseux–log expansion
 whose coefficients of `(log t)^j` lie in an antitone family `W j` of `ℚ̄`-subspaces of `ℂ` keeps
 this property under any differential operator with coefficients in `ℚ̄(t)`.
 -/

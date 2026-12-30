@@ -10,9 +10,9 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Analysis.Complex.Basic
 
 /-!
-# Algebraic independence of dilations: the algebraic steps of survey Proposition 11.1
+# Algebraic independence of dilations: the algebraic steps of the dilation independence theorem
 
-The survey's proof that `(G(at))_{a>0}` is algebraically independent over `ℂ(t)` has an analytic
+The proof that `(G(at))_{a>0}` is algebraically independent over `ℂ(t)` has an analytic
 input (continuation of `G` off a finite set with infinitely many branches) and four formal steps.
 This file proves the formal steps.
 
@@ -30,7 +30,7 @@ This file proves the formal steps.
   if all finite families of dilates `G(at)`, `a > 0`, with pairwise ratios outside a fixed finite
   set are algebraically independent over `ℂ[t]`, then the whole family `(G(at))_{a>0}` is.
 
-What is *not* proved here is the analytic input for moment series, so the survey's proposition
+What is *not* proved here is the analytic input for moment series, so the proposition
 itself remains a statement (`PositiveDilationsStatement`).
 -/
 
@@ -238,7 +238,7 @@ lemma rescale_algebraMap_mem (g : ℂ) (p : ℂ[X]) :
   ring
 
 open PowerSeries in
-/-- **Removal of overlaps (survey Proposition 11.1, second half).**
+/-- **Removal of overlaps (the dilation independence theorem, second half).**
 
 Let `G` be a complex power series and `C` a finite set of positive reals.  Suppose every finite
 family of dilates `G(at)` whose scales have pairwise ratios outside `C` is algebraically

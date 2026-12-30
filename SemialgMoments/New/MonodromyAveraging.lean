@@ -7,8 +7,7 @@ public import Mathlib.LinearAlgebra.Span.Basic
 /-!
 # The averaging mechanism behind the invariant cycle argument
 
-`notes/shape/orbit.tex` (Proposition 4, "A residue obstruction for integrals on level curves")
-and `notes/quadrature/three_levels_dec18.md` (§1.1, "Averaging on the disc") both turn the
+The residue obstruction for integrals on level curves, and averaging on the disc, both turn a
 Hodge-theoretic input into a concrete statement about *germs* by the same purely algebraic
 device:
 
@@ -29,19 +28,15 @@ cohomology: it is a statement about a group acting linearly on a vector space.
 ## Main results
 
 * `eq_zero_of_invariant_of_killed` — **the punchline**.  An *invariant* vector that is killed by
-  an augmentation-one operator is zero.  In `orbit.tex` the invariant vector is the class of the
+  an augmentation-one operator is zero.  In the application the invariant vector is the class of the
   rational germ `J`, and this is the step "a rational germ is invariant, so `J ∈ V_a`".
 * `killedByAugOne_of_isOrbitCoboundary` — zero coinvariants on the orbit span produces the
   averaging operator.  This is the general form of the argument; the hypothesis is exactly what
   Deligne's semisimplicity-plus-invariant-cycle input supplies for the compact part.
 * `killedByAugOne_perm` — **the endpoint clause, proved outright**.  For a transitive action of a
   finite group on a finite set, every vector of the augmentation kernel of the permutation module
-  is killed by the Reynolds average.  This is the bullet
-
-  > "The endpoint part is a submodule of the augmentation kernel of a transitive finite
-  > permutation action"
-
-  of `three_levels_dec18.md` §1.1, and the paragraph "Removing the endpoints" of `orbit.tex`.
+  is killed by the Reynolds average.  It applies to the endpoint part, which
+  is a submodule of the augmentation kernel of a transitive finite permutation action.
 * `KilledByAugOne.of_comp` — the operator may be built on any quotient through which the
   representation factors, so `killedByAugOne_perm`'s finiteness hypothesis on the *group* costs
   nothing: only the image in `Sym(D_s)` has to be finite, which is automatic.
@@ -109,13 +104,13 @@ theorem gact_of_invariant {ρ : Representation k G V} {v : V} (hv : ∀ g : G, �
 /-! ## Averaging operators -/
 
 /-- `v` is **killed by an averaging operator**: some element of the group algebra with
-augmentation `1` annihilates `v`.  In `orbit.tex` this is the element `P = Σ c_γ γ` with
+augmentation `1` annihilates `v`.  In the application this is the element `P = Σ c_γ γ` with
 `Σ c_γ = 1` produced from the vanishing of the coinvariants. -/
 def KilledByAugOne (ρ : Representation k G V) (v : V) : Prop :=
   ∃ P : G →₀ k, aug P = 1 ∧ gact ρ v P = 0
 
 /-- **The punchline.**  A monodromy-*invariant* vector killed by an augmentation-one operator is
-zero.  In `orbit.tex` the invariant vector is the class carrying a rational germ `J`: rational
+zero.  In the application the invariant vector is the class carrying a rational germ `J`: rational
 germs are single valued, hence monodromy invariant, so once the averaging operator exists the
 class vanishes and `J` is a combination of puncture periods. -/
 theorem eq_zero_of_invariant_of_killed {ρ : Representation k G V} {v : V}
@@ -132,8 +127,8 @@ theorem mem_orbitSpan_iff {ρ : Representation k G V} {v u : V} :
 
 /-- `v` is a coboundary **inside its own orbit span**: the coinvariants of `k[G]·v` vanish.
 
-This is the form in which the hypothesis is used: `orbit.tex` and `three_levels_dec18.md` both
-deduce it from the statement that the ambient module is *semisimple with no trivial constituent*
+This is the form in which the hypothesis is used: in applications it is
+deduced from the statement that the ambient module is *semisimple with no trivial constituent*
 (which passes to submodules), not merely that the ambient module has no invariants. -/
 def IsOrbitCoboundary (ρ : Representation k G V) (v : V) : Prop :=
   v ∈ Submodule.span k {w : V | ∃ (g : G) (P : G →₀ k), w = ρ g (gact ρ v P) - gact ρ v P}
@@ -190,7 +185,7 @@ theorem KilledByAugOne.of_comp {H : Type*} [Group H] (φ : G →* H) (hφ : Func
 
 /-! ## The endpoint clause: transitive finite permutation modules
 
-`orbit.tex`, "Removing the endpoints":
+Removing the endpoints:
 
 > The permutation group on `D_s` is finite and transitive by irreducibility of `B`.  The
 > displayed representation has no invariant vector, and averaging shows the same for its

@@ -8,7 +8,7 @@ public import SemialgMoments.Families.FormFinal
 
 * `IsTransportFS`: near each parameter, the classes `η_r ∈ H_q(F_{s(r)}, F_{s(r)} ∩ D; ℤ)`
   (singular homology) are the images `[Ψ_{s(r)}(c)]` of one compact representative `c` under a
-  local trivialisation `Ψ` of `(Y, D, F_s)` (Section `trivial` of the manuscript);
+  local trivialisation `Ψ` of `(Y, D, F_s)` (Section `trivial` of the paper);
 * `relS_twoIso`, `relS_pull`: two local trivialisations induce the same map, and a local
   trivialisation is injective on classes (it is a homotopy equivalence of pairs);
 * `clsS_along_ray`: the Hardt images of one semialgebraic cycle represent the transported family

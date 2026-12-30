@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Algebraic.Integral
 * `alg_ii_family`, `alg_ii_polytope`: Theorem 1.10 (ii) for finite unions of polytopes (several
   dimensions at once, respectively one polytope union), with an arbitrary polynomial weight.
 * `PS`: elementary facts on power series which are algebraic over `k[t]`, `k ⊆ ℂ`; in particular
-  `PS.coeff_mem` (Lemma 3.1 of the note): the coefficients of a power series which is algebraic over
+  `PS.coeff_mem` : the coefficients of a power series which is algebraic over
   `ℚ̄(t)` are algebraic numbers.
 -/
 
@@ -153,7 +153,7 @@ theorem constantCoeff_alg {φ : ℂ⟦X⟧} (h : IsAlgebraic (Polynomial k) φ) 
         Polynomial.coeff_zero_eq_eval_zero]
       rfl
 
-/-- **Lemma 3.1** of the note, for an algebraically closed base field: if a power series is algebraic
+/-- For an algebraically closed base field: if a power series is algebraic
 over `k(t)`, then its coefficients are in `k`. -/
 theorem coeff_mem_range [IsAlgClosed k] (m : ℕ) : ∀ {φ : ℂ⟦X⟧}, IsAlgebraic (Polynomial k) φ →
     ∃ c : k, algebraMap k ℂ c = coeff m φ := by

@@ -3,15 +3,15 @@ module
 public import SemialgMoments.New.Transform
 
 /-!
-# Steps of the analytic path argument (survey, Proposition 7.6)
+# Steps of the analytic path argument
 
-The survey removes the constant term of the observable `f` before bounding the degrees of a
+The argument first removes the constant term of the observable `f` before bounding the degrees of a
 possible relation, using
 
   `G_{f+c}(t) = (1 - ct)⁻¹ · G_f(t/(1-ct))`.
 
 Coefficientwise that identity is the binomial theorem under the integral sign, which is proved
-here as `integral_add_const_pow`.  The substitution is invertible, which is why the survey may
+here as `integral_add_const_pow`.  The substitution is invertible, which is why one may
 choose the relation bounds after the change; `integral_add_const_pow_sub` records the inverse.
 -/
 
@@ -25,7 +25,7 @@ open MeasureTheory
 variable {α : Type*} [MeasurableSpace α]
 
 /-- **Shifting the observable by a constant**, coefficientwise.  This is the content of the
-survey's substitution `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))`: the `n`-th moment of `f + c` is the
+the substitution `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))`: the `n`-th moment of `f + c` is the
 binomial combination of the moments of `f`. -/
 theorem integral_add_const_pow {μ : Measure α} {f g : α → ℂ} (c : ℂ) (n : ℕ)
     (hint : ∀ m : ℕ, Integrable (fun x => f x ^ m * g x) μ) :
@@ -50,7 +50,7 @@ theorem integral_add_const_pow_sub {μ : Measure α} {f g : α → ℂ} (c : ℂ
 
 /-! ### The exceptional set is countable
 
-The survey finishes Proposition 7.6 by noting that the certifying determinant is analytic in the
+The analytic path argument ends as follows: the certifying determinant is analytic in the
 parameter `u` and nonzero at one point, so its zeros are isolated, and the exceptional set for
 fixed degree bounds is contained in them; one then takes a countable union over the bounds.
 
@@ -83,14 +83,14 @@ theorem countable_zeros_of_analytic {U : Set ℝ} (hconn : IsPreconnected U)
   intro x hx
   exact Set.mem_sep hx (key x hx)
 
-/-- **Survey Proposition 7.6, structural form.**  The argument fixes three degree bounds, builds
+/-- **The analytic path argument, structural form.**  The argument fixes three degree bounds, builds
 from them a certifying determinant that is analytic in the parameter and nonzero at the limit,
 and concludes that the exceptional parameters for those bounds lie among its zeros; the full
 exceptional set is then the union over the (countably many) triples of bounds.
 
 This theorem is that architecture, and it is unconditional.  What it does *not* supply is the
 algebraic input: that the certifying determinants exist and are nonzero at the limiting square,
-which is where the survey appeals to its Theorem `th:poly` and the homogeneous Nullstellensatz. -/
+which uses the transcendence theorem for polynomials and the homogeneous Nullstellensatz. -/
 theorem countable_exceptional_of_analytic_certificates {ι : Type*} [Countable ι] {U : Set ℝ}
     (hconn : IsPreconnected U) {D : ι → ℝ → ℝ} (hD : ∀ k, AnalyticOnNhd ℝ (D k) U)
     {u₀ : ι → ℝ} (hu₀ : ∀ k, u₀ k ∈ U) (hne : ∀ k, D k (u₀ k) ≠ 0) :

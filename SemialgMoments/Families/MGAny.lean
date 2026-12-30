@@ -7,7 +7,7 @@ public import SemialgMoments.New.BranchBasePoint
 /-!
 # Lemma mg(1) for every admissible puncture set
 
-The manuscript works with any finite `Σ ∋ 0, ∞` off which `G` continues ("these spaces do not
+The paper works with any finite `Σ ∋ 0, ∞` off which `G` continues ("these spaces do not
 depend on the choice of `Σ`, since a path can be moved off finitely many further points"). Lemma
 `mg1` produces one such algebraic set `Σ₀`. Here: for **every** finite `S` and every base point
 `t₀` of the disc of convergence, a germ of `G` at `t₀` continuable off `S` is Nilsson at every

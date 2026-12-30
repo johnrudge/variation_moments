@@ -21,7 +21,7 @@ The proof has three steps.
 3. *Mass bound* (`massBound_of_paramRep`). Apply the tame mass lemma `R.tameMass` to `r` on the
    slab `0 < r < κ`, then round the exponent up to an integer.
 
-The manuscript's own proof cites the theorem of Cluckers and Miller on integrals of constructible
+The proof in the paper cites the theorem of Cluckers and Miller on integrals of constructible
 functions. Here that is replaced by rectilinearisation together with analyticity of fibre
 integrals at generic parameters, which are both already formalised.
 -/

@@ -16,8 +16,8 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 # Smooth flows of compactly supported vector fields
 
 Infrastructure for "semialgebraic geometry in families" (the Thom–Ehresmann isotopies of
-`variation.tex` §4.3).  Mathlib has the Picard–Lindelöf theorem and Grönwall's inequality, but not
-the smooth dependence of solutions on the initial point.  This file proves it for autonomous
+(Section 8.3 of the paper).  Mathlib has the Picard–Lindelöf theorem and Grönwall's inequality, but
+not the smooth dependence of solutions on the initial point.  This file proves it for autonomous
 vector fields `g : G → G` on a finite-dimensional real normed space which are `C^∞` with compact
 support:
 

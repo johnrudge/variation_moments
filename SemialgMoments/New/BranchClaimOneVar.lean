@@ -10,10 +10,10 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import SemialgMoments.New.BranchJump
 
 /-!
-# Survey Claim 11.4 (branch space): an unconditional case, from actual analytic continuations
+# The branch space claim: an unconditional case, from actual analytic continuations
 
-`New/BranchClaimStatement.lean` states Claim 11.4 for germs and their analytic continuations.
-This file proves it for the class
+`New/BranchClaimStatement.lean` states the branch space claim for germs and their analytic
+continuations. This file proves it for the class
 
   observable `x`, polynomial densities on finitely many real intervals,
 
@@ -95,7 +95,7 @@ variable {S : Set ℂ} {t₀ : ℂ} {Y : GermAt t₀}
 
 /-- **Fixed differences give the claim.**  If `Y ≠ 0` continues along every loop, `V` is
 finite-dimensional, and every difference `b - Y` (`b` a branch) continues to itself along every
-loop, then the conclusion of Claim 11.4 holds. -/
+loop, then the conclusion of the branch space claim holds. -/
 theorem claimAt_of_fixedDiff (h0 : t₀ ∉ S) (hc : Continuable S t₀ Y) (hY : Y ≠ 0)
     [Module.Finite ℂ (branchSpace S t₀ Y)]
     (hfix : ∀ b ∈ branches S t₀ Y, ∀ γ : Loop S t₀, Cont γ.1 (b - Y) (b - Y)) :
@@ -369,7 +369,7 @@ theorem germ_add_sum (Yf : ℂ → ℂ) (q : Fin n → ℂ → ℂ) (a : Fin n �
   rw [h2, map_sum]
   exact Finset.sum_congr rfl fun j _ => by rw [← h2, Germ.coe_smul]
 
-/-- **Claim 11.4 for germs of logarithmic type.** -/
+/-- **The branch space claim for germs of logarithmic type.** -/
 theorem claimAt_of_logType (H : LogType S t₀ R q u L Yf) (h0 : t₀ ∉ S)
     (hY : (Yf : GermAt t₀) ≠ 0) : ClaimAt S t₀ (Yf : GermAt t₀) := by
   have hc : Continuable S t₀ (Yf : GermAt t₀) := fun γ => by
@@ -636,9 +636,9 @@ section Interval
 
 variable {n : ℕ} (a b : Fin n → ℝ) (p : Fin n → Polynomial ℂ)
 
-/-- **Claim 11.4 for polynomial densities on real intervals, at a point.**  Let `ρ > 0` be such
-that the disc of radius `ρ` contains no inverse endpoint in its interior.  At every `t₀` of that
-disc outside the singular set, the germ of the moment series satisfies `ClaimAt`. -/
+/-- **The branch space claim for polynomial densities on real intervals, at a point.**  Let `ρ > 0`
+be such that the disc of radius `ρ` contains no inverse endpoint in its interior.  At every `t₀` of
+that disc outside the singular set, the germ of the moment series satisfies `ClaimAt`. -/
 theorem claimAt_interval {ρ : ℝ} (hρ : 0 < ρ) (hab : ∀ j, ρ * |a j| ≤ 1 ∧ ρ * |b j| ≤ 1)
     (hne : ∃ m, intervalMoment n a b p m ≠ 0) {t₀ : ℂ} (ht : ‖t₀‖ < ρ)
     (h0 : t₀ ∉ intervalSing a b) :
@@ -649,9 +649,9 @@ theorem claimAt_interval {ρ : ℝ} (hρ : 0 < ρ) (hab : ∀ j, ρ * |a j| ≤ 
     (germ_seriesSum_ne_zero hρ (fun _ ht' => summable_intervalMoment a b p fun j =>
       ⟨norm_mul_lt_one (hab j).1 ht', norm_mul_lt_one (hab j).2 ht'⟩) hne ht)
 
-/-- **Claim 11.4 for the observable `x` against polynomial densities on finitely many real
-intervals**, with every base point of the disc.  No hypothesis on the endpoints (they need not be
-algebraic, nor ordered) or on the coefficients of the densities. -/
+/-- **The branch space claim for the observable `x` against polynomial densities on finitely many
+real intervals**, with every base point of the disc.  No hypothesis on the endpoints (they need not
+be algebraic, nor ordered) or on the coefficients of the densities. -/
 theorem claimForDisc_interval (hne : ∃ m, intervalMoment n a b p m ≠ 0) :
     ClaimForDisc (intervalMoment n a b p) := by
   set A : ℝ := ∑ j, (|a j| + |b j|) with hA
@@ -675,8 +675,8 @@ theorem claimFor_interval (hne : ∃ m, intervalMoment n a b p m ≠ 0) :
     ClaimFor (intervalMoment n a b p) :=
   (claimForDisc_interval a b p hne).claimFor
 
-/-- Claim 11.4 for every semialgebraic pair whose moments are those of the observable `x`
-against polynomial densities on finitely many intervals. -/
+/-- The branch space claim for every semialgebraic pair whose moments are those of the observable
+`x` against polynomial densities on finitely many intervals. -/
 theorem claimFor_pair_of_interval (P : SemialgPair)
     (hP : ∀ m, P.moment m = intervalMoment n a b p m) (hne : ∃ m, P.moment m ≠ 0) :
     ClaimFor P.moment := by
@@ -708,7 +708,7 @@ theorem uniformPair_moment_eq : BranchCandidate.uniformPair.moment = intervalMom
 theorem uniform_ne : ∃ m, intervalMoment 1 uniA uniB uniP m ≠ 0 :=
   ⟨0, by rw [intervalMoment_uniform]; norm_num⟩
 
-/-- **Claim 11.4 holds for the uniform law on `(0,1)`** (moments `1/(m+1)`, series
+/-- **The branch space claim holds for the uniform law on `(0,1)`** (moments `1/(m+1)`, series
 `-log(1-t)/t`): the statement `ClaimFor` is satisfied by a concrete semialgebraic pair. -/
 theorem claimFor_uniformPair : ClaimFor BranchCandidate.uniformPair.moment := by
   rw [uniformPair_moment_eq]
@@ -737,8 +737,9 @@ theorem logType_uniform :
   logType_interval uniA uniB uniP (notMem_uniform h0 h1) fun j => by
     simp [uniA, uniB, abs_of_pos h0, h1]
 
-/-- **Claim 11.4 for `-log(1-t)/t`** at every real base point `t₀ ∈ (0,1)`, with singular set
-`{0, 1}` (the whole unit disc of convergence, not only the disc of `claimForDisc_interval`). -/
+/-- **The branch space claim for `-log(1-t)/t`** at every real base point `t₀ ∈ (0,1)`, with
+singular set `{0, 1}` (the whole unit disc of convergence, not only the disc of
+`claimForDisc_interval`). -/
 theorem claimAt_uniform :
     ClaimAt ({0, 1} : Set ℂ) (t₀ : ℂ)
       ((seriesSum BranchCandidate.uniformPair.moment : ℂ → ℂ) : GermAt (t₀ : ℂ)) := by

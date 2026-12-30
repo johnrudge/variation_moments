@@ -3,9 +3,9 @@ module
 public import SemialgMoments.New.FilteredJets
 
 /-!
-# The monomial reduction, as a theorem (survey Lemma 10.5, first step)
+# The monomial reduction, as a theorem (the filtered principal parts lemma, first step)
 
-The survey's proof of Lemma 10.5 starts from "the monomial reduction of [cube, §7]": a Mellin
+The proof of the filtered principal parts lemma starts from the monomial reduction: a Mellin
 integral `∫ r^w g` of semialgebraic data is a finite sum of chart integrals
 `∫_{(0,1)^N} y^{wa+b} u(y)^w v(y) dy` and `i` times such, with `a ∈ ℕ^N`, `b ∈ ℤ^N` and `u, v`
 analytic semialgebraic units on the closed cube, `u > 0`, in the **same** number `N` of variables.
@@ -25,7 +25,7 @@ standalone statement:
 * `monomialReduction : MonomialReduction N` — **proved**, from `Rect.complete`.
 * `MonoUnitFilt N` (a `Prop`): the variable count for one chart.
 * `zFilt_of_monomialReduction`: `MonomialReduction N → MonoUnitFilt N → ZFilt N`, the reduction
-  of Lemma 10.5 to the count on a chart.
+  of the filtered principal parts lemma to the count on a chart.
 -/
 
 @[expose] public section
@@ -172,11 +172,11 @@ theorem monoSum_box (t g : BoxSpace N → ℝ) (C w₀ : ℝ) (ht : SA ∅ t) (h
       open_box.measurableSet
     ring
 
-/-- **The monomial reduction** (cube paper, Lemma 7.1; the first sentence of the survey's proof
-of Lemma 10.5), as a statement: for semialgebraic `t ≥ 0` bounded and complex semialgebraic `g`
-on `ℝ^N` with `t^{w₀}|g|` integrable, the Mellin integral `w ↦ ∫ t^w g` is, for `w ≥ w₀`, a
-finite sum of chart integrals `∫_{(0,1)^N} y^{wa+b} u^w v` and `i` times such — in the same
-number `N` of variables. -/
+/-- **The monomial reduction** (cube paper, Lemma 7.1; the first sentence of the proof
+of the filtered principal parts lemma), as a statement: for semialgebraic `t ≥ 0` bounded and
+complex semialgebraic `g` on `ℝ^N` with `t^{w₀}|g|` integrable, the Mellin integral `w ↦ ∫ t^w g`
+is, for `w ≥ w₀`, a finite sum of chart integrals `∫_{(0,1)^N} y^{wa+b} u^w v` and `i` times such —
+in the same number `N` of variables. -/
 def MonomialReduction (N : ℕ) : Prop :=
   ∀ (t : (Fin N → ℝ) → ℝ) (g : (Fin N → ℝ) → ℂ) (C w₀ : ℝ),
     SA ∅ t → SA ∅ g → (∀ u, 0 ≤ t u ∧ t u ≤ C) → 0 < w₀ →
@@ -263,15 +263,16 @@ theorem monomialReduction (N : ℕ) : MonomialReduction N := by
 
 /-! ## Reduction of the count to one chart -/
 
-/-- **The variable count on one chart** (the body of the survey's proof of Lemma 10.5): a chart
-integral in `N` variables has a continuation whose coefficient of `w^k` at `0` lies in
-`𝒮_{N+k}`; in particular the coefficient of `w^{-j}` lies in `𝒮_{N-j}`. -/
+/-- **The variable count on one chart** (the body of the proof of the filtered principal parts
+lemma): a chart integral in `N` variables has a continuation whose coefficient of `w^k` at `0` lies
+in `𝒮_{N+k}`; in particular the coefficient of `w^{-j}` lies in `𝒮_{N-j}`. -/
 def MonoUnitFilt (N : ℕ) : Prop :=
   ∀ (a b : Fin N → ℤ) (u v : BoxSpace N → ℝ) (w₀ : ℝ), IsMonoChart w₀ a b u v →
     FiltRep N w₀ (chartInt a b u v)
 
-/-- **Lemma 10.5 in representation form**: the Mellin integral of semialgebraic data in `N`
-variables has a continuation whose coefficient of `w^k` at `0` lies in `𝒮_{N+k}`. -/
+/-- **The filtered principal parts lemma in representation form**: the Mellin integral of
+semialgebraic data in `N` variables has a continuation whose coefficient of `w^k` at `0` lies in
+`𝒮_{N+k}`. -/
 def ZFilt (N : ℕ) : Prop :=
   ∀ (t : (Fin N → ℝ) → ℝ) (g : (Fin N → ℝ) → ℂ) (C w₀ : ℝ),
     SA ∅ t → SA ∅ g → (∀ u, 0 ≤ t u ∧ t u ≤ C) → 0 < w₀ →
@@ -291,13 +292,13 @@ theorem MonoSum.filtRep {w₀ : ℝ} {I : ℝ → ℂ} (hC : MonoUnitFilt N) (h 
   | mul_I _ ih => exact ih.const_mul I_mem_Qbar
   | congr _ h ih => exact ih.congr h
 
-/-- **Lemma 10.5 from the monomial reduction and the count on a chart.**  The first hypothesis
-is a theorem (`monomialReduction`); it is kept as an argument to display the logical structure
-of the survey's proof. -/
+/-- **The filtered principal parts lemma from the monomial reduction and the count on a chart.**
+The first hypothesis is a theorem (`monomialReduction`); it is kept as an argument to display the
+logical structure of the proof. -/
 theorem zFilt_of_monomialReduction (hR : MonomialReduction N) (hC : MonoUnitFilt N) : ZFilt N :=
   fun t g C w₀ ht hg htC hw₀ hint => (hR t g C w₀ ht hg htC hw₀ hint).filtRep hC
 
-/-- Lemma 10.5 from the count on a chart alone. -/
+/-- The filtered principal parts lemma from the count on a chart alone. -/
 theorem zFilt_of_monoUnitFilt (hC : MonoUnitFilt N) : ZFilt N :=
   zFilt_of_monomialReduction (monomialReduction N) hC
 

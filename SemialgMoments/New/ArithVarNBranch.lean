@@ -8,9 +8,9 @@ public import SemialgMoments.New.BranchClaimStatement
 /-!
 # `VarInclusion n`: the analytic glue for every `n`
 
-This file isolates the purely analytic part of the proof of `𝒱_n ⊆ 2πi ℐ_{n-1}` (paper, §4.5):
-the handling of the two paths of `VarOf`, which may run through singular points, and the passage
-from the difference of the two branches to the ray.  It is stated for an abstract **branch
+This file isolates the purely analytic part of the proof of `𝒱_n ⊆ 2πi ℐ_{n-1}` (paper, Section
+8.4): the handling of the two paths of `VarOf`, which may run through singular points, and the
+passage from the difference of the two branches to the ray.  It is stated for an abstract **branch
 system** `B` (a local system of germs on a cofinite open set `Ω`, in the paper the germs
 `s ↦ ⟨Γ, ω_s⟩` of the periods of the cycles `Γ` homologous to the standard cube) and an abstract
 **difference system** `A` (in the paper `2πi` times the fibre periods, paper (4.6)):

@@ -12,7 +12,7 @@ public import SemialgMoments.Families.LiftProof
 "Every finite sum `Δ = ∑ c_{β,j} t^β (log t)^j` with `c_{β,j} ∈ π 𝒮_{n-1-j}`, `n ≥ 1`, … is the
 change along one positive circuit about `1` for a single term on `Q_n` with observable `x₁`."
 
-Following the manuscript: on `[1,2] × Q_{n-1}`, write `c_{β,j}/(2πi)` as an integral over
+Following the paper: on `[1,2] × Q_{n-1}`, write `c_{β,j}/(2πi)` as an integral over
 `n-1-j` coordinates and each `log u` by formula (log) with one more coordinate (`RepJ`: parameter
 integrals valid for all `u ∈ [1,2]`, jointly integrable on the strip). Then Lemma cauchy with
 `a = 1`, `b = 2` (`lemma_cauchy`) gives one term on `Q_n` with observable `x₁` whose generating

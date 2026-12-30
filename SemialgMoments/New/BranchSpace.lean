@@ -6,9 +6,9 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
-# Survey Claim 11.4 (branch space): what is true, what is false, and the exact hypothesis
+# The branch space claim: what is true, what is false, and the exact hypothesis
 
-The survey's Claim 11.4 says that for a nonzero semialgebraic moment series `Y` with algebraic
+The branch space claim says that for a nonzero semialgebraic moment series `Y` with algebraic
 moments, with `V` the span of the branches of `Y` and `W = span {γY - Y}`, the subspace `W` is the
 unique maximal proper invariant subspace of `V`, and `V / W` is one-dimensional with trivial
 action.
@@ -47,7 +47,7 @@ open Module Submodule
 variable {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
 variable {G : Type*} [Monoid G]
 
-/-- The span of the differences `γY - Y`: the survey's subspace `W`. -/
+/-- The span of the differences `γY - Y`: the subspace `W`. -/
 def branchDiff (ρ : G →* Module.End k V) (Y : V) : Submodule k V :=
   span k {v | ∃ g : G, v = ρ g Y - Y}
 
@@ -202,7 +202,7 @@ theorem branchSpace_iff [FiniteDimensional k V] (hY : Y ≠ 0)
     exact ⟨(key ⊥ hbot (fun g u hu => by simp [(Submodule.mem_bot k).1 hu])).1,
       fun U hUt hU => (key U hUt hU).2⟩
 
-/-- **Survey Claim 11.4, in the form that is actually a theorem.**  If the orbit of `Y ≠ 0`
+/-- **The branch space claim, in the form that is actually a theorem.**  If the orbit of `Y ≠ 0`
 spans the finite-dimensional `V` and every simple quotient of `V` is trivial, then
 `W = span {γY - Y}` is invariant, proper, contains every proper invariant subspace (so is the
 unique maximal one), `V / W` is one-dimensional, and the action on `V / W` is trivial. -/

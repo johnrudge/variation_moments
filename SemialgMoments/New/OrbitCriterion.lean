@@ -261,8 +261,8 @@ polynomial of degree `≤ 1`.  If moreover `z ∈ π·𝒫`, the orbit criterion
 term to vanish, so the deformation is exactly `t ↦ t · z_g` — the "weight-`0` part" of `z`
 vanishes in **every** conjugate direction.
 
-This is the unconditional half of Theorem 3 of `notes/question2_masses.md`; concluding
-`z = 0` from it additionally requires the Reynolds/Galois averaging of that proof, which is
+This is an unconditional statement; concluding `z = 0` from it additionally requires a
+Reynolds/Galois averaging argument, which is
 not formalised here. -/
 
 /-- A `ℚ̄`-linear combination of entries of the comparison matrix has degree `≤ 1` when the

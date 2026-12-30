@@ -10,7 +10,7 @@ public import SemialgMoments.ThmE.Analytic.Words
 `S`, and it lies in a finite-dimensional `ℂ`-span stable under continuation along loops.
 `Good` is closed under polynomials, sums, products, derivatives and enlarging `S`. Hence
 `ComplexDataHyp` (Lemma complexdata) follows from `AtomHyp`, the same property for the atomic
-series `G_{f,h}` and `D_R` alone (`complexData_of_atoms`), as in the proof of the manuscript.
+series `G_{f,h}` and `D_R` alone (`complexData_of_atoms`), as in the proof of the paper.
 -/
 
 @[expose] public section

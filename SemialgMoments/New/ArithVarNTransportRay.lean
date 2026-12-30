@@ -12,7 +12,7 @@ germs of several cube data, continued along the ray `(0, x₁]` (in `t = 1/s`), 
 singular values of the individual pieces; only the sum is assumed analytic along the ray.  Here
 it is reduced to two narrower inputs about **one** cube datum:
 
-* `FibLocSysHyp 𝔇` (paper §4.3, local triviality of `(F_s, F_s ∩ D)` off a finite set): the
+* `FibLocSysHyp 𝔇` (paper Section 8.3, local triviality of `(F_s, F_s ∩ D)` off a finite set): the
   fibre-period germs `Afib` form a local system (`BranchSys`) off a finite set `E`;
 * `RayFibHyp 𝔇` (paper: Lemma "transport of a relative period" for the fibre pair, i.e. Hardt
   triviality over the ray + triangulation + integration over semialgebraic chains): one
@@ -42,7 +42,7 @@ open SemialgMoments.OneVar CubeDatum SemialgMoments.Monodromy
 
 /-! ## The two hypotheses -/
 
-/-- **Fibre local system** (paper §4.3): off a finite set, the germs `2πi ∫_{η_s} Res ω` of
+/-- **Fibre local system** (paper Section 8.3): off a finite set, the germs `2πi ∫_{η_s} Res ω` of
 smooth families of relative cycles of `(F_s, F_s ∩ D)` form a local system. -/
 def FibLocSysHyp (𝔇 : CubeDatum) : Prop :=
   ∃ E : Set ℂ, E.Finite ∧ BranchSys Eᶜ 𝔇.Afib

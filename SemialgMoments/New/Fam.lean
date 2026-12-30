@@ -4,13 +4,13 @@ public import SemialgMoments.K.Special
 public import SemialgMoments.Bridge
 
 /-!
-# Families of semialgebraic pairs (`mass.tex`, Proposition 1.18 and Lemma 10.1)
+# Families of semialgebraic pairs (from the companion paper on `mass_moments`)
 
 * `SemialgFamily r`: a family `(μ_t, f_t)`, `t ∈ ℝ^r`, given by functions `f_i(t,x)`, `g_i(t,x)` which
   are semialgebraic over the real algebraic numbers.
 * `family_interior` (**unconditional**): the set of `t` for which the moments vanish eventually has
   empty interior.
-* `VolumeTame r`: the consequence of the theorem of Comte, Lion and Rolin which the manuscript uses.
+* `VolumeTame r`: the consequence of the theorem of Comte, Lion and Rolin which is used here.
   In this file it is a **hypothesis**. It is proved in `New/VolTameMain.lean` (`volumeTame`).
 * `lemma_10_1`, `family_ae`: Lemma 10.1 and Proposition 1.18, under `VolumeTame r`.
 -/

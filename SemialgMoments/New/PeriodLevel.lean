@@ -120,7 +120,7 @@ theorem pow_mem_cost {geo : HPred} [Closed geo] [Capture geo] {k : ℕ} {z : ℂ
       rw [← pow_succ] at this
       exact cost_mono (by rw [Nat.succ_mul]) this
 
-/-- **`π`-valuation bound** (Corollary 1.2(3) of `diagonal_separation_conjecture.md`).
+/-- **`π`-valuation bound.**
 If `z` is a `ℚ̄`-linear combination of Kontsevich–Zagier integrals in at most `k` variables and
 `z^n ∈ π^m·𝒫` for some `m > n·k`, then `z = 0`.  Equivalently
 `ν_π(z) := sup {m/n : z^n ∈ π^m 𝒫} ≤ k` on `integralSpan k \ {0}`. -/

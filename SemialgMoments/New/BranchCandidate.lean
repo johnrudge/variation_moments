@@ -6,39 +6,38 @@ public import SemialgMoments.New.Conseq1
 public import SemialgMoments.R.Pair
 
 /-!
-# Survey Claim 11.4: the candidate counterexample `1/(1-t) + 1/√(1-t)` is settled
+# The branch space claim: the candidate counterexample `1/(1-t) + 1/√(1-t)` is settled
 
 `New/BranchSpace.lean` proves that the representation `mixedRep` (recorded there as the monodromy
-of `1/(1-t) + 1/√(1-t)`) violates the uniqueness conclusion of survey Claim 11.4, and
+of `1/(1-t) + 1/√(1-t)`) violates the uniqueness conclusion of the branch space claim, and
 `scalarRep` (the monodromy of `1/√(1-t)`) violates its properness conclusion.  Both functions are
 algebraic with rational Taylor coefficients.  The question left open there: is either one a
-*semialgebraic moment series* in the survey's sense?
+*semialgebraic moment series*?
 
-**The survey's sense.**  A semialgebraic moment series is `G(t) = Σ M_m t^m`, where `M_m` are the
-moments of a *semialgebraic pair* (survey §2 "The class of measures"; here `SemialgPair`), and the
-survey fixes "coefficients in `ℝ_alg` unless explicitly stated otherwise".  The source of Claim
-11.4 (`notes/questions/q1_globally_bounded_collapse.md`, Theorem 1) says the same explicitly: "any
-semialgebraic pair over `ℝ_alg` in arbitrary dimension with algebraic moments".  The Cauchy
+**Definition.**  A semialgebraic moment series is `G(t) = Σ M_m t^m`, where `M_m` are the
+moments of a *semialgebraic pair* (`SemialgPair`), with
+coefficients in `ℝ_alg`. The branch space claim concerns semialgebraic pairs over `ℝ_alg`, in
+arbitrary dimension, with algebraic moments.  The Cauchy
 transform `H(s) = G(1/s)/s` differs from `G` by a single-valued factor and a change of variable, so
 the choice between the two conventions does not affect the branch representation.
 
 **Answer, over `ℝ_alg`: NO.**  `mixed_not_moment` and `sqrt_not_moment`: neither
-`1 + C(2m,m)/4^m` nor `C(2m,m)/4^m` is the moment sequence of a `SemialgPair`.  The proof is the
-survey's own Theorem "Algebraic moments" ([sa, Theorem 1.10(i)], here `prop1`): an algebraic
+`1 + C(2m,m)/4^m` nor `C(2m,m)/4^m` is the moment sequence of a `SemialgPair`.  The proof uses
+the theorem on algebraic generating functions (here `prop1`): an algebraic
 generating function with algebraic coefficients comes from a semialgebraic pair only if it is
-rational.  So the candidate does not refute Claim 11.4.
+rational.  So the candidate does not refute the branch space claim.
 
 More is true (`rational_of_algebraic_moments`): *every* semialgebraic moment series with algebraic
 moments that is algebraic over `ℂ(t)` is rational, so its branch space is the line `ℂ·Y` with
-trivial action, where Claim 11.4 holds trivially (`trivialCosocle_of_fixed`, `branchDiff_of_fixed`).
-Hence no counterexample to Claim 11.4 can have finite monodromy at all: a counterexample, if one
-exists, is transcendental.
+trivial action, where the branch space claim holds trivially (`trivialCosocle_of_fixed`,
+`branchDiff_of_fixed`). Hence no counterexample to the branch space claim can have finite monodromy
+at all: a counterexample, if one exists, is transcendental.
 
 **Answer, over `ℝ`: YES.**  `mixed_moment_R` and `sqrt_moment_R`: with real (transcendental)
 coefficients allowed, both sequences *are* moment sequences of a `SemialgPairR`: a unit atom (the
 constant observable `1` against the uniform density on `(0,1)`) plus the arcsine probability
 density `1/(π √(x(1-x)))` on `(0,1)` with observable `x`.  The only non-algebraic datum is the
-constant `1/π`.  So the restriction to `ℝ_alg` in Claim 11.4 is
+constant `1/π`.  So the restriction to `ℝ_alg` in the branch space claim is
 essential: for real-coefficient semialgebraic data with algebraic (even rational) moments the
 claim's conclusion fails, in both of the ways exhibited in `BranchSpace.lean`.
 
@@ -159,7 +158,7 @@ theorem mixed_not_rational :
 
 /-! ## Over `ℝ_alg`: not a semialgebraic moment series -/
 
-/-- **The candidate counterexample to survey Claim 11.4 is not a semialgebraic moment series.**
+/-- **The candidate counterexample to the branch space claim is not a semialgebraic moment series.**
 No semialgebraic pair over `ℝ_alg` (any dimension, signed or complex densities, complex
 observables) has moments `1 + C(2m,m)/4^m`, i.e. generating function `1/(1-t) + 1/√(1-t)`. -/
 theorem mixed_not_moment : ¬ ∃ P : SemialgPair, ∀ m, P.moment m = mixedCoeff m :=
@@ -171,7 +170,7 @@ theorem sqrt_not_moment : ¬ ∃ P : SemialgPair, ∀ m, P.moment m = sqrtCoeff 
 
 /-- **No algebraic counterexample exists.**  A semialgebraic moment series with algebraic moments
 which is algebraic over `ℂ(t)` is rational.  Its branch space is therefore a line with trivial
-action, where Claim 11.4 holds trivially. -/
+action, where the branch space claim holds trivially. -/
 theorem rational_of_algebraic_moments (P : SemialgPair) (hm : ∀ m, P.moment m ∈ KZ.Qbar)
     (halg : IsAlgebraic (Polynomial ℂ) (mk P.moment)) :
     ∃ p q : Polynomial ℂ, q ≠ 0 ∧ (q : ℂ⟦X⟧) * mk P.moment = p :=
@@ -187,8 +186,8 @@ theorem branchDiff_of_fixed {k V G : Type*} [Field k] [AddCommGroup V] [Module k
   simp [hfix g]
 
 open BranchSpace Submodule in
-/-- For a single-valued `Y` the cosocle condition of `branchSpace_iff` holds: Claim 11.4 is
-trivially true for rational series. -/
+/-- For a single-valued `Y` the cosocle condition of `branchSpace_iff` holds: the branch space claim
+is trivially true for rational series. -/
 theorem trivialCosocle_of_fixed {k V G : Type*} [Field k] [AddCommGroup V] [Module k V] [Monoid G]
     (ρ : G →* Module.End k V) (Y : V) (hfix : ∀ g, ρ g Y = Y) : TrivialCosocle ρ Y := by
   intro U _ _ _
@@ -279,7 +278,7 @@ theorem sa_arcG : Geo.SA Set.univ arcG := by
 
 /-- **Over `ℝ` the sign-character example is a semialgebraic moment series**: the arcsine
 probability law on `(0,1)`.  Its series `1/√(1-t)` has rational moments and `W = V`, violating
-the properness conclusion of Claim 11.4 (`branchDiff_scalarRep`). -/
+the properness conclusion of the branch space claim (`branchDiff_scalarRep`). -/
 theorem sqrt_moment_R : ∃ P : SemialgPairR, ∀ m, P.moment m = sqrtCoeff m := by
   let P : SemialgPairR :=
     { r := 1
@@ -298,8 +297,8 @@ two terms: the constant observable `1` against the uniform density (a unit atom 
 `1`), and the observable `x` against the arcsine probability density `1/(π √(x(1-x)))`.  The
 moments are `1 + C(2m,m)/4^m`, all rational.  The generating function is
 `1/(1-t) + 1/√(1-t)`, whose branch representation (`mixedRep`) violates the uniqueness
-conclusion of Claim 11.4 (`exists_proper_not_unique_maximal`).  The only transcendental datum is
-the constant `1/π`. -/
+conclusion of the branch space claim (`exists_proper_not_unique_maximal`).  The only transcendental
+datum is the constant `1/π`. -/
 theorem mixed_moment_R : ∃ P : SemialgPairR, ∀ m, P.moment m = mixedCoeff m := by
   let P : SemialgPairR :=
     { r := 2

@@ -8,7 +8,7 @@ public import SemialgMoments.New.ArithVarNMain
 /-!
 # `LocSysHyp` from local triviality (the Thom–Ehresmann isotopy)
 
-`LocTrivHyp 𝔇` is the classical geometric input of the paper's §4.3: off a finite set `E`,
+`LocTrivHyp 𝔇` is the classical geometric input of the paper's Section 8.3: off a finite set `E`,
 `U : (Y, D) → ℂ` is locally trivial on compacta, in the form of an explicit isotopy.  For
 `s₀ ∉ E` there is a radius `r > 0` such that for every compact `K ⊆ Y` there is a family of maps
 `φ_a : ℂ^N → ℂ^N` (`a ∈ ℂ`), jointly smooth in `(a, y)`, with `φ_{s₀} = id`, which for
@@ -43,7 +43,8 @@ namespace SemialgMoments.ArithVar.VarN
 
 open CubeDatum TrivChains
 
-/-- **Local triviality on compacta off a finite set** (Thom–Ehresmann isotopy, paper §4.3). -/
+/-- **Local triviality on compacta off a finite set** (Thom–Ehresmann isotopy, paper Section 8.3).
+-/
 def LocTrivHyp (𝔇 : CubeDatum) : Prop :=
   ∃ E : Set ℂ, E.Finite ∧ ∀ s₀ ∉ E, ∃ r > 0, ∀ K : Set (Fin 𝔇.N → ℂ), IsCompact K → K ⊆ 𝔇.Y →
     ∃ φ : ℂ → (Fin 𝔇.N → ℂ) → (Fin 𝔇.N → ℂ),

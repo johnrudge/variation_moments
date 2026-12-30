@@ -5,9 +5,9 @@ public import SemialgMoments.New.InvariantCycle
 /-!
 # The factor theorem for binary forms
 
-`orbit.tex` states the conclusion of its Theorem `disc` as `g_d(1,i) g_d(1,-i) = 0`, and adds
-"equivalently `x + iy` or `x - iy` divides `g_d`".  `New/InvariantCycle.lean` proves the easy
-direction (`topIso_I_eq_zero_of_dvd`) and leaves the converse open.  Here is the converse.
+The condition `g_d(1,i) g_d(1,-i) = 0` says that `x + iy` or `x - iy` divides `g_d`.
+`New/InvariantCycle.lean` proves the easy direction (`topIso_I_eq_zero_of_dvd`) and leaves the
+converse open.  Here is the converse.
 
 The proof is the shear.  Let `σ_ε` be the algebra automorphism `X₀ ↦ X₀`, `X₁ ↦ X₁ + ε X₀`, with
 inverse `σ_{-ε}`.  Then `σ_ε g` is again homogeneous of degree `d`, so its only coefficient at an
@@ -180,10 +180,10 @@ theorem Zbar_dvd_of_eval {g : MvPolynomial (Fin 2) ℂ} {d : ℕ} (hg : g.IsHomo
   rw [hkey]
   ring
 
-/-- **The conclusion of `orbit.tex`'s Theorem `disc` in its stated form.**  The hypothesis
+/-- **The divisibility form of the disc obstruction.**  The hypothesis
 `DiscIsotropicObstruction` of `New/InvariantCycle.lean` concludes `g_d(1,i) = 0` or
 `g_d(1,-i) = 0`; by the factor theorem that is the same as "`x + iy` or `x - iy` divides
-`g_d`", which is how `orbit.tex` states it.  With `topIso_I_eq_zero_of_dvd` and
+`g_d`".  With `topIso_I_eq_zero_of_dvd` and
 `topIso_negI_eq_zero_of_dvd` the two forms are now equivalent. -/
 theorem dvd_of_not_isoNondeg {g : MvPolynomial (Fin 2) ℂ}
     (h : SemialgMoments.topIso Complex.I g = 0 ∨ SemialgMoments.topIso (-Complex.I) g = 0) :
@@ -197,7 +197,7 @@ theorem dvd_of_not_isoNondeg {g : MvPolynomial (Fin 2) ℂ}
 
 
 
-/-- **`DiscIsotropicObstruction` in the form `orbit.tex` states it.**  The hypothesis is assumed
+/-- **`DiscIsotropicObstruction` in divisibility form.**  The hypothesis is assumed
 in the weaker form `g_d(1,i) g_d(1,-i) = 0`; the factor theorem upgrades its conclusion to
 "`x + iy` or `x - iy` divides `g_d`" with no extra input. -/
 theorem dvd_of_discIsotropicObstruction (H : SemialgMoments.DiscIsotropicObstruction)

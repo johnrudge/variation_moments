@@ -7,15 +7,15 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Expand
 
 /-!
-# Statements of the survey's remaining results
+# Statements of some results which are not proved here
 
 Everything in this file is a `Prop`-valued **definition**, not a theorem.  Each records one
-result of the survey that is not proved in the formalisation, so that its meaning is fixed
+result that is not proved in the formalisation, so that its meaning is fixed
 precisely and any future proof can be checked against the intended claim.  Nothing here is
 asserted, and nothing here is used by any theorem elsewhere in the library.
 
-Why each is unproved is recorded in its docstring: either the survey itself calls the result
-*proposed*, or the proof needs infrastructure the library does not have.
+Why each is unproved is recorded in its docstring: the proof is incomplete, or it needs
+infrastructure the library does not have.
 -/
 
 @[expose] public section
@@ -30,7 +30,7 @@ def pairCauchy (P : SemialgPair) (s : ℂ) : ℂ :=
   ∑ i, ∫ x, P.g i x * (s - P.f i x)⁻¹
 
 /-- `M*_m = M_m - Σ_b b^m ν({b})`: the `m`-th moment with the point masses of the value
-distribution removed (survey §10, "Removing the point masses").  The sum is finite by
+distribution removed.  The sum is finite by
 `mass_support_finite`. -/
 def SemialgPair.momentStar (P : SemialgPair) (m : ℕ) : ℂ :=
   P.moment m - ∑ᶠ a : ℂ, P.mass {a} * a ^ m
@@ -40,7 +40,7 @@ generating function `Σ_m M_m t^m = s H(s)`, `t = 1/s`, is algebraic over `ℂ[t
 def SemialgPair.AlgebraicGerm (P : SemialgPair) : Prop :=
   IsAlgebraic (Polynomial ℂ) (PowerSeries.mk P.moment)
 
-/-- **Survey Claim 10.3 (Bridge 2, the unfiltered statement).**  If `H` is algebraic over `ℂ(s)`
+/-- **The algebraic-transform claim, unfiltered statement.**  If `H` is algebraic over `ℂ(s)`
 then every `M*_m` lies in `π𝒫`, with no assumption that the moments themselves are algebraic.
 
 The point masses **must** be removed: an earlier encoding with `P.moment m` in place of
@@ -48,7 +48,7 @@ The point masses **must** be removed: an earlier encoding with `P.moment m` in p
 mass.  Not proved in general.  Proved there: the rational case (`bridgeTwo_rational`), the case of
 algebraic moments (`bridgeTwo_of_qbar_moments`), and the reduction to atom-free pairs
 (`bridgeTwoStatement_iff_atomfree`).  The general case needs the fact that an algebraic `H` is a
-`ℂ`-combination of functions algebraic over `ℚ̄(s)`, which the note derives from a Gauss–Manin
+`ℂ`-combination of functions algebraic over `ℚ̄(s)`, which can be derived from a Gauss–Manin
 differential equation over `ℚ̄`; the library has no such equation.
 
 Gauss–Manin regularity itself is stated in `New/GaussManin.lean` as `GaussManinRegularity`, and
@@ -58,13 +58,13 @@ elsewhere is derived there as the paper's `cor:poles`). -/
 def BridgeTwoStatement : Prop :=
   ∀ P : SemialgPair, P.AlgebraicGerm → ∀ m : ℕ, piP (P.momentStar m)
 
-/-- **Survey Claim 10.4 (fixed dimension), first row, moments.**  With at most `n ≥ 1` real
+/-- **The fixed-dimension claim, first row, moments.**  With at most `n ≥ 1` real
 variables in each summand and `H` algebraic, each `M*_m` lies in `π 𝒮_{n-1}`.
 
 The clause of the claim about principal coefficients of the branches of `H_*` at finite points is
-not encoded.  Not proved: the survey calls the table *proposed*, and the proposed proof rests on
-Lemma 10.5 (`FilteredPrincipalPartsStatement`).  It implies `BridgeTwoStatement`
-(`bridgeTwo_of_fixedDimension`). -/
+not encoded.  Not proved: the proposed proof rests on
+the filtered principal parts lemma (`FilteredPrincipalPartsStatement`).  It implies
+`BridgeTwoStatement` (`bridgeTwo_of_fixedDimension`). -/
 def FixedDimensionStatement : Prop :=
   ∀ (n : ℕ) (P : SemialgPair), 1 ≤ n → (∀ i, P.N i ≤ n) →
     P.AlgebraicGerm →
@@ -78,7 +78,7 @@ def SemialgPair.IsPolyData (P : SemialgPair) : Prop :=
     (∀ d, f.coeff d ∈ Problem26.KZ.Qbar) ∧ (∀ d, h.coeff d ∈ Problem26.KZ.Qbar) ∧
     P.f i = evR f ∧ P.g i = A.indicator (evR h)
 
-/-- **Survey Claim 10.4 (fixed dimension), second row, moments.**  For bounded semialgebraic
+/-- **The fixed-dimension claim, second row, moments.**  For bounded semialgebraic
 domains, polynomial densities and polynomial observables, each `M*_m` lies in `π 𝒮_{n-2}`; since
 `𝒮_j = 0` for `j < 0`, this means `M*_m = 0` when `n = 1`.  Not proved. -/
 def FixedDimensionPolyStatement : Prop :=
@@ -87,7 +87,7 @@ def FixedDimensionPolyStatement : Prop :=
     ∀ m : ℕ, (n = 1 → P.momentStar m = 0) ∧
       (2 ≤ n → ∃ y ∈ saSpan (n - 2), P.momentStar m = (Real.pi : ℂ) * y)
 
-/-- **Survey Lemma 10.5 (filtered principal parts).**  In `N` variables the `w^{-j}` coefficient
+/-- **The filtered principal parts lemma.**  In `N` variables the `w^{-j}` coefficient
 of the Mellin integral `∫ r^w g` lies in `𝒮_{N-j}`.
 
 Stated against a supplied Laurent coefficient `c`, so that the statement does not presuppose a
@@ -109,8 +109,8 @@ def FilteredPrincipalPartsStatement : Prop :=
       (nhdsWithin 0 (Set.Ioi 0)) (nhds c)) →
     c ∈ saSpan (N - j)
 
-/-- **Survey Proposition 11.1 (positive dilations).**  For a nonzero polynomial moment series
-`G = Σ_m M_m t^m` (Theorem `th:poly`, `polyMoment`) with every `f_i` nonconstant, the family
+/-- **The dilation independence theorem.**  For a nonzero polynomial moment series
+`G = Σ_m M_m t^m` (`polyMoment`) with every `f_i` nonconstant, the family
 `(G(at))_{a>0}` is algebraically independent over `ℂ(t)`.
 
 `G(at)` is `PowerSeries.rescale a G`.  Independence is stated over `ℂ[t]` inside `ℂ⟦t⟧`, which
@@ -119,7 +119,7 @@ is equivalent to independence over `ℂ(t)` inside `ℂ((t))` by clearing denomi
 An earlier encoding quantified over an arbitrary nonzero function `G : ℂ → ℂ` and is false
 (`not_positiveDilationsNaive` in `New/Dilations.lean`).
 
-Not proved.  The survey's argument is correct granted its analytic input: `G` continues along
+Not proved.  The argument is correct granted its analytic input: `G` continues along
 every path avoiding a finite set, with moderate growth, so that a transcendental `G` has
 infinitely many branches.  That input (Gauss–Manin regularity for cube integrals) is not in the
 library.  Every other step is formalised: the orbit-generation step
@@ -139,15 +139,15 @@ def PositiveDilationsStatement : Prop :=
       (fun a : {a : ℝ // 0 < a} =>
         PowerSeries.rescale ((a : ℝ) : ℂ) (PowerSeries.mk (polyMoment f h)))
 
-/-- **Survey Claim 11.3 (separation and powers), the power theorem over `K = ℂ(t)`.**  For `G`
-as in Proposition 11.1 the family `(G(at^m))_{a>0, m≥1}` is algebraically independent over
-`ℂ(t)`.  Here `G(at^m)` is `PowerSeries.expand m (PowerSeries.rescale a G)`.
+/-- **The separation and powers claim, the power theorem over `K = ℂ(t)`.**
+For `G` as in the dilation independence theorem the family `(G(at^m))_{a>0, m≥1}` is algebraically
+independent over `ℂ(t)`.  Here `G(at^m)` is `PowerSeries.expand m (PowerSeries.rescale a G)`.
 
 An earlier encoding quantified over an arbitrary nonzero function `G : ℂ → ℂ` and is false
 (`not_separationPowersNaive` in `New/Dilations.lean`).
 
-Not proved.  Granted the same analytic input as Proposition 11.1, the notes contain a proof
-which survives checking (the normal-subgroup orbit bound, formalised as
+Not proved.  Granted the same analytic input as the dilation independence theorem, there is a proof
+on paper (the normal-subgroup orbit bound, formalised as
 `Independence.finite_orbit_finset_sup_of_normal`, and a counting argument over boxes of degrees
 and scales, not formalised).  The other half of the claim, the *separation theorem* (linear
 disjointness of `ℳ` from the algebraic closure of the diagonal field `𝒟`, and independence with
@@ -161,14 +161,14 @@ def SeparationPowersStatement : Prop :=
         PowerSeries.expand p.2.1 p.2.2
           (PowerSeries.rescale ((p.1 : ℝ) : ℂ) (PowerSeries.mk (polyMoment f h))))
 
-/-- **Survey Claim 11.4 (branch space).**  For a nonzero semialgebraic moment series with
+/-- **The branch space claim.**  For a nonzero semialgebraic moment series with
 algebraic moments, the span of `γY - Y` over all continuation loops is the unique maximal proper
 invariant subspace of the span `V` of the branches, with one-dimensional trivial quotient.
 
 Stated for an abstract monodromy action on a finite-dimensional space.
 
 **This encoding is false**: `not_branchSpaceStatement` in `New/BranchSpace.lean` refutes it
-(`V = ℂ`, one loop acting by `-1`).  It drops three hypotheses of the survey: that `V` is spanned
+(`V = ℂ`, one loop acting by `-1`).  It drops three hypotheses of the claim: that `V` is spanned
 by the branches of `Y`, that loops compose, and the arithmetic hypothesis (a semialgebraic pair
 over the real algebraic numbers with algebraic moments).  Restoring the first two is still not
 enough (`not_branchSpaceStatementSpan`, `exists_proper_not_unique_maximal`).  The exact missing

@@ -6,7 +6,7 @@ public import SemialgMoments.New.BinomMellin
 /-!
 # Theorem C at a pole of the Mellin transform, from the density hypothesis
 
-The proof of Theorem C in the variation manuscript (§6.2) has two steps.
+The proof of Theorem C in the paper (§6.2) has two steps.
 
 1. **Density.** If `ν` is a finite measure on `[0,c]` whose moments have a presentation of
    dimension at most `n`, then near `0` the measure has a density `P ∈ ℐ_{n-1}` (`P = 0` if

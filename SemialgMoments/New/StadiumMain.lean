@@ -8,7 +8,7 @@ public import SemialgMoments.New.StadiumSpec
 public import SemialgMoments.Disc
 
 /-!
-# A stadium of area `π` without witnesses (quadrature paper, Theorem `thm:stadium`)
+# A stadium of area `π` without witnesses
 
 For rational `0 < r < 1` and `c = (1 - r²)/(4r)`, the stadium `S_r` (`stadium r`, the points at
 distance `< r` from `[-cπ, cπ] × {0}`) has
@@ -22,13 +22,13 @@ distance `< r` from `[-cπ, cπ] × {0}`) has
 * `stadium_theorem`: the four statements of the paper together; `stadiumStatement`: the library's
   earlier encoding `StadiumStatement` (New/Transform.lean) holds.
 
-Proof as in the manuscript.  With `X = x/π`, `∫_{S_r} x^i y^j = π^{i+1} P_{ij}(π⁻²)` with
+Proof. With `X = x/π`, `∫_{S_r} x^i y^j = π^{i+1} P_{ij}(π⁻²)` with
 `P_{ij} ∈ ℚ[u]` (`domTable_stadium`).  At `u = 0` the functional is the rectangle
 `[-c,c] × [-r,r]` plus two segments `X = ±c` with weight `π⁻¹√(r² - y²)` (`tablePoly_eval_zero_eq`,
 `momFun_mu0`); its series is transcendental because the rectangle part is (`alg_ii_polytope`, the
 mass paper's Corollary 1.10) and the segment parts are algebraic (`capInt_isAlgebraic`)
-(`mu0_transcendental`).  The specialisation lemma (`spec_transcendental`, the manuscript's
-Lemma `lem:spec`) transports this to `u = π⁻²`, which is transcendental.
+(`mu0_transcendental`).  The specialisation lemma (`spec_transcendental`) transports this to
+`u = π⁻²`, which is transcendental.
 -/
 
 open MeasureTheory Set MvPolynomial Problem26
@@ -259,7 +259,7 @@ theorem stadium_not_algebraicAtInfty {r : ℚ} (hr : 0 < r) (hr1 : r < 1)
   · change AddMonoidAlgebra.coeff (scaleX Real.pi f₀) 0 = 0
     rw [coeff_scaleX, hc₀, mul_zero]
 
-/-- **Transcendence of the moment series** (the manuscript's formulation): for rational
+/-- **Transcendence of the moment series**: for rational
 `0 < r < 1` and every nonconstant `f ∈ ℂ[x, y]`, `Σ_m t^m ∫_{S_r} f^m dA` is transcendental
 over `ℂ(t)`. -/
 theorem stadium_transcendental {r : ℚ} (hr : 0 < r) (hr1 : r < 1)
@@ -300,11 +300,11 @@ theorem deltaAlg_stadium {r : ℚ} (hr : 0 < r) (hr1 : r < 1) : deltaAlg (stadiu
 theorem deltaRat_stadium {r : ℚ} (hr : 0 < r) (hr1 : r < 1) : deltaRat (stadium (r : ℝ)) = ⊤ :=
   top_le_iff.1 ((deltaAlg_stadium hr hr1).symm.le.trans (deltaAlg_le_deltaRat _))
 
-/-- **`StadiumStatement` holds** (survey Proposition 8.1 in the library's encoding). -/
+/-- **`StadiumStatement` holds** (the stadium theorem in the library's encoding). -/
 theorem stadiumStatement : StadiumStatement := fun _ hr hr1 =>
   ⟨fun f hf => stadium_not_algebraicAtInfty hr hr1 f hf, fun i j => stadium_moment_mem hr hr1 i j⟩
 
-/-- **Quadrature paper, Theorem `thm:stadium`.**  Let `0 < r < 1` be rational and `S_r` the set
+/-- **The stadium theorem.**  Let `0 < r < 1` be rational and `S_r` the set
 of points at distance `< r` from `[-cπ, cπ] × {0}`, `c = (1 - r²)/(4r)`.  Then `|S_r| = π`, every
 moment `∫_{S_r} x^i y^j dA` lies in `π ℚ[π²]`, for every nonconstant `f ∈ ℂ[x, y]` the series
 `Σ_m t^m ∫_{S_r} f^m dA` is transcendental over `ℂ(t)`, and `δ(S_r) = ∞`. -/

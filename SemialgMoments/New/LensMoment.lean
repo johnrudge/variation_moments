@@ -9,14 +9,12 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 /-!
 # The stadium-lens: Green's formula, its area, and the exceptional cubic's first moment
 
-This file carries out, exactly and unconditionally, the computation that closes §3.3 of
-`notes/quadrature/cubic_traces_dec18.md` — the last step of the lens half of survey Claim 8.2 —
-together with the concrete-curve substitute for the Green's formula that opens Proposition
-`branch` of `notes/shape/structure.tex`.
+This file carries out, exactly and unconditionally, the computation that is the last step of the
+lens half of the lens and oval claim, together with Green's formula on this concrete domain.
 
 ## The geometry
 
-`lensSet p b = {|y| < b, |x| < √(1 - y²) - p}` is the survey's stadium-lens: the intersection of
+`lensSet p b = {|y| < b, |x| < √(1 - y²) - p}` is the stadium-lens: the intersection of
 the two unit discs centred at `±p`, cut off by two horizontal segments at height `±b`.  With
 `p = (cos θ)/2` and `b = sin θ` the two circular arcs each have angular length `2θ`, and
 `b² = 1 - 4p²`.  `SemialgMoments.lens` of `New/Transform.lean` is the case `θ = π/3`
@@ -28,38 +26,37 @@ the two unit discs centred at `±p`, cut off by two horizontal segments at heigh
   lens is the iterated integral, height outside.  The transfer `ℂ ≃ ℝ × ℝ` is
   `Complex.volume_preserving_equiv_real_prod`.
 * `green_lens` — **Green's formula on the lens, horizontal direction**: `∫_L ∂F/∂x dA` is the
-  integral of `F` over the two circular arcs.  Proposition `branch` of `structure.tex` begins
-  with Green's formula on the boundary arcs of a bounded semialgebraic domain; the vendored OAI
-  library has no Stokes theorem for semialgebraic chains (its triangulation `Geo.Cut.Tri` is
-  only `C⁰`, while `Analytic.Form.integrate_d` needs `C^∞`).  For a *concrete* domain presented
-  as a region between two graphs none of that is needed: Fubini and the fundamental theorem of
-  calculus on each slice give the identity outright, and the two horizontal segments drop out
-  because `dy` vanishes on them.
-* `survey_lens_area` — `|L| = 2π/3` for the survey's lens, the value the survey states, via
+  integral of `F` over the two circular arcs.  The general argument would need Green's formula on
+  the boundary arcs of a bounded semialgebraic domain; the vendored OAI library has no Stokes
+  theorem for semialgebraic chains (its triangulation `Geo.Cut.Tri` is only `C⁰`, while
+  `Analytic.Form.integrate_d` needs `C^∞`).  For a *concrete* domain presented as a region between
+  two graphs none of that is needed: Fubini and the fundamental theorem of calculus on each slice
+  give the identity outright, and the two horizontal segments drop out because `dy` vanishes on
+  them.
+* `survey_lens_area` — `|L| = 2π/3` for the lens, via
   `lens_area` and `∫ √(1 - y²) = (y√(1-y²) + arcsin y)/2`.  This is an independent check on the
   whole region/Fubini layer: the value is computed here, not assumed.
 * `lens_integral_excCubic` — **the first moment of the exceptional cubic on the lens**:
-  `∫_L f dA = -(8/3) p² b (1 + 3p²)`, with `f = (z+p)²(w-p) - (z+p)`, `w = conj z`.  This is the
-  value asserted in §3.3; the note's own derivation ("integrate in `x` first and use
-  `(y(1-y²)^{3/2})' = (1-4y²)√(1-y²)`") is followed step for step.
+  `∫_L f dA = -(8/3) p² b (1 + 3p²)`, with `f = (z+p)²(w-p) - (z+p)`, `w = conj z`.  The
+  derivation integrates in `x` first and uses `(y(1-y²)^{3/2})' = (1-4y²)√(1-y²)`.
 * `disc_integral_excCubic` — **the same moment on a unit disc centred at a real point `c`** is
-  `π (c+p)² (c-p)`, hence `0` at both centres `c = ±p` of the lens' arcs.  This is §3.3's "both
-  discs have zero first moment", and it is proved from the disc pairing
+  `π (c+p)² (c-p)`, hence `0` at both centres `c = ±p` of the lens' arcs.  So both discs have zero
+  first moment; it is proved from the disc pairing
   `integral_disc_pow_conj_eq` of `New/DiscMoments.lean`.
-* `lens_ne_disc_combination`, `survey_lens_ne_disc_combination` — the conclusion.  §3.3 derives,
-  for the one cubic its arithmetic does not exclude, the identity `H_L = (θ/π)(H_{D₁} + H_{D₂})`
-  of its equation (2), valid as soon as `H_L` is algebraic.  Comparing the coefficients of
-  `s⁻²` turns that into an identity between first moments.  Here the two disc moments vanish
-  while the lens moment does not, so **no constant whatever** in place of `θ/π` can make the
-  identity hold.  Equation (2) therefore fails for this cubic.
+* `lens_ne_disc_combination`, `survey_lens_ne_disc_combination` — the conclusion. For the one
+  cubic the trace arithmetic does not exclude, the proposed argument derives the identity
+  `H_L = (θ/π)(H_{D₁} + H_{D₂})` of its equation (2), valid as soon as `H_L` is algebraic.
+  Comparing the coefficients of `s⁻²` turns that into an identity between first moments.  Here the
+  two disc moments vanish while the lens moment does not, so **no constant whatever** in place of
+  `θ/π` can make the identity hold.  Equation (2) therefore fails for this cubic.
 
 ## What is not proved
 
 Equation (2) itself — the passage from "`H_L` algebraic" to the arc-to-full-circle identity —
-is not formalised.  Its proof in §3.1 is a monodromy argument on a compact cover (partial
+is not formalised.  Its proof is a monodromy argument on a compact cover (partial
 fractions in the parameter, an integral matrix of orders, and the resulting constancy of the
 `I_i`), and it needs the monodromy layer of `SemialgMoments/Monodromy/` applied to the specific
-boundary curve, which is not done here.  What *is* done is the half of §3.3 that the identity is
+boundary curve, which is not done here.  What *is* done is the half that the identity is
 used against, in exact form: the two sides are computed and found unequal.
 -/
 
@@ -132,7 +129,7 @@ theorem integral_sqrt_quad {b : ℝ} (hb0 : 0 ≤ b) (hb1 : b < 1) :
 /-- The half-width of the lens at height `y`. -/
 def halfWidth (p y : ℝ) : ℝ := Real.sqrt (1 - y ^ 2) - p
 
-/-- The stadium-lens `L(θ)` of the notes, with offset `p` and half-height `b`. -/
+/-- The stadium-lens `L(θ)`, with offset `p` and half-height `b`. -/
 def lensSet (p b : ℝ) : Set ℂ :=
   {z : ℂ | |z.im| < b ∧ |z.re| < halfWidth p z.im}
 
@@ -140,7 +137,7 @@ def lensSet (p b : ℝ) : Set ℂ :=
 def lensRegion (p b : ℝ) : Set (ℝ × ℝ) :=
   {q : ℝ × ℝ | |q.2| < b ∧ |q.1| < halfWidth p q.2}
 
-/-- The survey's lens is `lensSet (1/4) (√3/2)`. -/
+/-- The lens is `lensSet (1/4) (√3/2)`. -/
 theorem lens_eq_lensSet : SemialgMoments.lens = lensSet (1 / 4) (Real.sqrt 3 / 2) := rfl
 
 theorem isOpen_lensRegion (p b : ℝ) : IsOpen (lensRegion p b) := by
@@ -224,9 +221,9 @@ theorem setIntegral_lensSet {p b : ℝ} (hp : 0 ≤ p) (hb : b ≤ 1) {g : ℂ �
 
 /-! ### The exceptional cubic -/
 
-/-- The cubic `f = (z + p)²(w − p) − (z + p)` of §3.3 of `cubic_traces_dec18.md`, restricted to
-the real plane, where `w = conj z`.  In the notation of that note `L = z + p`, `M = w − p`,
-`k = -1`; it is the one candidate the arithmetic of §3.2–§3.3 does not exclude. -/
+/-- The cubic `f = (z + p)²(w − p) − (z + p)` restricted to
+the real plane, where `w = conj z`.  Here `L = z + p`, `M = w − p`,
+`k = -1`; it is the one candidate the trace arithmetic does not exclude. -/
 def excCubic (p : ℝ) (z : ℂ) : ℂ :=
   (z + (p : ℂ)) ^ 2 * ((starRingEnd ℂ) z - (p : ℂ)) - (z + (p : ℂ))
 
@@ -370,8 +367,8 @@ theorem continuous_lensInnerIm (p : ℝ) : Continuous (lensInnerIm p) := by
 
 /-- **The first moment of the exceptional cubic on the stadium-lens.**
 
-`∫_{L(θ)} f dA = -(8/3) b p² (1 + 3p²)`, with `p = (cos θ)/2`, `b = sin θ`, the value asserted
-in §3.3 of `cubic_traces_dec18.md`.  It is non-zero for `0 < p` and `0 < b`. -/
+`∫_{L(θ)} f dA = -(8/3) b p² (1 + 3p²)`, with `p = (cos θ)/2`, `b = sin θ`.  It is non-zero for
+`0 < p` and `0 < b`. -/
 theorem lens_integral_excCubic {p b : ℝ} (hp : 0 < p) (hb0 : 0 < b) (hb1 : b < 1)
     (hpb : b ^ 2 = 1 - 4 * p ^ 2) :
     ∫ z in lensSet p b, excCubic p z
@@ -467,7 +464,7 @@ theorem integral_disc_cubic (k₀ k₁ k₂ m₀ m₁ m₂ : ℂ) :
 
 /-- **The first moment of the exceptional cubic on a unit disc centred at a real point.**
 It is `π (c + p)² (c − p)`, so it vanishes at both centres `c = ±p` of the lens' circular
-arcs — §3.3's "both discs have zero first moment". -/
+arcs: both discs have zero first moment. -/
 theorem disc_integral_excCubic (p c : ℝ) :
     ∫ z in ball (c : ℂ) 1, excCubic p z
       = (Real.pi : ℂ) * ((c : ℂ) + (p : ℂ)) ^ 2 * ((c : ℂ) - (p : ℂ)) := by
@@ -500,12 +497,12 @@ theorem disc_integral_excCubic (p c : ℝ) :
   rw [integral_disc_cubic]
   ring
 
-/-! ### The contradiction of §3.3 -/
+/-! ### The contradiction -/
 
 /-- **The lens value is not a multiple of the sum of the two disc values.**
 
-§3.3 of `cubic_traces_dec18.md` reaches, for the one cubic its arithmetic does not exclude, the
-identity `H_L = (θ/π)(H_{D₁} + H_{D₂})` of its equation (2) — valid as soon as `H_L` is
+For the one cubic the trace arithmetic does not exclude, the proposed argument reaches the
+identity `H_L = (θ/π)(H_{D₁} + H_{D₂})` (equation (2)) — valid as soon as `H_L` is
 algebraic.  Comparing the coefficients of `s⁻²` turns that into a statement about first moments.
 Here the two disc moments vanish while the lens moment does not, for *every* constant in place
 of `θ/π`; so equation (2) fails for this cubic, and `H_{L,f}` is not algebraic. -/
@@ -532,14 +529,13 @@ theorem lens_ne_disc_combination {p b : ℝ} (hp : 0 < p) (hb0 : 0 < b) (hb1 : b
 
 /-! ### Green's formula on the lens
 
-Proposition `branch` of `notes/shape/structure.tex` opens with Green's formula on the boundary
-arcs of a bounded semialgebraic domain.  For a *concrete* domain presented as a region between
-two graphs, no semialgebraic Stokes theorem is needed: Fubini plus the fundamental theorem of
-calculus on each horizontal slice give the identity outright, and the two horizontal segments of
-the lens drop out because `dy` vanishes on them.  `green_lens` is that statement.  (The same
-works in the vertical direction, where the lens is again a region between graphs, the half-height
-at abscissa `x` being `min b (√(1 - (|x| + p)²))`; there the two horizontal segments are what the
-`min` contributes.) -/
+The general argument uses Green's formula on the boundary arcs of a bounded semialgebraic domain.
+For a *concrete* domain presented as a region between two graphs, no semialgebraic Stokes theorem is
+needed: Fubini plus the fundamental theorem of calculus on each horizontal slice give the identity
+outright, and the two horizontal segments of the lens drop out because `dy` vanishes on them.
+`green_lens` is that statement.  (The same works in the vertical direction, where the lens is again
+a region between graphs, the half-height at abscissa `x` being `min b (√(1 - (|x| + p)²))`; there
+the two horizontal segments are what the `min` contributes.) -/
 
 theorem halfWidth_nonneg {p b : ℝ} (hp : 0 < p) (hpb : b ^ 2 = 1 - 4 * p ^ 2)
     {y : ℝ} (hy : y ∈ Ioo (-b) b) : 0 ≤ halfWidth p y := by
@@ -575,7 +571,7 @@ theorem green_lens {p b : ℝ} (hp : 0 ≤ p) (hb : b ≤ 1)
     MeasureTheory.integral_Ioc_eq_integral_Ioo] at hFTC
   exact hFTC
 
-/-! ### The survey's lens -/
+/-! ### The lens -/
 
 theorem sqrt_three_half_lt_one : Real.sqrt 3 / 2 < 1 := by
   have h : Real.sqrt 3 < 2 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
@@ -585,7 +581,7 @@ theorem sqrt_three_half_sq : (Real.sqrt 3 / 2) ^ 2 = 1 - 4 * (1 / 4 : ℝ) ^ 2 :
   rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   norm_num
 
-/-- **Survey Claim 8.2, the lens half, final step.**  On the survey's lens
+/-- **The lens and oval claim, the lens half, final step.**  On the lens
 `L = {|y| < √3/2, |x| < √(1-y²) - 1/4}` — the case `θ = π/3`, `p = 1/4` — the first moment of
 the exceptional cubic is `-19√3/256 ≠ 0`, while on each of the two unit discs through its
 circular arcs it is `0`. -/
@@ -606,11 +602,11 @@ theorem survey_lens_ne_disc_combination (lam : ℂ) :
     sqrt_three_half_sq lam
 
 
-/-! ### The area of the lens: a cross-check against the survey
+/-! ### The area of the lens: a cross-check
 
-The survey (§8, before Claim 8.2) records `|L| = 2π/3` for its lens by direct integration.  That
-value is recovered here from the same Fubini machinery, through Green's formula with `F = x`,
-and is an independent check on `lensSet`, `setIntegral_lensSet` and `green_lens`. -/
+Direct integration gives `|L| = 2π/3` for the lens. That value is recovered here from the same
+Fubini machinery, through Green's formula with `F = x`, and is an independent check on `lensSet`,
+`setIntegral_lensSet` and `green_lens`. -/
 
 /-- The primitive of `√(1 - y²)`. -/
 def Gprim (t : ℝ) : ℝ := (t * Real.sqrt (1 - t ^ 2) + Real.arcsin t) / 2
@@ -699,7 +695,7 @@ theorem lens_area {p b : ℝ} (hp : 0 ≤ p) (hb0 : 0 ≤ b) (hb1 : b < 1)
     integral_sqrt_one_sub_sq hb0 hb1, integral_cubic_symm 0 0 0 (-(2 * p)) hb0]
   ring
 
-/-- **`|L| = 2π/3` for the survey's lens**, the value the survey states. -/
+/-- **`|L| = 2π/3` for the lens.** -/
 theorem survey_lens_area : ∫ _z in SemialgMoments.lens, (1 : ℂ)
     = ((2 * Real.pi / 3 : ℝ) : ℂ) := by
   rw [lens_eq_lensSet]

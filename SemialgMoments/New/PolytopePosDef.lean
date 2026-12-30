@@ -9,7 +9,7 @@ public import SemialgMoments.Polytope
 
 `prop4_1_posDef` discharges the orthogonality hypotheses of Proposition 4(1) from positive
 definiteness of the moment functional.  This file supplies that positive definiteness for the
-case the notes care about: the moments of a *polytope pair*,
+moments of a *polytope pair*,
 
   `M_m = ∫_A f(x)^m h(x) dx`,
 

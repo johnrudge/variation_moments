@@ -6,7 +6,7 @@ public import SemialgMoments.Families.Idem
 # Lemma idempotent for every presented sequence
 
 `idempotent` assumed that the augmentation of `ℚΓ` is defined on the rational span `N` of the
-orbit. As in the manuscript (`Λ = ℤ ⊕ …`, `ε` the first projection), the representation on
+orbit. As in the paper (`Λ = ℤ ⊕ …`, `ε` the first projection), the representation on
 `ℚ × N`, trivial on the first factor, makes this automatic: `idempotent_gen` needs only
 `dim_ℚ N < ∞` (Lemma lattice).
 -/
@@ -24,7 +24,7 @@ variable (hk : ∀ (g : Γ) (c : k), g • algebraMap k F c = algebraMap k F c)
 include hk
 
 /-- **Lemma idempotent** without the augmentation hypothesis: the representation on `ℚ × N`
-(the extra coordinate carries the augmentation, as `Λ = ℤ ⊕ …` in the manuscript). -/
+(the extra coordinate carries the augmentation, as `Λ = ℤ ⊕ …` in the paper). -/
 theorem idempotent_gen (y₀ : F)
     (hN : FiniteDimensional ℚ (Submodule.span ℚ (Set.range fun g : Γ => g • y₀))) :
     ∃ a : MonoidAlgebra ℚ Γ, aug Γ a = 1 ∧ ∀ γ : Γ,

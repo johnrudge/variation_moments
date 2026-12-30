@@ -6,7 +6,7 @@ public import SemialgMoments.New.PowerSeriesEval
 /-!
 # From an analytic algebraic relation to a formal one
 
-`prop3_1` assumes the *formal* series `X · Σ_m M_m Xᵐ` is algebraic over `ℚ̄(s)`.  The notes
+`prop3_1` assumes the *formal* series `X · Σ_m M_m Xᵐ` is algebraic over `ℚ̄(s)`.  Here we
 assume instead that the *function* `G_ν` is algebraic.  This file bridges the two: if `G_ν`
 satisfies a polynomial relation over `ℚ̄[s⁻¹]` at every `s` with `‖s‖ > R`, then the formal
 series satisfies the same relation, so `prop3_1` applies.
@@ -170,7 +170,7 @@ theorem aeval_momentSeries_eq_zero' (hR : 0 ≤ R) (hsupp : ν (Icc (-R) R)ᶜ =
 
 /-! ## Proposition 3 (1), with the analytic hypothesis -/
 
-/-- **Proposition 3 (1) as the notes state it.**  The hypothesis is now about the *function*
+/-- **Proposition 3 (1), analytic form.**  The hypothesis is now about the *function*
 `G_ν(s) = ∫ dν(x)/(s - x)`: it is assumed to satisfy a non-trivial polynomial relation
 `Σ_i c_i(s⁻¹) G_ν(s)^i = 0` with `c_i ∈ ℚ̄[t]`, at every `s` outside the disc of radius `R`.
 The conclusion is unchanged: the moments are algebraic, and they are not the moments of any

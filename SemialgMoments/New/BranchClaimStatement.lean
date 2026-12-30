@@ -8,9 +8,9 @@ public import Mathlib.Topology.Path
 public import Mathlib.Algebra.FreeMonoid.Basic
 
 /-!
-# Survey Claim 11.4 (branch space): the statement for actual analytic continuations
+# The branch space claim: the statement for actual analytic continuations
 
-`New/BranchSpace.lean` treats an abstract representation.  This file states the survey's claim
+`New/BranchSpace.lean` treats an abstract representation.  This file states the claim
 for the object it is about: the germ of a moment series, its analytic continuations along loops
 (in the sense of `Monodromy.IsContinuation`), and the span of the germs so obtained.
 
@@ -23,18 +23,18 @@ for the object it is about: the germ of a moment series, its analytic continuati
 * `branches S t₀ Y`, `branchSpace S t₀ Y` (`V`), `diffSpace S t₀ Y` (`W`) — the germs obtained
   from `Y` by continuation along loops, their span, and the span of the differences `γY - Y`.
 * `IsInv S t₀ U` — `U` is stable under continuation along loops.
-* `ClaimAt S t₀ Y` — **the conclusion of Claim 11.4** for the germ `Y`: `Y` continues along every
-  loop avoiding `S`; `V` is finite-dimensional; `W` is invariant, different from `V`, and contains
-  every invariant subspace of `V` different from `V`; `V / W` is one-dimensional; and loops act
-  trivially on `V / W`.
+* `ClaimAt S t₀ Y` — **the conclusion of the branch space claim** for the germ `Y`: `Y` continues
+  along every loop avoiding `S`; `V` is finite-dimensional; `W` is invariant, different from `V`,
+  and contains every invariant subspace of `V` different from `V`; `V / W` is one-dimensional; and
+  loops act trivially on `V / W`.
 * `ClaimFor M` — for the power series `Σ M_m t^m`: positive radius of convergence, and a finite
   set `S` such that `ClaimAt S t₀ Y` holds at every `t₀ ∉ S` on the positive real axis in the
   disc, `Y` the germ of the sum.  `ClaimForDisc M` is the same with every `t₀ ∉ S` of the disc.
 * `BranchSpaceClaim` — `ClaimFor P.moment` for every `SemialgPair` `P` (over `ℝ_alg`, the
-  library's and the survey's default) with algebraic moments, not all zero.
+  library's and the default) with algebraic moments, not all zero.
 
 Finite-dimensionality of `V`, the positive radius of convergence and the existence of a finite
-singular set are tacit in the survey ("the complex span of its branches at an ordinary point")
+singular set are needed to speak of the complex span of the branches at an ordinary point,
 and are part of the conclusion here.  The set `S` is existentially quantified.  This loses
 nothing: `ClaimAt` contains "`Y` continues along every loop avoiding `S`", so `S` contains every
 singular point met by a branch, and enlarging such an `S` by finitely many points changes
@@ -211,7 +211,8 @@ def IsInv (U : Submodule ℂ (GermAt t₀)) : Prop :=
 /-- `Y` continues along every loop avoiding `S`. -/
 def Continuable (Y : GermAt t₀) : Prop := ∀ γ : Loop S t₀, ∃ h, Cont γ.1 Y h
 
-/-- **The conclusion of survey Claim 11.4** for the germ `Y` at `t₀` and the singular set `S`. -/
+/-- **The conclusion of the branch space claim** for the germ `Y` at `t₀` and the singular set `S`.
+-/
 structure ClaimAt (Y : GermAt t₀) : Prop where
   /-- `Y` continues along every loop avoiding `S`. -/
   continuable : Continuable S t₀ Y
@@ -234,9 +235,9 @@ structure ClaimAt (Y : GermAt t₀) : Prop where
 /-- The sum of the power series `Σ M_m t^m`. -/
 def seriesSum (M : ℕ → ℂ) (t : ℂ) : ℂ := ∑' m, M m * t ^ m
 
-/-- **Claim 11.4 for the power series `Σ M_m t^m`.**  It has a positive radius of convergence,
-and there is a finite set `S` such that at every point `t₀ ∉ S` of the positive real axis inside
-the disc of convergence the germ of the sum satisfies `ClaimAt`.
+/-- **The branch space claim for the power series `Σ M_m t^m`.**  It has a positive radius of
+convergence, and there is a finite set `S` such that at every point `t₀ ∉ S` of the positive real
+axis inside the disc of convergence the germ of the sum satisfies `ClaimAt`.
 
 The base points are taken on the positive real axis because that is where the arithmetic
 statement (Var) lives (`New/BranchClaimVar.lean`).  The branch representations at two ordinary
@@ -262,7 +263,7 @@ theorem ClaimForDisc.claimFor {M : ℕ → ℂ} (h : ClaimForDisc M) : ClaimFor 
 end BranchClaim
 
 open BranchClaim in
-/-- **Survey Claim 11.4 (branch space).**  For every semialgebraic pair over `ℝ_alg` whose
+/-- **The branch space claim.**  For every semialgebraic pair over `ℝ_alg` whose
 moments are algebraic and not all zero, the moment series `Y = Σ M_m t^m` satisfies `ClaimFor`:
 with `V` the span of its branches at an ordinary point and `W` the span of the `γY - Y`, `W` is
 the unique maximal proper invariant subspace of `V`, and `V / W` is one-dimensional with trivial
@@ -482,8 +483,8 @@ theorem claimAt_of_trivialCosocle (h0 : t₀ ∉ S) (hc : Continuable S t₀ Y) 
     exact ⟨_, h1, by simp [loopAct_eq hc γ ⟨g, hg⟩ Hgh]⟩
 
 /-- **Cross-check with `BranchSpace.branchSpace_iff`.**  For a continuable germ `Y ≠ 0` with
-finite-dimensional branch space, the conclusion of Claim 11.4 holds if and only if every simple
-quotient of the branch representation is trivial. -/
+finite-dimensional branch space, the conclusion of the branch space claim holds if and only if every
+simple quotient of the branch representation is trivial. -/
 theorem claimAt_iff_trivialCosocle (h0 : t₀ ∉ S) (hc : Continuable S t₀ Y) (hY : Y ≠ 0)
     [Module.Finite ℂ (branchSpace S t₀ Y)] :
     ClaimAt S t₀ Y ↔ TrivialCosocle (loopRep hc) (baseVec h0 hc) := by

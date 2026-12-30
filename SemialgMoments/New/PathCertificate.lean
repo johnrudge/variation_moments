@@ -6,9 +6,9 @@ public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 
 /-!
-# The Nullstellensatz certificate of the analytic path argument (survey, Proposition 7.6)
+# The Nullstellensatz certificate of the analytic path argument
 
-The survey's proof of Proposition 7.6 contains the following purely algebraic step.
+The proof of the analytic path argument contains the following purely algebraic step.
 
 > On the limiting square there is no common projective zero.  The homogeneous Nullstellensatz
 > supplies a finite certificate.  For some degree, monomial multiples of finitely many minors

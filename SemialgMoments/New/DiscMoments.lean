@@ -197,8 +197,8 @@ theorem re_pow_mul_im_pow (i j : ℕ) (z : ℂ) :
   ring
 
 /-- **Every mixed moment of the unit disc is `π` times an algebraic number.**
-This is what makes `thm_6_2` applicable to a disc, and it is the disc half of the survey's
-Proposition 8.1 (stadium) moment assertion. -/
+This is what makes `thm_6_2` applicable to a disc, the simplest case of the moment assertion for the
+stadium. -/
 theorem mixed_moment_disc (i j : ℕ) :
     ∃ α ∈ Problem26.KZ.Qbar,
       ∫ z : ℂ, ((z.re : ℂ) ^ i * (z.im : ℂ) ^ j) * disc z = (Real.pi : ℂ) * α := by

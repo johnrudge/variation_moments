@@ -9,15 +9,15 @@ public import SemialgMoments.New.BranchJump
 /-!
 # Filtered variation: the statement for a germ, the unconditional cases, the sharp dimension
 
-Advice note of 20 December, §2 and §3.
+
 
 ## The statement
 
 * `piSA n j c`: `c ∈ π 𝒮_{n-1-j}`, with `𝒮_q = 0` for `q < 0`.
 * `nilsson T c t = Σ_{(β,j) ∈ T} c_{β,j} t^β (log t)^j`, a finite Nilsson sum (principal branches).
 * `FiltVarGerm n z₀ D`: the germ `D` at `z₀` is a finite Nilsson sum whose coefficients satisfy
-  `c_{β,j} ∈ π 𝒮_{n-1-j}`.  For `z₀` on the positive real axis this is the expansion "on the
-  positive ray at zero" of the note (a finite Nilsson sum is its own continuation down the ray).
+  `c_{β,j} ∈ π 𝒮_{n-1-j}`.  For `z₀` on the positive real axis this is the expansion on the
+  positive ray at zero (a finite Nilsson sum is its own continuation down the ray).
 
 ## Unconditional cases (the branch difference is computed)
 
@@ -36,7 +36,8 @@ Advice note of 20 December, §2 and §3.
 * `filtVarHyp_dim_guard`, `filtVarFor_sharp`: the dimension hypothesis cannot be dropped.
 
 See `FiltVarUnique.lean` for the uniqueness of finite Nilsson expansions (so that "some expansion"
-and "every expansion" agree) and `FiltVarMellinRep.lean` for the route through Lemma 10.5.
+and "every expansion" agree) and `FiltVarMellinRep.lean` for the route through the filtered
+principal parts lemma.
 -/
 
 @[expose] public section
@@ -110,7 +111,7 @@ theorem filtVar_polyG (k j : ℕ) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
 
 /-! ## The conditional consequence: the sharp dimension -/
 
-/-- **Filtered variation for all pairs in at most `n` variables** (advice note §2), restricted to
+/-- **Filtered variation for all pairs in at most `n` variables**, restricted to
 branch differences that are finite Nilsson sums.  Let `G` be the moment series of the pair,
 analytic along `[0, t₀]`, and let `F` be an analytic continuation of `G` along a loop based at
 `t₀`.  Whenever `γG - G` is a finite Nilsson sum `Σ c_{β,j} t^β (log t)^j` near `t₀`, its

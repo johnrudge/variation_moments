@@ -5,7 +5,7 @@ public import SemialgMoments.New.HolomorphicWitness
 public import SemialgMoments.New.ProjDim
 
 /-!
-# Proposition 7.3, the existence half
+# The holomorphic witness bound, the existence half
 
 `δ(P𝔻) ≤ ⌈2√n⌉ - 1` for `n = deg P`.  The three ingredients are now all available:
 
@@ -120,8 +120,8 @@ theorem totalDegree_genWitness_le {l : ℕ} (b : Fin l → ℂ) (k : ℕ) (hl : 
     _ = k + (i : ℕ) := by ring
     _ ≤ k + l - 1 := by omega
 
-/-- **Proposition 7.3, the existence half, in balanced form.**  If `k, l ≥ 1` and `deg P ≤ k·l`,
-then `P 𝔻` carries a witness of degree at most `k + l - 1`.
+/-- **The holomorphic witness bound, the existence half, in balanced form.**  If `k, l ≥ 1` and
+`deg P ≤ k·l`, then `P 𝔻` carries a witness of degree at most `k + l - 1`.
 
 The `l - 1` moment conditions that are not automatic are polynomials in the `l` unknown
 coefficients vanishing at the origin, so the projective dimension theorem solves them. -/
@@ -163,11 +163,11 @@ theorem delta_image_le_balanced {P : Polynomial ℂ}
     · exact integral_image_pow_mul _ hP h0 hinj (le_trans hkl (Nat.mul_le_mul_left k hml))
   · exact_mod_cast totalDegree_genWitness_le b k hl
 
-/-- **Proposition 7.3, the existence half.**  For every `s` with `4·deg P ≤ s²`,
+/-- **The holomorphic witness bound, the existence half.**  For every `s` with `4·deg P ≤ s²`,
 
   `δ(P 𝔻) ≤ s - 1`.
 
-Taking `s` least, that is `s = ⌈2√n⌉` for `n = deg P`, this is the survey's bound
+Taking `s` least, that is `s = ⌈2√n⌉` for `n = deg P`, this is the bound
 `δ(P𝔻) ≤ ⌈2√n⌉ - 1`.
 
 The three ingredients: `exists_balanced` chooses `k + l = s` with `kl ≥ n`,
@@ -203,7 +203,7 @@ theorem two_le_ceilTwoSqrt {n : ℕ} (hn : n ≠ 0) : 2 ≤ ceilTwoSqrt n := by
       _ = 1 := by norm_num
   omega
 
-/-- **Proposition 7.3, the existence half, in the survey's own form.**
+/-- **The holomorphic witness bound, the existence half, in terms of `⌈2√n⌉`.**
 
   `δ(P 𝔻) ≤ ⌈2√n⌉ - 1`,  `n = deg P`. -/
 theorem delta_image_le_ceil_two_sqrt {P : Polynomial ℂ}

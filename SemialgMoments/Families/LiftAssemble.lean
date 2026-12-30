@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 /-!
 # Lemma lift from the local Artin–Mazur hypothesis
 
-**`statement_of_hyp5a`**: `Hyp5a ℚ̄ → LiftLit.Statement`. Everything in the manuscript's proof of
+**`statement_of_hyp5a`**: `Hyp5a ℚ̄ → LiftLit.Statement`. Everything in the paper's proof of
 Lemma lift is formalised except step 5a (étaleness at evaluation points), which is the hypothesis.
 Step 5a is proved in Families/LiftFinal (`hyp5aP_all`). The unconditional Lemma lift is
 `LiftLit.statement` (Families/LiftDone).

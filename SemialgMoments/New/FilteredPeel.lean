@@ -5,10 +5,10 @@ public import SemialgMoments.New.FilteredReduction
 public import SemialgMoments.New.GatePeel
 
 /-!
-# The variable count on one chart (survey Lemma 10.5, body of the proof)
+# The variable count on one chart (the filtered principal parts lemma, body of the proof)
 
 For a chart integral `J(w) = ∫_{(0,1)^N} y^{wa+b} u^w v` the coefficient of `w^k` of the
-continuation at `0` lies in `𝒮_{N+k}` (`monoUnitFilt`).  The proof is the count of the survey:
+continuation at `0` lies in `𝒮_{N+k}` (`monoUnitFilt`).  The proof is a count of variables:
 
 * a variable `y_j` with `b_j < 0` is peeled by one Taylor step, `u^w v = u₀^w v₀ + (rest)`,
   where `u₀, v₀` are the restrictions to `y_j = 0`;
@@ -560,9 +560,9 @@ theorem monoUnitFilt (N : ℕ) : MonoUnitFilt N := by
     neg_one_lt_of_integrableOn hκ (fun y hy => hmin (box_tile hy)) h.integrable i
   exact chart_filt (defect b) N a b u v w₀ le_rfl h.a_nonneg hu hv h.u_pos h.w₀_pos hexp
 
-/-- **Survey Lemma 10.5, in representation form**: for semialgebraic `t ≥ 0` bounded and
-semialgebraic complex `g` in `N` variables with `t^{w₀}|g|` integrable, the Mellin integral
-`w ↦ ∫ t^w g` has a continuation whose coefficient of `w^k` at `0` lies in `𝒮_{N+k}`. -/
+/-- **The filtered principal parts lemma, in representation form**: for semialgebraic `t ≥ 0`
+bounded and semialgebraic complex `g` in `N` variables with `t^{w₀}|g|` integrable, the Mellin
+integral `w ↦ ∫ t^w g` has a continuation whose coefficient of `w^k` at `0` lies in `𝒮_{N+k}`. -/
 theorem zFilt (N : ℕ) : ZFilt N := zFilt_of_monoUnitFilt (monoUnitFilt N)
 
 end SemialgMoments

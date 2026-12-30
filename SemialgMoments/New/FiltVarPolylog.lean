@@ -13,7 +13,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 /-!
 # Filtered variation, the sharp test: the variation of `Li_d` about `t = 1`
 
-Advice note of 20 December, §3 ("Lower bound").  Everything here is unconditional.
+The lower bound. Everything here is unconditional.
 
 * `polyG d t = Σ_{m ≥ 0} t^m/(m+1)^d`: the generating function of the moments `1/(m+1)^d`, and
   `polyLi d t = t · polyG d t = Li_d(t)`, on the unit disc.

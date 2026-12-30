@@ -4,7 +4,7 @@ public import SemialgMoments.New.FilteredPeel
 public import SemialgMoments.New.SurveyStatements
 
 /-!
-# Survey Lemma 10.5 (filtered principal parts): the theorem
+# The filtered principal parts lemma: the theorem
 
 `[w^{-j}] ∫ r^w g ∈ 𝒮_{N-j}` for `j ≥ 1`, under the hypotheses of the Mellin theorem, in `N`
 variables.  This file states the lemma in final form and proves it, with no hypothesis left.
@@ -12,7 +12,7 @@ variables.  This file states the lemma in final form and proves it, with no hypo
 * `filtered_principal_parts` — **the lemma, all coefficients at once.**  The continuation
   `A = F/D` of `w ↦ ∫ r^w g` (`F` analytic on `(0,∞)`, `D ∈ ℚ[w]`, `D(0) ≠ 0`) has the
   expansion `A(w) ~ Σ_{i ≥ 0} c_i w^{i-N}` at `0+`, to every order, with `c_i ∈ 𝒮_i`.
-  So the pole has order at most `N` (the survey's convention `𝒮_d = 0` for `d < 0`), the
+  So the pole has order at most `N` (the convention `𝒮_d = 0` for `d < 0`), the
   coefficient of `w^{-j}` is `c_{N-j} ∈ 𝒮_{N-j}`, and more generally the coefficient of
   `w^k` lies in `𝒮_{N+k}` for every integer `k`.
 * `filteredPrincipalParts` — the same in the form of a limit, for any analytic continuation `A`:
@@ -134,7 +134,7 @@ theorem FiltRep.laurent {d : ℕ} {w₀ : ℝ} {I : ℝ → ℂ} (h : FiltRep d 
 
 /-! ## The lemma -/
 
-/-- **Survey Lemma 10.5 (filtered principal parts).**  Let `t ≥ 0` be bounded and `g` complex,
+/-- **The filtered principal parts lemma.**  Let `t ≥ 0` be bounded and `g` complex,
 both semialgebraic (over `ℚ`, equivalently over the real algebraic numbers) on `ℝ^N`, with
 `t^{w₀} g` integrable for some `w₀ > 0`.  Then `w ↦ ∫ t^w g` continues from `[w₀, ∞)` to
 `A = F/D` with `F` analytic on `(0, ∞)` and `D ∈ ℚ[w]`, `D(0) ≠ 0`, and
@@ -264,8 +264,8 @@ theorem FiltRep.mem_of_tendsto {d : ℕ} {w₀ : ℝ} {I : ℝ → ℂ} (hw₀ :
     rw [hLc]
     exact hc m
 
-/-- **Survey Lemma 10.5, as a statement about a limit.**  For semialgebraic data in `N`
-variables and any real-analytic continuation `A` to `(0, ∞)` of `w ↦ ∫ t^w g`: if
+/-- **The filtered principal parts lemma, as a statement about a limit.**  For semialgebraic data in
+`N` variables and any real-analytic continuation `A` to `(0, ∞)` of `w ↦ ∫ t^w g`: if
 `w^j A(w) → L` as `w → 0+` then `L ∈ 𝒮_{N-j}`, and `L = 0` when `j > N`.
 
 This is the corrected form of `FilteredPrincipalPartsStatement`; compared with that encoding it
@@ -282,18 +282,18 @@ def FilteredPrincipalParts (N : ℕ) : Prop :=
     Tendsto (fun w : ℝ => (w : ℂ) ^ j * A w) (𝓝[>] 0) (𝓝 L) →
     L ∈ saSpan (N - j) ∧ (N < j → L = 0)
 
-/-- **Lemma 10.5 from the monomial reduction**, with the reduction as an explicit hypothesis
-(the pattern of `growth_nice (hT : ThimbleThm)`).  The hypothesis is the first sentence of the
-survey's proof; everything after it — the variable count on a chart, `monoUnitFilt` — is proved.
-The hypothesis is itself a theorem (`monomialReduction`), so the lemma holds unconditionally:
-`filteredPrincipalParts`. -/
+/-- **The filtered principal parts lemma from the monomial reduction**, with the reduction as an
+explicit hypothesis (the pattern of `growth_nice (hT : ThimbleThm)`).  The hypothesis is the first
+sentence of the proof; everything after it — the variable count on a chart, `monoUnitFilt` — is
+proved. The hypothesis is itself a theorem (`monomialReduction`), so the lemma holds
+unconditionally: `filteredPrincipalParts`. -/
 theorem filteredPrincipalParts_of_monomialReduction {N : ℕ} (hR : MonomialReduction N) :
     FilteredPrincipalParts N :=
   fun t g C w₀ _ j _ ht hg htC hw₀ hint hA hAI hL =>
     (zFilt_of_monomialReduction hR (monoUnitFilt N) t g C w₀ ht hg htC hw₀ hint).mem_of_tendsto
       hw₀ hA hAI j hL
 
-/-- **Survey Lemma 10.5 (filtered principal parts), limit form.**  Unconditional. -/
+/-- **The filtered principal parts lemma, limit form.**  Unconditional. -/
 theorem filteredPrincipalParts (N : ℕ) : FilteredPrincipalParts N :=
   filteredPrincipalParts_of_monomialReduction (monomialReduction N)
 
@@ -329,10 +329,10 @@ theorem integral_counterexample {w : ℝ} (hw : 0 < w) :
   push_cast
   ring
 
-/-- **`FilteredPrincipalPartsStatement` is false.**  That encoding of Lemma 10.5 quantifies over
-arbitrary `r ≥ 0` and `g`, omitting the hypothesis that they are semialgebraic (over the
-algebraic numbers).  With `N = j = 1`, `r = |x|` and `g = π x⁻¹ 1_{(0,1]}` the Mellin integral is
-`π / w`, so the coefficient of `w^{-1}` is `π`, which is not in `𝒮_0`
+/-- **`FilteredPrincipalPartsStatement` is false.**  That encoding of the filtered principal parts
+lemma quantifies over arbitrary `r ≥ 0` and `g`, omitting the hypothesis that they are semialgebraic
+(over the algebraic numbers).  With `N = j = 1`, `r = |x|` and `g = π x⁻¹ 1_{(0,1]}` the Mellin
+integral is `π / w`, so the coefficient of `w^{-1}` is `π`, which is not in `𝒮_0`
 (`pi_pow_not_mem_saSpan`).  The correct statement is `filteredPrincipalParts`. -/
 theorem not_filteredPrincipalPartsStatement : ¬ FilteredPrincipalPartsStatement := by
   intro h

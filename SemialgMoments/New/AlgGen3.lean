@@ -8,8 +8,8 @@ public import Mathlib.RingTheory.PowerSeries.WellKnown
 
 The generating function `Σ_m (Σ_a c_a a^m) t^m` of an atomic measure with finitely many atoms is a
 rational function (`exists_poly_div_atomic`), so subtracting it preserves algebraicity over `ℂ[t]`
-(`alg_sub_atomic`).  Together with `contPart_mom` this gives `alg_general_of_atomfree`: Theorem 1 (1)
-of `notes/bridges/bridge2_arnold_vassiliev.md` follows from its special case for pairs with no
+(`alg_sub_atomic`).  Together with `contPart_mom` this gives `alg_general_of_atomfree`: the
+statement for algebraic generating functions follows from its special case for pairs with no
 atoms.
 -/
 

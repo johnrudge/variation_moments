@@ -6,7 +6,7 @@ public import SemialgMoments.New.GammaRatio
 public import SemialgMoments.New.RealTopFactorial
 
 /-!
-# Gaussian integrals with a real top layer (bridge 5, Theorem 2.2)
+# Gaussian integrals with a real top layer
 
 `f = c R(x) + q(x)` with `R ∈ ℝ[x₁,…,x_n]` homogeneous of degree `d ≥ 2`, `c ≠ 0`, `q ∈ ℂ[x]` of
 degree `≤ d - 2`, and `E(f) = ∫_{ℝ^n} f(x) exp(-|x|²) dx` (`gaussL`).
@@ -155,7 +155,7 @@ theorem continuous_evalR_sphere (p : MvPolynomial (Fin n) ℂ) :
     Continuous fun ω : eSphere n => evalR p (WithLp.ofLp (ω : EuclideanSpace ℝ (Fin n))) :=
   (continuous_evalR p).comp ((PiLp.continuous_ofLp 2 _).comp continuous_subtype_val)
 
-/-- **Bridge 5, Theorem 2.2 (asymptotic form), normalised `c = 1`.** -/
+/-- **Real top layer, Gaussian case (asymptotic form), normalised `c = 1`.** -/
 theorem gauss_realTopAsymp_one {e : ℕ} (hn : 1 ≤ n) {R : MvPolynomial (Fin n) ℝ}
     (hR : R.IsHomogeneous (e + 2)) {q : MvPolynomial (Fin n) ℂ} (hq : q.totalDegree ≤ e) :
     RealTopAsymp (eSphereMeasure n) (gP R)

@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Algebraic.Integral
   étale at the evaluation point `x ∈ Ω`.
 * `Hyp5a k`: **local Artin–Mazur.** A normal finitely generated `k`-algebra of analytic functions
   on a connected open `Ω ⊆ ℝ^p`, containing the coordinates and algebraic over `k[x]`, is étale over
-  `k[x]` at every evaluation point. (The manuscript deduces it from Zariski's theorem that
+  `k[x]` at every evaluation point. (The paper deduces it from Zariski's theorem that
   completion preserves normality. It is proved in Lean, by a different route, as
   `hyp5aP_all` in Families/LiftFinal.)
 * `conj_mem_normClo`: `A₁` is stable under complex conjugation when `A₀` is.

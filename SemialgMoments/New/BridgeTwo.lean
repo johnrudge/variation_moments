@@ -5,19 +5,21 @@ public import SemialgMoments.New.AlgGen7
 public import SemialgMoments.AlgThm
 
 /-!
-# Survey Claims 10.3 (Bridge 2) and 10.4 (fixed dimension): what is proved
+# The algebraic-transform and fixed-dimension claims: what is proved
 
 Neither claim is proved here in general.  This file records what the library does establish.
 
 * `not_bridgeTwo_naive`, `not_fixedDimension_naive`: the point masses must be removed.  The
   statements with `M_m` in place of `M*_m` are **false**: a single point mass has `H = 1/s` and
   `M_0 = 1 ∉ π𝒫`.  (These were the earlier encodings in `SurveyStatements.lean`.)
-* `bridgeTwo_rational`: Claim 10.3 for a rational `H`.
-* `bridgeTwo_of_qbar_moments`: Claim 10.3 when the moments are algebraic numbers.
-* `bridgeTwoStatement_iff_atomfree`: Claim 10.3 is equivalent to its atom-free case.
-* `bridgeTwo_of_fixedDimension`: Claim 10.4 (first row) implies Claim 10.3.
-* `fixedDimension_pi_pow_bound`: Claim 10.4 and Corollary 10.2 give the survey's lower bound on
-  the dimension: `M*_0 = π^k` with `H` algebraic needs at least `k` variables.
+* `bridgeTwo_rational`: the algebraic-transform claim for a rational `H`.
+* `bridgeTwo_of_qbar_moments`: the algebraic-transform claim when the moments are algebraic numbers.
+* `bridgeTwoStatement_iff_atomfree`: the algebraic-transform claim is equivalent to its atom-free
+  case.
+* `bridgeTwo_of_fixedDimension`: the fixed-dimension claim (first row) implies the
+  algebraic-transform claim.
+* `fixedDimension_pi_pow_bound`: the fixed-dimension claim and the levels of the powers of `π` give
+  the lower bound on the dimension: `M*_0 = π^k` with `H` algebraic needs at least `k` variables.
 -/
 
 @[expose] public section
@@ -62,8 +64,9 @@ theorem unitPoint_not_piP : ¬ piP (unitPoint.moment 0) := by
   simp only [ite_true] at h
   exact one_ne_zero (eq_zero_of_piP (one_mem KZ.Qbar) h)
 
-/-- **Claim 10.3 is false without removing the point masses.**  With `M_m` in place of `M*_m`,
-and with either reading of "`H` is algebraic", the unit point mass is a counterexample. -/
+/-- **The algebraic-transform claim is false without removing the point masses.**  With `M_m` in
+place of `M*_m`, and with either reading of "`H` is algebraic", the unit point mass is a
+counterexample. -/
 theorem not_bridgeTwo_naive :
     (¬ ∀ P : SemialgPair, AlgebraicAtInfty (pairCauchy P) → ∀ m : ℕ, piP (P.moment m)) ∧
     (¬ ∀ P : SemialgPair, P.AlgebraicGerm → ∀ m : ℕ, piP (P.moment m)) :=
@@ -78,7 +81,8 @@ theorem saSpan_le_periodRing (d : ℕ) {z : ℂ} (hz : z ∈ saSpan d) : z ∈ K
     exact Algebra.subset_adjoin ⟨r, (isKZReal_iff_exists r).2 ⟨n, hr⟩, rfl⟩
   exact h1 (saSpan_le_kzSpan d hz)
 
-/-- **Claim 10.4 is false without removing the point masses**, for the same reason. -/
+/-- **The fixed-dimension claim is false without removing the point masses**, for the same reason.
+-/
 theorem not_fixedDimension_naive :
     ¬ ∀ (n : ℕ) (P : SemialgPair), 1 ≤ n → (∀ i, P.N i ≤ n) → P.AlgebraicGerm →
       ∀ m : ℕ, ∃ y ∈ saSpan (n - 1), P.moment m = (Real.pi : ℂ) * y := by
@@ -86,19 +90,20 @@ theorem not_fixedDimension_naive :
   obtain ⟨y, hy, he⟩ := h 1 unitPoint le_rfl (fun _ => Nat.zero_le 1) unitPoint_algebraicGerm 0
   exact unitPoint_not_piP ⟨y, saSpan_le_periodRing _ hy, he⟩
 
-/-! ## Claim 10.3: the cases that are proved -/
+/-! ## The algebraic-transform claim: the cases that are proved -/
 
 /-- For a pair without atoms, `M*_m = M_m`. -/
 theorem momentStar_of_atomfree {P : SemialgPair} (h : ∀ a, P.mass {a} = 0) (m : ℕ) :
     P.momentStar m = P.moment m := by
   simp [SemialgPair.momentStar, h]
 
-/-- **Claim 10.3 for a rational `H`.**  No hypothesis on the moments. -/
+/-- **The algebraic-transform claim for a rational `H`.**  No hypothesis on the moments. -/
 theorem bridgeTwo_rational (P : SemialgPair) (r : RatFunc ℂ) (h : P.GermIs r) (m : ℕ) :
     piP (P.momentStar m) :=
   (theorem_rational_moments P r h).2 m
 
-/-- **Claim 10.3 when the moments are algebraic numbers** (the setting of Theorem 1.10(i)). -/
+/-- **The algebraic-transform claim when the moments are algebraic numbers** (the setting of Theorem
+1.10(i)). -/
 theorem bridgeTwo_of_qbar_moments (P : SemialgPair) (hm : ∀ m, P.moment m ∈ KZ.Qbar)
     (halg : P.AlgebraicGerm) (m : ℕ) : piP (P.momentStar m) := by
   classical
@@ -111,7 +116,7 @@ theorem bridgeTwo_of_qbar_moments (P : SemialgPair) (hm : ∀ m, P.moment m ∈ 
   · refine MeromorphicAt.fun_sum fun b _ => ?_
     exact (MeromorphicAt.const _ _).div ((MeromorphicAt.id _).sub (MeromorphicAt.const _ _))
 
-/-- **Claim 10.3 is equivalent to its atom-free case.** -/
+/-- **The algebraic-transform claim is equivalent to its atom-free case.** -/
 theorem bridgeTwoStatement_iff_atomfree :
     BridgeTwoStatement ↔
       ∀ Q : SemialgPair, (∀ a, Q.mass {a} = 0) → Q.AlgebraicGerm → ∀ m, piP (Q.moment m) := by
@@ -122,19 +127,20 @@ theorem bridgeTwoStatement_iff_atomfree :
   · intro h P halg m
     exact (alg_general_of_atomfree' h P halg).2 m
 
-/-! ## Claim 10.4 -/
+/-! ## The fixed-dimension claim -/
 
-/-- **Claim 10.4 (first row) implies Claim 10.3**, because `𝒮_d ⊆ 𝒫`. -/
+/-- **The fixed-dimension claim (first row) implies the algebraic-transform claim**, because
+`𝒮_d ⊆ 𝒫`. -/
 theorem bridgeTwo_of_fixedDimension (h : FixedDimensionStatement) : BridgeTwoStatement := by
   intro P halg m
   obtain ⟨y, hy, he⟩ := h (Finset.univ.sup P.N + 1) P (Nat.le_add_left 1 _)
     (fun i => (Finset.le_sup (Finset.mem_univ i)).trans (Nat.le_succ _)) halg m
   exact ⟨y, saSpan_le_periodRing _ hy, he⟩
 
-/-- **The survey's lower bound on the dimension, conditional on Claim 10.4.**  If `H` is algebraic
-and `M*_0 = π^k` with `k ≥ 1`, then some summand has at least `k` variables: Claim 10.4 puts
-`π^{k-1}` in `𝒮_{n-1}`, and Corollary 10.2 (`pi_pow_mem_saSpan_iff`, proved) forbids that for
-`n < k`. -/
+/-- **The lower bound on the dimension, conditional on the fixed-dimension claim.**  If `H` is
+algebraic and `M*_0 = π^k` with `k ≥ 1`, then some summand has at least `k` variables: the
+fixed-dimension claim puts `π^{k-1}` in `𝒮_{n-1}`, and Corollary 10.2 (`pi_pow_mem_saSpan_iff`,
+proved) forbids that for `n < k`. -/
 theorem fixedDimension_pi_pow_bound (h : FixedDimensionStatement) {n k : ℕ} (hn : 1 ≤ n)
     (hk : 1 ≤ k) (P : SemialgPair) (hN : ∀ i, P.N i ≤ n) (halg : P.AlgebraicGerm)
     (h0 : P.momentStar 0 = (Real.pi : ℂ) ^ k) : k ≤ n := by

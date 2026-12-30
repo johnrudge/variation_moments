@@ -4,9 +4,9 @@ public import SemialgMoments.New.AlgGen8
 public import SemialgMoments.New.BridgeTwo
 
 /-!
-# Survey Claim 10.4 (fixed dimension): from principal parts to moments
+# The fixed-dimension claim: from principal parts to moments
 
-The survey's proof of Claim 10.4 ends with the sentence "partial fractions give
+The proof of the fixed-dimension claim ends with the sentence "partial fractions give
 `[s^{-m-1}]T ∈ D`": for a function `T` which is meromorphic on `ℂ` with algebraic poles and
 vanishes at `∞`, if all the coefficients of its principal parts lie in a `ℚ̄`-subspace `D ⊆ ℂ`,
 then so do all its Laurent coefficients at `∞`.  In the proof `D` is `π𝒮_{n-1}` or `π𝒮_{n-2}`,
@@ -18,8 +18,8 @@ and `T` is `H_*` itself in the rational case, or the average of its branches in 
 * `momentStar_mem_of_principalParts`: applied to a pair: if `H_*` is single valued and its
   principal coefficients lie in `D`, so do all the `M*_m`.
 
-Nothing here is conditional.  The step of the survey that is *not* formalised is the one which
-produces the bound on the principal coefficients (the cut of §10).
+Nothing here is conditional.  The step that is *not* formalised is the one which
+produces the bound on the principal coefficients (a cut near the point).
 -/
 
 open MeasureTheory Metric Set Filter Bornology Topology Problem26
@@ -116,7 +116,7 @@ theorem coeff_infty_mem_submodule (D : Submodule KZ.Qbar ℂ) :
       have h2 := (hasSum_nat_add_iff' (f := fun m => N m * s⁻¹ ^ m) 1).2 h1
       simpa using h2
 
-/-- `π𝒮_d`, the coefficient space of Claim 10.4, as a `ℚ̄`-subspace of `ℂ`. -/
+/-- `π𝒮_d`, the coefficient space of the fixed-dimension claim, as a `ℚ̄`-subspace of `ℂ`. -/
 def piSA (d : ℕ) : Submodule KZ.Qbar ℂ :=
   (saSpan d).map (LinearMap.mulLeft KZ.Qbar (Real.pi : ℂ))
 
@@ -133,7 +133,7 @@ theorem piP_of_mem_piSA {d : ℕ} {z : ℂ} (hz : z ∈ piSA d) : piP z := by
   obtain ⟨y, hy, rfl⟩ := mem_piSA.1 hz
   exact ⟨y, saSpan_le_periodRing d hy, rfl⟩
 
-/-- **The last step of the survey's proof of Claim 10.4, for a single-valued `H_*`.**  If the
+/-- **The last step of the proof of the fixed-dimension claim, for a single-valued `H_*`.**  If the
 generating function of the `M*_m` continues to a function meromorphic on `ℂ` with algebraic
 poles, and the coefficients of its principal parts lie in a `ℚ̄`-subspace `D`, then every
 `M*_m` lies in `D`.  With `D = piSA (n - 1)` the conclusion is that of

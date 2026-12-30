@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!
-# Balls and a conjecture of Zhao (quadrature manuscript, Theorem `thm:mz`)
+# Balls and a conjecture of Zhao
 
 Let `k ≥ 2`, `B ⊂ ℝ^k` the open unit ball, `u = x₁ + i x₂`, `v = x₁ - i x₂`,
 `ρ = x₃² + ⋯ + x_k²` and `f = (u - 1)((u - 1)v + ρ - 1)`.  Then `∫_B f^m dV = 0` and
@@ -20,9 +20,9 @@ witness `f = (z - 1)(|z|² - z̄ - 1)` (`disc_moment_eq_zero`, `disc_moment_u`,
 
 ## Proof
 
-Rather than the divergence theorem on the sphere used in the manuscript, we slice: by Fubini
+We slice: by Fubini
 (`integral_unitBall_eq`) the ball is fibred over `w = (x₃, …, x_k)` with `‖w‖ < 1` by discs of
-radius `r = √(1 - ρ)`, on which `f = (z - 1)((z - 1) z̄ - r²)`.  On a disc, the manuscript's
+radius `r = √(1 - ρ)`, on which `f = (z - 1)((z - 1) z̄ - r²)`.  On a disc, the
 identity `f^m = ∂_v ((u - 1)^(m-1) η^(m+1) / (m+1))`, `η = (u - 1)v - r²`, is used in the
 following coefficient form of Green's formula (`integral_ball_pderiv`): for every polynomial
 `G(z, w)`,
@@ -308,7 +308,7 @@ def vB {k : ℕ} (hk : 2 ≤ k) (x : Fin k → ℝ) : ℂ :=
 def rhoB {k : ℕ} (x : Fin k → ℝ) : ℝ :=
   ∑ i ∈ Finset.univ.filter (fun i : Fin k => 2 ≤ (i : ℕ)), x i ^ 2
 
-/-- The manuscript's polynomial `f = (u - 1)((u - 1)v + ρ - 1)`. -/
+/-- The polynomial `f = (u - 1)((u - 1)v + ρ - 1)`. -/
 def fB {k : ℕ} (hk : 2 ≤ k) (x : Fin k → ℝ) : ℂ :=
   (uB hk x - 1) * ((uB hk x - 1) * vB hk x + (rhoB x : ℂ) - 1)
 
@@ -488,7 +488,7 @@ theorem ball_moment_u_ne_zero (k : ℕ) (hk : 2 ≤ k) (m : ℕ) (hm : 1 ≤ m) 
   exact mul_ne_zero (mul_ne_zero hpi (mul_ne_zero (inv_ne_zero hN)
     (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)))) hI
 
-/-- **Theorem (Balls)**, as stated in the manuscript: both assertions together. -/
+/-- **Theorem (Balls)**: both assertions together. -/
 theorem balls (k : ℕ) (hk : 2 ≤ k) (m : ℕ) (hm : 1 ≤ m) :
     ∫ x in unitBall k, fB hk x ^ m = 0 ∧ ∫ x in unitBall k, uB hk x * fB hk x ^ m ≠ 0 :=
   ⟨ball_moment_eq_zero k hk m hm, ball_moment_u_ne_zero k hk m hm⟩

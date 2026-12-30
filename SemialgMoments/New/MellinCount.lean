@@ -3,11 +3,11 @@ module
 public import SemialgMoments.New.SASpan
 
 /-!
-# The variable count in a Mellin integral (survey, Lemma 10.5)
+# The variable count in a Mellin integral (the filtered principal parts lemma)
 
-Survey Lemma 10.5 asserts `[w^{-j}] ∫ r^w g ∈ 𝒮_{N-j}` for `j ≥ 1`.  Its proof is a count of how
-many variables each ingredient of the Mellin expansion costs.  Two of those ingredients are
-elementary identities, and they are proved here.
+The filtered principal parts lemma asserts `[w^{-j}] ∫ r^w g ∈ 𝒮_{N-j}` for `j ≥ 1`.  Its proof is a
+count of how many variables each ingredient of the Mellin expansion costs.  Two of those ingredients
+are elementary identities, and they are proved here.
 
 * `integral_monomial_unit` — a Taylor monomial integrates one variable out of the cube and
   contributes the factor `(κw + λ + l + 1)⁻¹`.  This is where the poles in `w` come from, and
@@ -39,8 +39,8 @@ theorem integral_monomial_unit {a : ℝ} (ha : -1 < a) :
 
 /-- **A logarithm costs one variable.**  For `u > 0`,
 `log u = ∫₀¹ (u-1)/(1 + v(u-1)) dv`, an integral of a semialgebraic function of `(u, v)` over a
-single extra variable.  This is the identity the survey uses to keep the variable count in
-Lemma 10.5 from growing when the Mellin expansion produces logarithms. -/
+single extra variable.  This is the identity which keeps the variable count in
+the filtered principal parts lemma from growing when the Mellin expansion produces logarithms. -/
 theorem log_eq_integral {u : ℝ} (hu : 0 < u) :
     Real.log u = ∫ v in (0:ℝ)..1, (u - 1) / (1 + v * (u - 1)) := by
   have hpos : ∀ v ∈ Set.uIcc (0:ℝ) 1, 0 < 1 + v * (u - 1) := by

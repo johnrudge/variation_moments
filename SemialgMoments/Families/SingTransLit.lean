@@ -8,9 +8,9 @@ public import SemialgMoments.Families.SingTransC
 `ℐ_q` is a condition on germs at `0+`, and a ray `s(r) = a + ξ r` or `ξ / r` (`ξ ≠ 0`) meets a
 finite set only for finitely many `r > 0`. So the finite set of `transportlemma_fibre_sing` and
 `transportlemma_comp_sing` can be removed: the conclusion holds for every ray, in particular
-under the manuscript's standing assumption `s(r) ∉ E` (variation.tex, (raydef)) for any `E`.
+under the paper's standing assumption `s(r) ∉ E` (its definition of a ray) for any `E`.
 
-* `transportlemma_fibre_lit`, `transportlemma_comp_lit` (variation.tex, Lemma `transportlemma`).
+* `transportlemma_fibre_lit`, `transportlemma_comp_lit` (the paper, Lemma `transportlemma`).
 -/
 
 @[expose] public section

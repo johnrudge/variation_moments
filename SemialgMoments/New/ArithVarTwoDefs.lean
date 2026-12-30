@@ -26,8 +26,8 @@ a plane model of these curves over `ℚ̄`, with the parameter `r` of the ray `s
 * `ChainOK P B E₀ E₁ r₂ c`: `c r τ` is a family of paths on the curves, jointly continuous in
   `(r, τ) ∈ (0, r₂] × [0, 1]`, avoiding the zeros of `B(r, ·)`, with end points on the algebraic
   functions `E₀(r, x) = 0`, `E₁(r, x) = 0`;
-* `Leray2`: **hypothesis** (paper §4 at `p ≤ 2`, with Lemma lift and rectilinearisation): every
-  `Δ ∈ 𝒱_2` is, on an initial segment of the ray, `2πi` times an integral combination of such
+* `Leray2`: **hypothesis** (paper Section 8 at `p ≤ 2`, with Lemma lift and rectilinearisation):
+  every `Δ ∈ 𝒱_2` is, on an initial segment of the ray, `2πi` times an integral combination of such
   periods.
 -/
 
@@ -89,7 +89,7 @@ def perSum (P N D : KZ.Qbar[X][X][X]) {m : ℕ} (n : Fin m → ℤ) (c : Fin m �
     (r : ℝ) : ℂ :=
   ∑ j, (n j : ℂ) * per (spec3 P r) (Rfun N D r) (c j r)
 
-/-- **Hypothesis (paper §4 for `p ≤ 2`, with Lemma lift and rectilinearisation).**  Every
+/-- **Hypothesis (paper Section 8 for `p ≤ 2`, with Lemma lift and rectilinearisation).**  Every
 `Δ ∈ 𝒱_2` is, on an initial segment `(0, r₂]` of the ray, `2πi` times an integral combination
 of periods of a form `R dx` (`R` rational over `ℚ̄`) over continuous families of paths on an
 algebraic family of plane curves over `ℚ̄`, with end points on algebraic functions.
@@ -97,7 +97,7 @@ algebraic family of plane curves over `ℚ̄`, with end points on algebraic func
 This is eq. (difference) of the paper (Leray's residue formula for the two transports of the
 class of the cube), for fibres of dimension `p - 1 ≤ 1`, written in a plane model of the fibre
 curves (a generic projection to the `x`-line), together with the transport of the vanishing class
-along the ray (end of §4). -/
+along the ray (end of Section 8). -/
 def Leray2 : Prop :=
   ∀ Δ : ℝ → ℂ, InV 2 Δ →
     ∃ (P N D : KZ.Qbar[X][X][X]) (B : KZ.Qbar[X][X]) (m : ℕ) (n : Fin m → ℤ)

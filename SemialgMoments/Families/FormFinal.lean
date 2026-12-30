@@ -5,9 +5,9 @@ public import SemialgMoments.Families.TriHypProof
 public import SemialgMoments.Families.RayZ1
 
 /-!
-# Lemma transportlemma for the fibre pair, on the rays of the manuscript
+# Lemma transportlemma for the fibre pair, on the rays of the paper
 
-**`transportlemma_fibre`** (variation.tex, Lemma `transportlemma`, fibre pair): for an algebraic
+**`transportlemma_fibre`** (the paper, Lemma `transportlemma`, fibre pair): for an algebraic
 cube datum there is a finite set `E` such that for every ray `s(r) = a + ξ r` or `s(r) = ξ/r`
 (`a, ξ` algebraic, `ξ ≠ 0`, `0 < r < r₀`, `s(r) ∉ E`), every transported family of classes
 `η_r ∈ H_q(F_{s(r)}, F_{s(r)} ∩ D; ℤ)` and every family of smooth closed `q`-forms `ρ_r` on the
@@ -171,7 +171,7 @@ theorem ZCoeffs.mono {kp : Set ℝ} {sr : ℝ → ℂ} {J J' : Set ℝ} {ρ : �
 
 /-! ## The rays -/
 
-/-- The rays of the manuscript: `s(r) = ξ / r` (`inv = true`) or `s(r) = a + ξ r`. -/
+/-- The rays of the paper: `s(r) = ξ / r` (`inv = true`) or `s(r) = a + ξ r`. -/
 def rayS (a ξ : ℂ) (inv : Bool) (r : ℝ) : ℂ := if inv then ξ / (r : ℂ) else a + ξ * (r : ℂ)
 
 variable (𝔇) in

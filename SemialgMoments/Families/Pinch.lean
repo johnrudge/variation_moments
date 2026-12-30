@@ -14,7 +14,7 @@ the smooth homotopy `pinchV δ t` of `ℂ^N`, linear in `t`, which preserves eve
 each face.
 
 **`inFace_pinch`**: a cube in `D` of diameter `≤ δ` is carried by `π ∘ pinchV δ 1` into one face.
-This is the device which replaces the local cones of Appendix A.1 of the manuscript.
+This is the device which replaces the local cones of Appendix A.1 of the paper.
 -/
 
 @[expose] public section

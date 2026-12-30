@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.BranchClaimStatement
 
 /-!
-# Survey Claim 11.4 in the wording "totally nonsplit extension"
+# The branch space claim in the wording "totally nonsplit extension"
 
 Let `ρ` be a representation of a monoid on `V`, `Y` a vector whose orbit spans `V`, and
 `W = span {ρ g Y - Y}` (`BranchSpace.branchDiff`).  Then `V / W` is the trivial representation
@@ -341,8 +341,8 @@ open Monodromy Submodule BranchSpace
 
 variable {S : Set ℂ} {t₀ : ℂ} {Y : GermAt t₀}
 
-/-- **Claim 11.4 at a point, in the wording "totally nonsplit extension".**  For a germ `Y` at
-`t₀ ∉ S` that continues along every loop avoiding `S`: the conclusion `ClaimAt` of the claim
+/-- **The branch space claim at a point, in the wording "totally nonsplit extension".**  For a germ
+`Y` at `t₀ ∉ S` that continues along every loop avoiding `S`: the conclusion `ClaimAt` of the claim
 holds if and only if the branch space is finite-dimensional and the branch representation is a
 totally nonsplit extension of the trivial representation by the space of branch differences. -/
 theorem claimAt_iff_totallyNonsplit (h0 : t₀ ∉ S) (hc : Continuable S t₀ Y) :
@@ -369,7 +369,7 @@ theorem claimAt_iff_totallyNonsplit (h0 : t₀ ∉ S) (hc : Continuable S t₀ Y
     exact claimAt_of_trivialCosocle h0 hc hY
       ((totallyNonsplit_iff_trivialCosocle _ _ hY' hspan).1 H)
 
-/-- Claim 11.4 for the power series `Σ M_m t^m`, in the wording "totally nonsplit". -/
+/-- The branch space claim for the power series `Σ M_m t^m`, in the wording "totally nonsplit". -/
 def ClaimForNonsplit (M : ℕ → ℂ) : Prop :=
   ∃ r : ℝ, 0 < r ∧ (∀ t : ℂ, ‖t‖ < r → Summable fun m => M m * t ^ m) ∧
     ∃ S : Set ℂ, S.Finite ∧ ∀ t₀ : ℝ, 0 < t₀ → t₀ < r → ∀ h0 : (t₀ : ℂ) ∉ S,
@@ -391,7 +391,7 @@ theorem claimFor_iff_nonsplit (M : ℕ → ℂ) : ClaimFor M ↔ ClaimForNonspli
 end BranchClaim
 
 open BranchClaim in
-/-- **Survey Claim 11.4 in the wording "totally nonsplit extension".**  `BranchSpaceClaim` is
+/-- **The branch space claim in the wording "totally nonsplit extension".**  `BranchSpaceClaim` is
 equivalent to: for every semialgebraic pair over `ℝ_alg` with algebraic moments, not all zero,
 the moment series has a positive radius of convergence and there is a finite set `S` such that
 at every ordinary point `t₀ ∉ S` of the positive real axis in the disc, the germ continues along

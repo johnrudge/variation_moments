@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.HolomorphicWitness
 
 /-!
-# Witnesses and the degree invariant `δ` (survey, §7)
+# Witnesses and the degree invariant `δ`
 
 A *witness* on a bounded open planar set `Ω` is a nonconstant `f ∈ ℂ[x,y]` all of whose positive
 area moments vanish, and `δ Ω` is the least degree of a witness (`⊤` if there is none).
@@ -57,9 +57,9 @@ theorem totalDegree_Zpoly_le : Zpoly.totalDegree ≤ 1 := by
   refine le_trans (totalDegree_add _ _) (max_le (by simp) ?_)
   exact le_trans (totalDegree_mul _ _) (by simp)
 
-/-- **The survey's reduction**: a nonconstant polynomial whose moments vanish from `m₀` on
-yields a witness, namely its `m₀`-th power.  (§7: "take a power higher than the last nonzero
-index"; the degree may grow considerably.) -/
+/-- **The reduction**: a nonconstant polynomial whose moments vanish from `m₀` on
+yields a witness, namely its `m₀`-th power.  (The degree may grow
+considerably.) -/
 theorem isWitness_pow_of_eventually {Ω : Set ℂ} {f : MvPolynomial (Fin 2) ℂ} {m₀ : ℕ}
     (hf : 0 < f.totalDegree) (hm₀ : 1 ≤ m₀)
     (hvan : ∀ m : ℕ, m₀ ≤ m → ∫ z in Ω, evC f z ^ m = 0)
@@ -72,8 +72,8 @@ theorem isWitness_pow_of_eventually {Ω : Set ℂ} {f : MvPolynomial (Fin 2) ℂ
   exact hvan (m₀ * m) (Nat.le_mul_of_pos_right _ hm)
 
 /-- **`δ(P(𝔻)) ≤ deg P`.**  The image of the disc under a nonconstant injective polynomial
-admits a witness of degree at most `deg P`, namely `z^{deg P}`.  This is the bound stated in
-the survey's "Bending a disc" paragraph; survey Proposition 7.3 sharpens it to `⌈2√n⌉−1`. -/
+admits a witness of degree at most `deg P`, namely `z^{deg P}`.  The holomorphic
+witness bound sharpens this to `⌈2√n⌉−1`. -/
 theorem delta_image_le {P : Polynomial ℂ}
     (hP : P.natDegree ≠ 0) (h0 : P.eval 0 = 0)
     (hinj : Set.InjOn (fun w => P.eval w) (ball 0 1)) :
@@ -118,8 +118,8 @@ theorem totalDegree_twoTerm_le (b c : ℂ) (k : ℕ) :
 /-- **`δ(P(𝔻)) ≤ ⌈n/2⌉ + 1`** for `n = deg P`.  A sharpening of `delta_image_le`: taking a
 *two-term* combination `b z^k + c z^{k+1}` with `2k ≥ n` leaves exactly one condition, and that
 condition is linear, so it has a nonzero solution without any appeal to the projective dimension
-theorem.  Survey Proposition 7.3 asserts the stronger `⌈2√n⌉ − 1`, whose proof needs `l` terms
-and hence `l − 1` homogeneous conditions of degrees `1, …, l − 1`. -/
+theorem.  The holomorphic witness bound asserts the stronger `⌈2√n⌉ − 1`, whose proof needs `l`
+terms and hence `l − 1` homogeneous conditions of degrees `1, …, l − 1`. -/
 theorem delta_image_le_half {P : Polynomial ℂ}
     (hP : P.natDegree ≠ 0) (h0 : P.eval 0 = 0)
     (hinj : Set.InjOn (fun w => P.eval w) (ball 0 1)) :

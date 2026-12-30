@@ -5,7 +5,7 @@ public import SemialgMoments.Families.Flow
 /-!
 # Invariance along trajectories, and cut-offs
 
-Generic tools for building isotopies from flows (`variation.tex` §4.3):
+Generic tools for building isotopies from flows (Section 8.3 of the paper):
 
 * `IsTraj.const_of_deriv_zero`: a function whose derivative kills the field is constant along
   trajectories.

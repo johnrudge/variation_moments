@@ -5,12 +5,12 @@ public import SemialgMoments.New.OneVarClaimArith
 public import SemialgMoments.New.BranchBasePoint
 
 /-!
-# Claim 11.4 for one-variable pairs: from an arc decomposition over `ℚ̄` (milestones B3–B7)
+# The branch space claim for one-variable pairs: from an arc decomposition over `ℚ̄`
 
 **Status: conditional.**  `claimFor_of_arcDecompQ_hyps` deduces `BranchClaim.ClaimFor M` from an
 `ArcDecompQ` of a sequence of algebraic numbers, not all zero, and three classical statements
 about the functions involved, which are *not* proved here (`WronskHyp`, `RegHyp`, `QbarHyp`
-below).  Everything else of `notes/var_proof.md` §3 is proved from actual continuations:
+below).  Everything else is proved from actual continuations:
 
 1. (`ArcDecomp.exists_perm`, `OneVarClaimStruct`) along every loop the series germ `Y` acquires
    `2πi ×` an integer combination of the finitely many germs `A_i(t) = t⁻¹ φ_i(t⁻¹)` (`φ_i` the
@@ -40,8 +40,7 @@ below).  Everything else of `notes/var_proof.md` §3 is proved from actual conti
   Laurent coefficients are algebraic.  (A convergent Laurent series that is algebraic over
   `ℚ̄(t)` has coefficients in `ℚ̄`.)
 
-None of them is the conclusion in disguise, and each is needed (guards, on paper; see the
-write-up `onevar_claim.md`):
+None of them is the conclusion in disguise, and each is needed (guards, on paper):
 
 * for the real counterexample `1/(1-t) + 1/√(1-t)` (acquired term `-2/√(1-t)`, which is `2πi`
   times a root of a curve *not* over `ℚ̄`) `WronskHyp` and `RegHyp` hold and `QbarHyp` fails;
@@ -110,7 +109,8 @@ def Rigid (S : Set ℂ) (M : ℕ → ℂ) (p : Fin K → ℂ[X][X]) {t₀ : ℂ}
     diffSpace S t₀ (((seriesSum M : ℂ → ℂ) : GermAt t₀) +
       twoPiI • ∑ i, ((q i : ℚ) : ℂ) • acqGerm p hreg i)
 
-/-- **Claim 11.4 at a base point from rigidity** (no arithmetic hypothesis on `M` or `p`). -/
+/-- **The branch space claim at a base point from rigidity** (no arithmetic hypothesis on `M` or
+`p`). -/
 theorem ArcDecomp.claimAt_of_rigid (D : ArcDecomp M r φ ρ a b p R S₀) (hne : ∃ m, M m ≠ 0)
     {t₀ : ℂ} (ht₀ : ‖t₀‖ < r) (h0 : t₀ ∉ ArcDecomp.singSet φ a b p S₀)
     (hrig : Rigid (ArcDecomp.singSet φ a b p S₀) M p (regular_of_notMem_singSet h0)) :
@@ -153,7 +153,8 @@ theorem exists_ray_avoiding {S : Set ℂ} (hS : S.Finite) {r : ℝ} (hr : 0 < r)
       linarith
     exact hball h1 ⟨hmem, ht.ne'⟩
 
-/-- **Claim 11.4 at a base point for an arc decomposition over `ℚ̄`, from the three inputs.** -/
+/-- **The branch space claim at a base point for an arc decomposition over `ℚ̄`, from the three
+inputs.** -/
 theorem claimAt_of_arcDecompQ_hyps (D : ArcDecompQ M r φ ρ a b p R S₀)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0)
     {t₀ : ℝ} (ht₀ : 0 < t₀) (htr : t₀ < r) (h0 : (t₀ : ℂ) ∉ ArcDecomp.singSet φ a b p S₀)
@@ -167,8 +168,8 @@ theorem claimAt_of_arcDecompQ_hyps (D : ArcDecompQ M r φ ρ a b p R S₀)
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht₀]; exact htr
   exact D.decomp.claimAt_of_rigid hne hnorm h0 (D.decomp.rigid_of_hyps hM ht₀ htr h0 H)
 
-/-- **Claim 11.4 for an arc decomposition over `ℚ̄` of a sequence of algebraic numbers, from the
-three inputs** at the real base points `t₀` of the disc whose segment `(0, t₀]` avoids the
+/-- **The branch space claim for an arc decomposition over `ℚ̄` of a sequence of algebraic numbers,
+from the three inputs** at the real base points `t₀` of the disc whose segment `(0, t₀]` avoids the
 singular set. -/
 theorem claimFor_of_arcDecompQ_hyps (D : ArcDecompQ M r φ ρ a b p R S₀)
     (hM : ∀ m, M m ∈ KZ.Qbar) (hne : ∃ m, M m ≠ 0)

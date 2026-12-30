@@ -8,7 +8,7 @@ public import SemialgMoments.New.Stieltjes
 # The lower bound of Corollary `binom` from the density hypothesis
 
 `beta_level`: if `P.moment m = C · (c 4^m Γ(m+1/2) Γ(b)/Γ(m+1/2+b))^k` and every component of `P`
-has at most `n` variables, then `k ≤ n` and `C (c/2)^k ∈ 𝒮_{n-k}`. This is the manuscript's
+has at most `n` variables, then `k ≤ n` and `C (c/2)^k ∈ 𝒮_{n-k}`. This is the paper's
 argument: the Mellin transform has a pole of order `k` at `-1/2`, and Theorem C (`coeff_level`)
 places its leading coefficient. It assumes `DensHyp n` and the mass bound `MassHyp (n-1)`.
 

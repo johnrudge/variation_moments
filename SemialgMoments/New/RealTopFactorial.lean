@@ -6,7 +6,7 @@ public import SemialgMoments.Inhom
 public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
-# The factorial functional: real top layer (bridge 5, Theorem 1.2)
+# The factorial functional: real top layer
 
 `f = c R(x) + q(x, y)` with `R` real homogeneous of degree `d ≥ 1`, `c ≠ 0` and `deg q < d`.
 `factorial_realTopAsymp`: the numbers `L(f^m) / (c^m (dm+a-1)!)` satisfy the asymptotic formula
@@ -269,7 +269,7 @@ theorem continuous_fcMon (s : Fin a ⊕ Fin b →₀ ℕ) : Continuous (fcMon (a
   continuous_finsetProd _ fun i _ =>
     (Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtype_val)).pow _
 
-/-- **Bridge 5, Theorem 1.2 (asymptotic form), normalised `c = 1`.** -/
+/-- **Real top layer, factorial functional (asymptotic form), normalised `c = 1`.** -/
 theorem factorial_realTopAsymp_one {e : ℕ} (ha : 1 ≤ a) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous (e + 1)) {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree ≤ e) :
     RealTopAsymp (simplexMeasure a) (fcP R)

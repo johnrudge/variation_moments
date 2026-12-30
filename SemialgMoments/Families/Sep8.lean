@@ -3,7 +3,7 @@ module
 public import SemialgMoments.MainNew
 
 /-!
-# Section 8 of `variation.tex`: the statements in the manuscript's form
+# Section 8 of the paper: the statements in the paper's form
 
 * `invariants_two`: Lemma invariants(2) as stated: a `Γ`-stable subspace of `F^r` is spanned by
   its vectors with coordinates in the fixed field.

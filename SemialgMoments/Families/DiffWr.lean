@@ -13,7 +13,7 @@ exactly the image of a field `k`.
 * `wr_key`: the Wronskian lemma. If `u_j` are `k`-linearly independent and `a_j ∈ F`, with at most
   `K` of them nonzero, satisfy `∑_j a_j δ^i u_j = 0` for all `i < K`, then all `a_j = 0`.
 * `sol_card_le`: the solutions of a monic operator of order `m` contain at most `m` linearly
-  independent elements (the fact (F) of the manuscript, in a differential field).
+  independent elements (the fact (F) of the paper, in a differential field).
 * `exists_unique_monic`: a `k`-linearly independent family `u_1, …, u_d` is annihilated by a unique
   monic operator of order `d` (Lemma operators (1), existence and uniqueness).
 * `ker_monic`: its solutions are exactly the `k`-span of the `u_j`.

@@ -8,7 +8,7 @@ public import SemialgMoments.New.ArithVarNHyp
 /-!
 # `LerayHyp` from the topological tube hypothesis
 
-`LerayHyp 𝔇` (the Leray tube sequence *and* the residue formula, paper §4.4) is split into
+`LerayHyp 𝔇` (the Leray tube sequence *and* the residue formula, paper Section 8.4) is split into
 * a purely **topological** input, `TubeHyp 𝔇` (the exactness of the Leray tube sequence
   `H_q(F_s, F_s ∩ D) → H_p(Y ∖ F_s, D ∖ F_s) → H_p(Y, D)` at the middle term, for `s` off a
   finite set, in the form of an explicit chain decomposition: a relative boundary `Z` avoiding

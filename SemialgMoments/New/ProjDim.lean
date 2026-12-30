@@ -10,7 +10,7 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 # The projective dimension theorem
 
 `q` homogeneous forms of positive degree in `l > q` variables over `ℂ` have a common nontrivial
-zero.  This is the input Proposition 7.3 of the survey needs in order to solve the finitely many
+zero.  This is the input the holomorphic witness bound needs in order to solve the finitely many
 low-order moment conditions, and it is the only thing still missing from the full bound
 `δ(P𝔻) ≤ ⌈2√n⌉ - 1` once `integral_image_pow_mul` and `exists_balanced` are in hand.
 
@@ -148,7 +148,7 @@ theorem radical_span_eq_ker {q : ℕ} (F : Fin q → MvPolynomial (Fin l) ℂ)
 /-- **The projective dimension theorem.**  Any `q` polynomials in `l > q` variables over `ℂ`
 that all vanish at the origin have a common zero other than the origin.
 
-This is the input survey Proposition 7.3 needs: the surviving low-order moment conditions are
+This is the input the holomorphic witness bound needs: the surviving low-order moment conditions are
 `M - 1` forms in `l ≥ M` coefficients, all vanishing at the origin, so they have a nontrivial
 common solution and a witness of the required degree exists. -/
 theorem exists_ne_zero_common_zero {q : ℕ} (hq : q < l)
@@ -187,7 +187,7 @@ theorem exists_ne_zero_common_zero {q : ℕ} (hq : q < l)
 the origin have no other common zero, then some power of the maximal ideal at the origin lies in
 the ideal they generate: every form of high enough degree is a combination of them.
 
-This is the step survey Proposition 7.6 calls "the homogeneous Nullstellensatz supplies a finite
+This is the step the analytic path argument calls "the homogeneous Nullstellensatz supplies a finite
 certificate". -/
 theorem exists_pow_ker_le_span {q : ℕ} (F : Fin q → MvPolynomial (Fin l) ℂ)
     (hF0 : ∀ i, eval (0 : Fin l → ℂ) (F i) = 0)

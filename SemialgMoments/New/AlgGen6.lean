@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.AlgGen5
 
 /-!
-# Theorem 1 (1) of the bridge note for pairs with a rational Cauchy transform
+# Moments modulo `π𝒫` for pairs with a rational Cauchy transform
 
 `piP_moments`: an atom-free nice pair whose Cauchy transform agrees near `∞` with a function
 holomorphic off a finite set of algebraic numbers and meromorphic there has all its moments in

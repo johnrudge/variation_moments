@@ -3,11 +3,11 @@ module
 public import SemialgMoments.New.ConformalTwo
 
 /-!
-# `thm:conformal`(1) in full, from the witness case of `thm:disc`
+# `2 ≤ δ(P𝔻)` in full, from the witness case of the disc theorem
 
 `conformal_one` (`ConformalTwo.lean`) proves `δ ≤ δ_hol`, `2 ≤ δ_hol ≤ ⌈2√n⌉ - 1`.  The remaining
-bound `2 ≤ δ(P𝔻)` excludes witnesses `αz + βz̄ + γ` with `αβ ≠ 0`; the manuscript does this with part
-(4), i.e. with Theorem `thm:disc`.  Here `DiscHyp` is the witness case of Theorem `thm:disc`, in the
+bound `2 ≤ δ(P𝔻)` excludes witnesses `αz + βz̄ + γ` with `αβ ≠ 0`; this follows from
+the disc theorem. Here `DiscHyp` is the witness case of that theorem, in the
 coordinates `z = x + iy`, `w = x - iy` (equation `eq:circ`: `g_d(1, ±i)` is `2^d` times the
 coefficient of `w^d`, resp. `z^d`), and `two_le_delta_img` derives `2 ≤ δ(P𝔻)` from it.
 -/
@@ -24,7 +24,7 @@ open MeasureTheory Metric Polynomial
 def evZW (F : MvPolynomial (Fin 2) ℂ) (w : ℂ) : ℂ :=
   MvPolynomial.eval ![w, starRingEnd ℂ w] F
 
-/-- **Theorem `thm:disc`, witness case** (hypothesis, not proved): if `G, H ∈ ℂ[z, w]`, `∫_𝔻 H ≠ 0`
+/-- **The disc theorem, witness case** (hypothesis, not proved): if `G, H ∈ ℂ[z, w]`, `∫_𝔻 H ≠ 0`
 and `∫_𝔻 H G^m = 0` for all `m ≥ 1` (so that the transform is `(∫_𝔻 H)/s`, rational), and `G` has
 degree at most `d ≥ 1`, then the product of the coefficients of `z^d` and `w^d` in `G` vanishes.
 (If `deg G < d` this is trivial; if `deg G = d` it is `g_d(1, i) g_d(1, -i) = 0` by `eq:circ`.) -/
@@ -132,7 +132,7 @@ theorem eval_map_conj (Q : ℂ[X]) (w : ℂ) :
 
 /-! ### The theorem -/
 
-/-- **`thm:conformal`(1): `2 ≤ δ(P𝔻)`, from the witness case of `thm:disc`.** -/
+/-- **`2 ≤ δ(P𝔻)`, from the witness case of the disc theorem.** -/
 theorem two_le_delta_img (hD : DiscHyp) {P : ℂ[X]} (h0 : P.eval 0 = 0) (hn : 2 ≤ P.natDegree)
     (hinj : Set.InjOn (fun w => P.eval w) (ball 0 1)) : (2 : ℕ∞) ≤ delta (img P) := by
   refine le_sInf ?_
@@ -244,7 +244,7 @@ theorem two_le_delta_img (hD : DiscHyp) {P : ℂ[X]} (h0 : P.eval 0 = 0) (hn : 2
   rw [e1, e2] at key
   exact mul_ne_zero (mul_ne_zero hA0 hlead) (mul_ne_zero hB0 ((_root_.map_ne_zero _).2 hlead)) key
 
-/-- **`thm:conformal`(1) in full, from the witness case of `thm:disc`**:
+/-- **The bounds on `δ(P𝔻)` in full, from the witness case of the disc theorem**:
 `2 ≤ δ(P𝔻) ≤ δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`. -/
 theorem conformal_one_full (hD : DiscHyp) {P : ℂ[X]} (h0 : P.eval 0 = 0) (hn : 2 ≤ P.natDegree)
     (hinj : Set.InjOn (fun w => P.eval w) (ball 0 1)) :

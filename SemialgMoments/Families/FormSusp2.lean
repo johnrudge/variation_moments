@@ -10,7 +10,7 @@ public import SemialgMoments.Families.FormSusp
   smoothing parameter).
 * **`isTransportF_mapC`**: a transported family of the complement pairs gives a transported family
   of fibre pairs of the suspension.
-* **`transportlemma_comp`** (variation.tex, Lemma `transportlemma`, complement pair).
+* **`transportlemma_comp`** (the paper, Lemma `transportlemma`, complement pair).
 -/
 
 @[expose] public section

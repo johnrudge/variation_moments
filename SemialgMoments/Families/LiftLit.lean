@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.Etale.Locus
 /-!
 # Lemma lift: the literal statement (target)
 
-variation.tex, Lemma `lift`: for `u, b` complex functions, analytic on a neighbourhood of `Q_p`
+The paper, Lemma `lift`: for `u, b` complex functions, analytic on a neighbourhood of `Q_p`
 and semialgebraic on `Q_p`, there are a smooth connected affine variety `Y` of dimension `p` over
 `ℚ̄`, an étale morphism `z : Y → 𝔸^p`, regular functions `U, B` on `Y`, all over `ℚ̄`, and a real
 analytic map `σ : Q_p → Y(ℂ)` with `z ∘ σ = x`, `U ∘ σ = u`, `B ∘ σ = b`.
@@ -16,7 +16,7 @@ Encoding (`LiftData`): `Y = Spec A` with `A` a finitely generated `ℚ̄`-algebr
 `ℚ̄[x₁, …, x_p] → A` (so `Y` is smooth of dimension `p`), `σ x : A →ₐ[ℚ̄] ℂ` the complex point,
 real analytic in `x` (every regular function composed with `σ` is analytic near `Q_p`).
 
-This file only states the target `LiftLit`; see notes/lift_plan.md for the route.
+This file only states the target `LiftLit`; the proof is in `Families/LiftDone.lean`.
 -/
 
 @[expose] public section

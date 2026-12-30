@@ -312,7 +312,7 @@ theorem cor_mono_unif_e {S : Set ℂ} {t₀ : ℂ} (hSc : S.Countable) (ht₀ : 
     (hH i) (hH0 i)) a
 
 /-- **Corollary mono** for every admissible `Σ = S ∪ {∞}` and base point `τ`, with the order of
-quantifiers of variation.tex: for every `p ∈ Σ` there is an integer `e > 0` such that, at every
+quantifiers of the paper: for every `p ∈ Σ` there is an integer `e > 0` such that, at every
 base point `E w₀` of a punctured neighbourhood of `p` (`E` the chart, `Re w₀ < c`), combinations
 of branches of `G` are killed by `(T^e - 1)^{n+1}`, and by `(T^e - 1)^n` when the coefficients
 sum to zero (`T` the translation by `2πi`, `n = q + 1`). -/

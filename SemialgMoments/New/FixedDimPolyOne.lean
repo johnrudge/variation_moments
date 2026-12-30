@@ -5,10 +5,10 @@ public import SemialgMoments.New.ConseqBase
 public import SemialgMoments.New.AlgGen3
 
 /-!
-# Survey Claim 10.4 (fixed dimension), second row: the cases that are proved
+# The fixed-dimension claim, second row: the cases that are proved
 
-The second row of the table in Claim 10.4 concerns bounded semialgebraic domains with polynomial
-densities and polynomial observables, and asserts `M*_m ∈ π𝒮_{n-2}`; the survey remarks that for
+The second row of the table in the fixed-dimension claim concerns bounded semialgebraic domains with
+polynomial densities and polynomial observables, and asserts `M*_m ∈ π𝒮_{n-2}`; for
 `n = 1` this means `M*_m = 0`.
 
 * `algebraic_momentStar`: if `H` is algebraic then so is `H_*` (for every pair).
@@ -20,7 +20,7 @@ densities and polynomial observables, and asserts `M*_m ∈ π𝒮_{n-2}`; the s
 * `fixedDimensionPoly_one`: **the case `n = 1` of `FixedDimensionPolyStatement`**, unconditionally.
 * `fixedDimensionPolyStatement_iff`: hence the second row is equivalent to its cases `n ≥ 2`.
 
-The proofs do not use the cut of the survey: they reduce to Theorem 1.10 (ii)
+The proofs do not cut the data at a level of the observable: they reduce to Theorem 1.10 (ii)
 (`alg_ii_family`), which is why they give `0` and not only `π𝒮_{n-2}`.
 -/
 
@@ -143,9 +143,9 @@ theorem volume_evR_fibre {n : ℕ} {f : MvPolynomial (Fin n) ℂ}
   simp only [evR, map_sub, MvPolynomial.eval_C] at hx ⊢
   rw [hx, sub_self]
 
-/-- **Claim 10.4, second row, for polytope domains: `M*_m = 0` in every dimension.**  If the
-transform of polynomial data on polytopes is algebraic, then every moment, after removal of the
-point masses (which come from the terms with a constant observable), vanishes.  This is
+/-- **The fixed-dimension claim, second row, for polytope domains: `M*_m = 0` in every dimension.**
+If the transform of polynomial data on polytopes is algebraic, then every moment, after removal of
+the point masses (which come from the terms with a constant observable), vanishes.  This is
 Theorem 1.10 (ii) for sums over polytopes, combined with the removal of the atoms. -/
 theorem momentStar_eq_zero_of_polytopeData (P : SemialgPair) (hP : P.IsPolytopeData)
     (halg : P.AlgebraicGerm) (m : ℕ) : P.momentStar m = 0 := by
@@ -510,7 +510,7 @@ theorem exists_polytope_ae_eq_of_semialg {n : ℕ} (hn : n ≤ 1) {A : Set (Fin 
       rw [not_nonempty_iff_eq_empty.1 hne, measure_empty]
   · exact exists_polytope_ae_eq_of_semialg_one hA hb
 
-/-! ## Claim 10.4, second row, in one variable -/
+/-! ## The fixed-dimension claim, second row, in one variable -/
 
 theorem isPolytopeData_of_isPolyData (P : SemialgPair) (hN : ∀ i, P.N i ≤ 1)
     (hP : P.IsPolyData) : P.IsPolytopeData := by
@@ -521,14 +521,14 @@ theorem isPolytopeData_of_isPolyData (P : SemialgPair) (hN : ∀ i, P.N i ≤ 1)
   rw [hg]
   exact indicator_ae_eq_of_ae_eq_set hae
 
-/-- **Survey Claim 10.4, second row, `n = 1`: unconditional.**  For polynomial data on bounded
-semialgebraic subsets of the line (and point masses), if `H` is algebraic then `M*_m = 0` for
-every `m`.  This is the case `n = 1` of `FixedDimensionPolyStatement`. -/
+/-- **The fixed-dimension claim, second row, `n = 1`: unconditional.**  For polynomial data on
+bounded semialgebraic subsets of the line (and point masses), if `H` is algebraic then `M*_m = 0`
+for every `m`.  This is the case `n = 1` of `FixedDimensionPolyStatement`. -/
 theorem fixedDimensionPoly_one (P : SemialgPair) (hN : ∀ i, P.N i ≤ 1) (hP : P.IsPolyData)
     (halg : P.AlgebraicGerm) (m : ℕ) : P.momentStar m = 0 :=
   momentStar_eq_zero_of_polytopeData P (isPolytopeData_of_isPolyData P hN hP) halg m
 
-/-- **The second row of Claim 10.4 is equivalent to its cases `n ≥ 2`.** -/
+/-- **The second row of the fixed-dimension claim is equivalent to its cases `n ≥ 2`.** -/
 theorem fixedDimensionPolyStatement_iff :
     FixedDimensionPolyStatement ↔
       ∀ (n : ℕ) (P : SemialgPair), 2 ≤ n → (∀ i, P.N i ≤ n) → P.IsPolyData →

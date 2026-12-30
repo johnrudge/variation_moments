@@ -49,7 +49,7 @@ the criterion has nothing to say (`log(-1)/2πi = 1/2`).
 
 * `log_not_piP_alg` — `(log α)/π ∉ 𝒫` for every algebraic `α` that is not a root of unity;
 * `log_not_piP_rat`, `log_two_not_piP` — the rational case in terms of `Real.log`, so
-  `(log 2)/π ∉ 𝒫`, answering Question 2 for the density `1/(1+x)` on `[0,1]`.
+  `(log 2)/π ∉ 𝒫`, where `log 2` is the mass of the density `1/(1+x)` on `[0,1]`.
 
 No use is made of Hypothesis (O): the orbit input is the OAI comparison theorem.
 -/
@@ -263,7 +263,7 @@ theorem log_not_piP_rat (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1) :
 
 /-- **The hypothesis of `log_not_piP_of_kummerShape` is satisfiable.**  For every rational
 `q > 0`, `q ≠ 1` there really is a Kummer-shaped geometric system with period `log q`, Tate
-period `2πi` and splitting constant `-log q/(2πi)`.  So the conditional §2 statements of
+period `2πi` and splitting constant `-log q/(2πi)`.  So the conditional statements of
 `New/KummerLog.lean` are **not vacuous**: `log_not_piP_of_kummerShape` applies. -/
 theorem kummerShape_exists_rat (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1) :
     ∃ (n : Type) (_ : DecidableEq n) (_ : Fintype n) (i j : n) (X : HSys n),
@@ -280,7 +280,7 @@ theorem kummerShape_exists_rat (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1) :
     rw [hlog, show (2 * (Real.pi : ℂ) * Complex.I) = tatePeriod from rfl]
     exact hX⟩
 
-/-- The two statements agree: running the §2 criterion on the system just built gives back
+/-- The two statements agree: running the criterion on the system just built gives back
 `log_not_piP_rat`. -/
 theorem log_not_piP_rat' (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1) :
     ¬ piP ((Real.log (q : ℝ) : ℝ) : ℂ) :=

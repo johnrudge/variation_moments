@@ -4,12 +4,11 @@ public import SemialgMoments.New.OvalQuartic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
 /-!
-# The trace arithmetic of the oval reduction (survey Claim 8.2, oval half)
+# The trace arithmetic of the oval reduction (the lens and oval claim, oval half)
 
-`New/OvalQuartic.lean` finishes §2.4 of `notes/quadrature/three_levels_dec18.md`: the single
+`New/OvalQuartic.lean` proves the last step: the single
 surviving quartic `(z+b)²((z+b)(z̄+e) - 2)` is not a witness.  This file formalises the
-*algebraic core* of the reduction that produces that quartic — §2.1–§2.3 of the same note and
-§4.2–§4.3 of `notes/quadrature/cubic_traces_dec18.md`.
+*algebraic core* of the reduction that produces that quartic, for quartics and for cubics.
 
 Everything here is unconditional arithmetic except the trace identity (4), which is recorded in
 the house skeleton style of `New/BranchLimit.lean`'s `branch_contradiction`: every analytic
@@ -18,7 +17,7 @@ is shown non-vacuous, and each hypothesis is guarded by a counterexample to drop
 
 ## What is proved
 
-### The pole-order table (`cubic_traces_dec18.md` §4.1, `three_levels_dec18.md` §2.3)
+### The pole-order table
 
 * `PoleTotals` — the ordered pole totals `(ℓ_0, ℓ_∞)` of a nonconstant affine form on the
   normalised boundary of `Ω_{2h}`: `(h-1, h+1)` for `z`, `(h+1, h-1)` for `w`, `(h+1, h+1)` for
@@ -27,37 +26,36 @@ is shown non-vacuous, and each hypothesis is guarded by a counterexample to drop
   at most `2h+2` *unless* `L, M` are the two opposite pure directions, where it is `±4h`.
 * `crossNum_abs_le : |m_0ℓ_∞ - m_∞ℓ_0| ≤ 4h`, `denom_ge : 2(c+1)h ≤ cℓ + m_0 + m_∞`.
 
-### The trace identity (4) (`three_levels_dec18.md` §2.1)
+### The trace identity (4)
 
 * `trace_identity` — from Green's formula, the full-trace residue count and the averaging
-  identity `T_0 = qT`, the note's
+  identity `T_0 = qT`, the identity
   `-(kJ/2πi) ∫_Ω f^{k-1} dA = (ℓ_0 - qℓ) ρ_k` for every `k ≥ 1`.
 * `traceCoef_ne_zero`, `rho_one_ne_zero` — "in particular `ℓ_0 ≠ qℓ` and `ρ_1 ≠ 0`".
 * `trace_nonvacuous`, `guard_trace_green`, `guard_trace_full`, `guard_trace_avg` — non-vacuity
   and the three guards.
 
-### The counts (`cubic_traces_dec18.md` §4.2, `three_levels_dec18.md` §2.2–§2.3)
+### The counts
 
 * `cubic_count_eq_zero`, `cubic_exclusion` — **the cubic count**: for `f = L²M + kL` the integer
   `qℓ - ℓ_0 = (m_0ℓ_∞ - m_∞ℓ_0)/n` has `|numerator| ≤ 4h` and `n ≥ 6h`, hence vanishes,
   contradicting positive area.
-* `defect_dominant_eq_zero`, `quartic_quadratic_dominant` — §2.3 case 1, no cancellation.
-* `quartic_quadratic_cancel` — §2.3 case 1 with cancellation (`h = 3`, `ℓ_0 = 2`, `ℓ_∞ = 4`,
+* `defect_dominant_eq_zero`, `quartic_quadratic_dominant` — case 1, no cancellation.
+* `quartic_quadratic_cancel` — case 1 with cancellation (`h = 3`, `ℓ_0 = 2`, `ℓ_∞ = 4`,
   `n_∞ = 16`, `4 ≤ n_0 ≤ 7`): `qℓ = 6n_0/(16+n_0)` is strictly between `1` and `2`, contrary
   to (5) with `r = 1`.
-* `abs_defect_three_le_half` — §2.3 case 2: `|qℓ - ℓ_0| ≤ 1/2`, with equality only for the
+* `abs_defect_three_le_half` — case 2: `|qℓ - ℓ_0| ≤ 1/2`, with equality only for the
   opposite pure directions (`abs_defect_three_eq_half_iff`).
-* `quartic_double_simple` — §2.3 case 2 with `r = 1`: contradiction.
-* `quartic_triple` — §2.3 case 3 with `r = 2`: equality is forced, so `L, M` are the opposite
+* `quartic_double_simple` — case 2 with `r = 1`: contradiction.
+* `quartic_triple` — case 3 with `r = 2`: equality is forced, so `L, M` are the opposite
   pure directions and `ℓ_0 - qℓ = ∓1/2`, the normalisation that gives equation (6).
 
-### The branch test and the shifted square (`cubic_traces_dec18.md` §4.3,
-`three_levels_dec18.md` §2.3)
+### The branch test and the shifted square
 
 * `branch_test_quartic`, `branch_test_exception` — the order comparisons `4(h-1) > h+1` and
   `j(h-1) > h+1`, whose only failure for `h ≥ 3`, `2 ≤ j ≤ 3` is `h = 3, j = 2`.
 * `sub_translate_eq`, `isRatFn_sub_translate`, `translate_ne_zero` — **the translation
-  argument**: composing the two reflections `s ↦ -s-2b` and `s ↦ -s-2ζb` of §2.3 gives
+  argument**: composing the two reflections `s ↦ -s-2b` and `s ↦ -s-2ζb` gives
   `F(s) - F(s+τ)` rational with `τ = 2b(1-ζ) ≠ 0`.
 * `eq_empty_of_finite_translation_invariant` — a finite set invariant under a nonzero
   translation is empty, with all three hypotheses guarded.
@@ -67,7 +65,7 @@ is shown non-vacuous, and each hypothesis is guarded by a counterexample to drop
 The geometry that feeds the arithmetic: that the pole totals of an affine form really are the
 three entries of `PoleTotals` (the genus-two normalisation and its ramification), the residue
 computations defining `ρ_k`, the averaging `T_0 = qT` over the monodromy group, the local
-analysis of §2.2 giving (5), and the leading-form theorem of `structure.tex`.  For the shifted
+analysis giving (5), and the leading-form theorem.  For the shifted
 square, the two analytic inputs — that the branch locus of the algebraic germ `F` is finite,
 invariant under `τ` because adding a rational function cannot change local branching, and
 nonempty because `F` is not rational — are not formalised; only the algebra that produces `τ`
@@ -86,7 +84,7 @@ open Complex
 
 /-! ## A. The pole-order table -/
 
-/-- **The pole-order table of `cubic_traces_dec18.md` §4.1.**  On the normalised complex boundary
+/-- **The pole-order table.**  On the normalised complex boundary
 of `Ω_{2h}` all ends lie over `t = z/w ∈ {0, ∞}`, where the pole orders of `z` and `w` are
 `e(h-1)/2` and `e(h+1)/2` in one order or the other (`e` the ramification index), the indices
 summing to two over each end of the base.  Hence the ordered pole totals `(ℓ_0, ℓ_∞)` of a
@@ -96,14 +94,13 @@ def PoleTotals (h : ℕ) (l : ℤ × ℤ) : Prop :=
   l = ((h : ℤ) - 1, (h : ℤ) + 1) ∨ l = ((h : ℤ) + 1, (h : ℤ) - 1) ∨
     l = ((h : ℤ) + 1, (h : ℤ) + 1)
 
-/-- The cross term `m_0 ℓ_∞ - m_∞ ℓ_0` of `three_levels_dec18.md` §2.3 and
-`cubic_traces_dec18.md` §4.2. -/
+/-- The cross term `m_0 ℓ_∞ - m_∞ ℓ_0`. -/
 def crossNum (l m : ℤ × ℤ) : ℤ := m.1 * l.2 - m.2 * l.1
 
 /-- The sheet count `n = n_0 + n_∞` when `n_i = c ℓ_i + m_i`: `c ℓ + m_0 + m_∞`. -/
 def denom (c : ℕ) (l m : ℤ × ℤ) : ℤ := (c : ℤ) * (l.1 + l.2) + m.1 + m.2
 
-/-- The **defect** `q ℓ - ℓ_0` of `three_levels_dec18.md` §2.1, for `n_i = c ℓ_i + m_i` and
+/-- The **defect** `q ℓ - ℓ_0`, for `n_i = c ℓ_i + m_i` and
 `q = n_0/n`.  See `q_mul_sub_eq_defect`. -/
 def defect (c : ℕ) (l m : ℤ × ℤ) : ℚ := (crossNum l m : ℚ) / (denom c l m : ℚ)
 
@@ -113,7 +110,7 @@ theorem denom_pair (c : ℕ) (a b u v : ℤ) :
     denom c (a, b) (u, v) = (c : ℤ) * (a + b) + u + v := rfl
 
 /-- **The nine entries of the table.**  Either `L` and `M` are the two opposite pure directions
-`z, w` — the equality case of §2.3 — or the cross term has absolute value at most `2h + 2`. -/
+`z, w` — the equality case — or the cross term has absolute value at most `2h + 2`. -/
 theorem poleTotals_cases {h : ℕ} {l m : ℤ × ℤ}
     (hl : PoleTotals h l) (hm : PoleTotals h m) :
     (l = ((h : ℤ) - 1, (h : ℤ) + 1) ∧ m = ((h : ℤ) + 1, (h : ℤ) - 1)) ∨
@@ -146,8 +143,8 @@ theorem poleTotals_cases {h : ℕ} {l m : ℤ × ℤ}
     rw [crossNum_pair, show (H + 1) * (H + 1) - (H + 1) * (H + 1) = 0 from by ring, abs_zero]
     omega
 
-/-- The cross term of the two opposite pure directions is `4h` (`cubic_traces_dec18.md` §4.2:
-"its numerator has absolute value at most `4h`"). -/
+/-- The cross term of the two opposite pure directions is `4h` (so the numerator has
+absolute value at most `4h`). -/
 theorem crossNum_opposite (h : ℕ) :
     crossNum ((h : ℤ) - 1, (h : ℤ) + 1) ((h : ℤ) + 1, (h : ℤ) - 1) = 4 * (h : ℤ) := by
   rw [crossNum_pair]; ring
@@ -173,7 +170,7 @@ theorem poleTotals_sum {h : ℕ} {l : ℤ × ℤ} (hl : PoleTotals h l) :
   · exact Or.inl (by show ((h : ℤ) + 1) + ((h : ℤ) - 1) = 2 * (h : ℤ); ring)
   · exact Or.inr (by show ((h : ℤ) + 1) + ((h : ℤ) + 1) = 2 * (h : ℤ) + 2; ring)
 
-/-- `n = cℓ + m_0 + m_∞ ≥ 2(c+1)h`: the note's `n ≥ 6h` for `c = 2` and `n ≥ 8h` for `c = 3`. -/
+/-- `n = cℓ + m_0 + m_∞ ≥ 2(c+1)h`: so `n ≥ 6h` for `c = 2` and `n ≥ 8h` for `c = 3`. -/
 theorem denom_ge {h : ℕ} {l m : ℤ × ℤ} (hl : PoleTotals h l) (hm : PoleTotals h m) (c : ℕ) :
     2 * ((c : ℤ) + 1) * (h : ℤ) ≤ denom c l m := by
   have hc : (0 : ℤ) ≤ (c : ℤ) := Int.natCast_nonneg c
@@ -216,16 +213,16 @@ theorem two_pi_I_ne_zero : (2 * (Real.pi : ℂ) * I) ≠ 0 := by
   have h1 : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   exact mul_ne_zero (mul_ne_zero two_ne_zero h1) Complex.I_ne_zero
 
-/-- Green's formula plus the residue count at `E_0`, `three_levels_dec18.md` §2.1. -/
+/-- Green's formula plus the residue count at `E_0`. -/
 def GreenHyp (J : ℂ) (l0 : ℤ) (rho mom tr0 : ℕ → ℂ) : Prop :=
   ∀ k : ℕ, 1 ≤ k →
     -((k : ℂ) * J / (2 * (Real.pi : ℂ) * I)) * mom k = -tr0 k + (l0 : ℂ) * rho k
 
-/-- The full-trace coefficient `[s^{-k-1}]T = ℓ ρ_k`, §2.1. -/
+/-- The full-trace coefficient `[s^{-k-1}]T = ℓ ρ_k`. -/
 def FullHyp (l0 linf : ℤ) (rho trFull : ℕ → ℂ) : Prop :=
   ∀ k : ℕ, 1 ≤ k → trFull k = ((l0 : ℂ) + (linf : ℂ)) * rho k
 
-/-- The averaging identity `T_0 = q T` over the monodromy group, §2.1. -/
+/-- The averaging identity `T_0 = q T` over the monodromy group. -/
 def AvgHyp (q : ℚ) (tr0 trFull : ℕ → ℂ) : Prop :=
   ∀ k : ℕ, 1 ≤ k → tr0 k = (q : ℂ) * trFull k
 
@@ -235,10 +232,10 @@ def TraceConcl (J : ℂ) (l0 linf : ℤ) (q : ℚ) (rho mom : ℕ → ℂ) : Pro
     -((k : ℂ) * J / (2 * (Real.pi : ℂ) * I)) * mom k
       = ((traceCoef q l0 linf : ℚ) : ℂ) * rho k
 
-/-- **The trace identity (4) of `three_levels_dec18.md` §2.1.**
+/-- **The trace identity (4).**
 
 On the smooth projective normalisation of an irreducible boundary curve, with `L, M` independent
-affine forms, `dL ∧ dM = J dx ∧ dy`, `f = A(L)M + V(L)`, `R = f|_B`, `η = dL/A(L)`, the note
+affine forms, `dL ∧ dM = J dx ∧ dy`, `f = A(L)M + V(L)`, `R = f|_B`, `η = dL/A(L)`, one
 derives (4) from three facts, each of which is a hypothesis here:
 
 * `GreenHyp` — Green's formula together with the residue count at `E_0`:
@@ -249,7 +246,7 @@ derives (4) from three facts, each of which is a hypothesis here:
 * `AvgHyp` — the averaging identity `T_0 = qT` over the monodromy group, which needs rationality
   of `H` (through rationality of `T_0`) and transitivity on a connected curve.
 
-The conclusion is the note's `-(kJ/2πi) ∫_Ω f^{k-1} dA = (ℓ_0 - qℓ) ρ_k` for all `k ≥ 1`.
+The conclusion is `-(kJ/2πi) ∫_Ω f^{k-1} dA = (ℓ_0 - qℓ) ρ_k` for all `k ≥ 1`.
 
 This is the `branch_contradiction` pattern of `New/BranchLimit.lean`: the analytic inputs are
 hypotheses, the arithmetic that combines them is proved.  See `trace_nonvacuous` for
@@ -384,20 +381,20 @@ theorem guard_trace_avg :
 
 /-! ## C. The integrality condition (5) -/
 
-/-- **The integrality condition (5)** of `three_levels_dec18.md` §2.2: `r (qℓ - ℓ_0) ∈ ℤ`, where
+/-- **The integrality condition (5)**: `r (qℓ - ℓ_0) ∈ ℤ`, where
 `r` is the order of vanishing of `V` at the multiple root of `A`.  The condition comes from
 counting the sheets tending to `L = 0` in the partial trace: for `(a, r) = (2,1), (3,1), (3,2)`
 the local exponent `1 + (a-1)/r` is an integer, so comparing `T_0 = qT` as `s → 0` counts
 `r(qℓ - ℓ_0)` sheets among `rℓ`. -/
 def Cond5 (r c : ℕ) (l m : ℤ × ℤ) : Prop := ∃ N : ℤ, (r : ℚ) * defect c l m = (N : ℚ)
 
-/-- Faithfulness check for §2.2: the local exponent `1 + (a-1)/r` is an integer in each of the
+/-- Faithfulness check for (5): the local exponent `1 + (a-1)/r` is an integer in each of the
 three relevant cases `(a, r) = (2,1), (3,1), (3,2)`. -/
 theorem exponent_integral :
     ∀ ar ∈ ({(2, 1), (3, 1), (3, 2)} : Finset (ℕ × ℕ)), (ar.1 - 1) % ar.2 = 0 := by
   decide
 
-/-! ## D. The counts of §2.3 and `cubic_traces_dec18.md` §4.2 -/
+/-! ## D. The counts -/
 
 /-- If the defect is an integer `N`, then `N · n = m_0ℓ_∞ - m_∞ℓ_0` in `ℤ`. -/
 theorem int_of_defect_eq {c : ℕ} {l m : ℤ × ℤ} {N : ℤ} (hn : denom c l m ≠ 0)
@@ -406,7 +403,7 @@ theorem int_of_defect_eq {c : ℕ} {l m : ℤ × ℤ} {N : ℤ} (hn : denom c l 
   rw [defect, div_eq_iff hn'] at hN
   exact_mod_cast hN.symm
 
-/-- **The cubic count of `cubic_traces_dec18.md` §4.2.**  For `f = L²M + kL` the sheet counts are
+/-- **The cubic count.**  For `f = L²M + kL` the sheet counts are
 `n_i = 2ℓ_i + m_i`, and rationality makes `(m_0ℓ_∞ - m_∞ℓ_0)/n` an integer.  Its numerator has
 absolute value at most `4h` and `n ≥ 6h`, so the integer vanishes. -/
 theorem cubic_count_eq_zero {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
@@ -426,7 +423,7 @@ theorem cubic_count_eq_zero {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
   omega
 
 /-- **The cubic exclusion.**  Positive area makes the defect nonzero (`traceCoef_ne_zero`), while
-the integer limit of `cubic_traces_dec18.md` §2, fact 2 makes it an integer; the count forces it
+the integrality of the limit makes it an integer; the count forces it
 to vanish.  Contradiction. -/
 theorem cubic_exclusion {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
     (hl : PoleTotals h l) (hm : PoleTotals h m)
@@ -435,7 +432,7 @@ theorem cubic_exclusion {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
   rw [cubic_count_eq_zero hh hl hm hN] at hN
   exact harea (by simpa using hN)
 
-/-- **§2.3, case 1, no cancellation.**  When `V` dominates on every end, `n_i = 4ℓ_i`, so
+/-- **Case 1, no cancellation.**  When `V` dominates on every end, `n_i = 4ℓ_i`, so
 `q = ℓ_0/ℓ` and the defect `qℓ - ℓ_0` vanishes — impossible by (4) and positive area. -/
 theorem defect_dominant_eq_zero {l : ℤ × ℤ} (hpos : (0 : ℤ) < l.1 + l.2) :
     ((4 * l.1 : ℤ) : ℚ) / ((4 * l.1 + 4 * l.2 : ℤ) : ℚ) * ((l.1 : ℚ) + (l.2 : ℚ))
@@ -447,7 +444,7 @@ theorem defect_dominant_eq_zero {l : ℤ × ℤ} (hpos : (0 : ℤ) < l.1 + l.2) 
   push_cast
   ring
 
-/-- §2.3, case 1 (`A = L²`, `deg V = 4`), no cancellation: contradiction with the trace
+/-- Case 1 (`A = L²`, `deg V = 4`), no cancellation: contradiction with the trace
 identity.  `hq` is the hypothesis that `V` dominates on both ends. -/
 theorem quartic_quadratic_dominant {J : ℂ} {l : ℤ × ℤ} {q : ℚ} {rho mom tr0 trFull : ℕ → ℂ}
     (hpos : (0 : ℤ) < l.1 + l.2)
@@ -459,7 +456,7 @@ theorem quartic_quadratic_dominant {J : ℂ} {l : ℤ × ℤ} {q : ℚ} {rho mom
   have := defect_dominant_eq_zero hpos
   linarith
 
-/-- **§2.3, case 1 with cancellation** (`h = 3`, `ℓ_0 = 2`, `ℓ_∞ = 4`, `n_∞ = 16`,
+/-- **Case 1 with cancellation** (`h = 3`, `ℓ_0 = 2`, `ℓ_∞ = 4`, `n_∞ = 16`,
 `4 ≤ n_0 ≤ 7`): `qℓ = 6n_0/(16+n_0)` lies strictly between `1` and `2`, so `qℓ - ℓ_0` is not an
 integer, contrary to (5) with `r = 1`. -/
 theorem quartic_quadratic_cancel {n0 : ℤ} (h4 : 4 ≤ n0) (h7 : n0 ≤ 7) :
@@ -504,7 +501,7 @@ theorem defect_three_opp' {h : ℕ} (hh : 3 ≤ h) :
   push_cast
   ring
 
-/-- **§2.3, case 2: `|qℓ - ℓ_0| ≤ 1/2`.**  With `n_i = 3ℓ_i + m_i` the defect is
+/-- **Case 2: `|qℓ - ℓ_0| ≤ 1/2`.**  With `n_i = 3ℓ_i + m_i` the defect is
 `(m_0ℓ_∞ - m_∞ℓ_0)/(3ℓ + m_0 + m_∞)`, numerator at most `4h` in absolute value and denominator
 at least `8h`. -/
 theorem abs_defect_three_le_half {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
@@ -525,7 +522,7 @@ theorem abs_defect_three_le_half {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
   rw [defect, abs_div, abs_of_pos hposQ, div_le_iff₀ hposQ, ← Int.cast_abs]
   linarith
 
-/-- The equality case of §2.3: `|qℓ - ℓ_0| = 1/2` exactly for the opposite pure directions
+/-- The equality case: `|qℓ - ℓ_0| = 1/2` exactly for the opposite pure directions
 `L = z, M = w` or `L = w, M = z`. -/
 theorem abs_defect_three_eq_half_iff {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
     (hl : PoleTotals h l) (hm : PoleTotals h m) :
@@ -551,7 +548,7 @@ theorem abs_defect_three_eq_half_iff {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
     · rw [defect_three_opp hh]; norm_num
     · rw [defect_three_opp' hh]; norm_num
 
-/-- **§2.3, case 2 (a double root and a simple root of `A`), `r = 1`.**  Condition (5) says
+/-- **Case 2 (a double root and a simple root of `A`), `r = 1`.**  Condition (5) says
 `qℓ - ℓ_0` is an integer; it has absolute value at most `1/2`, hence vanishes, contradicting
 `ℓ_0 ≠ qℓ`. -/
 theorem quartic_double_simple {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
@@ -570,10 +567,10 @@ theorem quartic_double_simple {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
   rw [hN0] at hN
   exact hdef (by simpa using hN)
 
-/-- **§2.3, case 3 (a triple root of `A`), `r = 2`.**  Condition (5) makes `2(qℓ - ℓ_0)` an
+/-- **Case 3 (a triple root of `A`), `r = 2`.**  Condition (5) makes `2(qℓ - ℓ_0)` an
 integer; it is nonzero and of absolute value at most one, so equality holds in
 `abs_defect_three_le_half`.  Hence `L, M` are the opposite pure directions and
-`ℓ_0 - qℓ = ∓1/2` — the normalisation `L = z + b`, `M = w + e` of the note, which with (4) at
+`ℓ_0 - qℓ = ∓1/2` — the normalisation `L = z + b`, `M = w + e` of the last step, which with (4) at
 `k = 1` gives `c = -2` and the candidate (6). -/
 theorem quartic_triple {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
     (hl : PoleTotals h l) (hm : PoleTotals h m)
@@ -599,7 +596,7 @@ theorem quartic_triple {h : ℕ} (hh : 3 ≤ h) {l m : ℤ × ℤ}
   · exact Or.inl ⟨rfl, rfl, defect_three_opp hh⟩
   · exact Or.inr ⟨rfl, rfl, defect_three_opp' hh⟩
 
-/-- **§2.3, case 3, the final normalisation.**  With `L = z + b`, `M = w + e`, `A = L³` and
+/-- **Case 3, the final normalisation.**  With `L = z + b`, `M = w + e`, `A = L³` and
 `V = cL²` the Jacobian is `J = -2i`, the defect is `1/2` (so `traceCoef = ℓ_0 - qℓ = -1/2` by
 `quartic_triple` and `traceCoef_eq_neg_defect`), the mass is the area `π` of `Ω_{2h}`
 — `integral_ovalH_one` of `New/OvalMoment.lean`, proved independently — and `ρ_1 = c` is the
@@ -633,19 +630,19 @@ theorem poleTotals_three_w : PoleTotals 3 (4, 2) := Or.inr (Or.inl (by norm_num)
 theorem defect_three_check : defect 3 (2, 4) (4, 2) = 1 / 2 := by
   norm_num [defect, crossNum, denom]
 
-/-- Cross-check of the cubic count at `h = 3`: the extremal value `4h/6h = 2/3` of
-`cubic_traces_dec18.md` §4.2 is attained, and is not an integer — so `cubic_count_eq_zero` is
-sharp as a bound and the exclusion really needs `|N| < 1` rather than `|N| ≤ 1`. -/
+/-- Cross-check of the cubic count at `h = 3`: the extremal value `4h/6h = 2/3` is attained, and is
+not an integer — so `cubic_count_eq_zero` is sharp as a bound and the exclusion really needs
+`|N| < 1` rather than `|N| ≤ 1`. -/
 theorem defect_two_check : defect 2 (2, 4) (4, 2) = 2 / 3 := by
   norm_num [defect, crossNum, denom]
 
 /-! ## E. The branch test, by comparison of pole orders -/
 
-/-- `three_levels_dec18.md` §2.3: a quartic polynomial in a single linear form is excluded by the
+/-- A quartic polynomial in a single linear form is excluded by the
 branch test "since `4(h-1) > h+1`". -/
 theorem branch_test_quartic {h : ℕ} (hh : 3 ≤ h) : h + 1 < 4 * (h - 1) := by omega
 
-/-- `cubic_traces_dec18.md` §4.3: for `M + P(L)` of degree `j` the branch test applies whenever
+/-- For `M + P(L)` of degree `j` the branch test applies whenever
 `j(h-1) > h+1`; for `h ≥ 3` and `2 ≤ j ≤ 3` the only failure is `h = 3`, `j = 2`.  ("This leaves
 only `h = 3, j = 2`.") -/
 theorem branch_test_exception {h j : ℕ} (hh : 3 ≤ h) (hj : 2 ≤ j) (hj3 : j ≤ 3)
@@ -658,7 +655,7 @@ theorem branch_test_exception {h j : ℕ} (hh : 3 ≤ h) (hj : 2 ≤ j) (hj3 : j
     subst hj3'
     omega
 
-/-- `three_levels_dec18.md` §2.3, the dispatch of the case `A₂ ≠ 0`: for
+/-- The dispatch of the case `A₂ ≠ 0`: for
 `f = A₂(L)M² + B₁(L)M + C₀(L)` of degree four with `L³ ∣ f₄`, a *linear* `A₂` makes the
 discriminant `D = B₁² - 4A₂C₀` have degree at least two — degree six when `deg B₁ = 3`, degree
 five when `deg B₁ ≤ 2` and `deg C₀ = 4` — so the quadratic width calculation applies and `A₂`
@@ -730,7 +727,7 @@ theorem IsRatFn.comp_refl {G : ℂ → ℂ} (h : IsRatFn G) (t : ℂ) :
   · rw [Polynomial.eval_comp, Polynomial.eval_comp, reflPoly_eval]
     exact h' _
 
-/-- **The composition of the two reflections of `three_levels_dec18.md` §2.3**, as an identity:
+/-- **The composition of the two reflections**, as an identity:
 `F(s) - F(s + 2b(1-ζ))` telescopes through `s ↦ -s - 2b`. -/
 theorem sub_translate_eq (F : ℂ → ℂ) (b ζ s : ℂ) :
     F s - F (s + 2 * b * (1 - ζ))
@@ -745,7 +742,7 @@ theorem translate_ne_zero {b ζ : ℂ} (hb : b ≠ 0) (hζ : ζ ≠ 1) : 2 * b *
   intro h
   exact hζ (by linear_combination -h)
 
-/-- **The translation argument of `three_levels_dec18.md` §2.3.**  If `F(s) - F(-s-2b)` and
+/-- **The translation argument.**  If `F(s) - F(-s-2b)` and
 `F(s) - F(-s-2ζb)` are both rational — which is what rationality of `H_{(g+b)²}` and its rotation
 by `2π/3` give by partial fractions — then `F(s) - F(s+τ)` is rational for the nonzero
 `τ = 2b(1-ζ)`. -/
@@ -760,9 +757,9 @@ theorem isRatFn_sub_translate {F : ℂ → ℂ} {b ζ : ℂ} (hb : b ≠ 0) (hζ
   rw [sub_translate_eq F b ζ s]
   simpa using hpq s
 
-/-- **A finite set invariant under a nonzero translation is empty.**  This is the last step of
-§2.3: the finite branch locus of the algebraic germ `F` would be invariant under `τ`, hence
-empty — whereas a nonrational algebraic germ has a branch point. -/
+/-- **A finite set invariant under a nonzero translation is empty.**  This is the last step
+of the shifted-square case: the finite branch locus of the algebraic germ `F` would be invariant
+under `τ`, hence empty — whereas a nonrational algebraic germ has a branch point. -/
 theorem eq_empty_of_finite_translation_invariant {S : Set ℂ} {τ : ℂ} (hτ : τ ≠ 0)
     (hfin : S.Finite) (hinv : ∀ x ∈ S, x + τ ∈ S) : S = ∅ := by
   by_contra hne

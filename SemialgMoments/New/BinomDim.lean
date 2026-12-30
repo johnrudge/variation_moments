@@ -4,7 +4,7 @@ public import SemialgMoments.New.BinomSuff
 public import SemialgMoments.New.ArithVarDefs
 
 /-!
-# Corollary `binom` of the variation manuscript, in terms of presentations
+# Corollary `binom` of the paper, in terms of presentations
 
 For `X_m = C(2m,m)` or the Catalan number `C(2m,m)/(m+1)`, and `k ≥ 1`:
 

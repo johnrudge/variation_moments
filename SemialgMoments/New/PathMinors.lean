@@ -8,14 +8,14 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
-# The middle of the analytic path argument (survey, Proposition 7.6)
+# The middle of the analytic path argument
 
-This file formalises the body of the survey's proof, for an abstract one-parameter family of
+This file formalises the body of the proof, for an abstract one-parameter family of
 *moment tables*.  A moment table is a function `μ : (Fin 2 →₀ ℕ) → ℂ`, read as
 `μ s = ∫ x^{s 0} y^{s 1}`; it determines the functional `momFun μ` on plane polynomials and, for a
 polynomial `f`, the moment series `momSeries μ f = Σ_m momFun μ (f^m) t^m`.
 
-The steps, in the survey's order:
+The steps, in order:
 
 * a relation with degree bounds `a, b` for a series `G` (`HasRel a b G`) is a linear dependence of
   the columns of Taylor coefficients of `t^i G^j`, `i ≤ a`, `j ≤ b`, and such a dependence exists
@@ -464,7 +464,7 @@ parameters and converging, as `u → u₁` within `U`, to the corresponding mome
 Then outside a countable set of `u ∈ U`, every nonzero polynomial without constant term has a
 transcendental moment series for the table `μ u`.
 
-(The restriction to polynomials without constant term is the survey's "remove the constant term
+(The restriction to polynomials without constant term is the "remove the constant term
 of `f` first"; it is lifted in `SemialgMoments.New.PathFamily` for honest domains, where the
 shift is a translation of the transform `H`.) -/
 theorem analytic_path_abstract {U : Set ℝ} (hconn : IsPreconnected U) {u₁ : ℝ}

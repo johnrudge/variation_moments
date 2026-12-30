@@ -5,10 +5,10 @@ public import SemialgMoments.New.FilteredPrincipalParts
 public import SemialgMoments.New.FixedDimSharp
 
 /-!
-# Filtered variation, the sharp test: the lower bound from Lemma 10.5
+# Filtered variation, the sharp test: the lower bound from the filtered principal parts lemma
 
-Advice note of 20 December, §3: "Once the geometric representation is available,
-`FiltRep.mem_of_tendsto` should suffice, including its vanishing clause when `d > n`."
+Once the geometric representation is available, `FiltRep.mem_of_tendsto` suffices, including its
+vanishing clause when `d > n`.
 
 This file carries that step out.  The Mellin transform of the variation,
 
@@ -22,11 +22,11 @@ is analytic for `w > 0` (`analyticOnNhd_mellinPoly`) and `w^d I(w) → (-1)^d π
 * `dim_lower_bound_of_saRep`: in particular, if `I(w) = ∫_{ℝ^n} τ(u)^w g(u) du` for `w ≥ w₀`
   with `τ, g` semialgebraic over `ℝ_alg` (the geometric representation of the variation as an
   `n`-variable integral: `n - 1` simplex variables and the ray parameter), then `k + d ≤ n`, by
-  the library's Lemma 10.5 (`zFilt`).
+  the library's filtered principal parts lemma (`zFilt`).
 
 The hypothesis of `dim_lower_bound_of_saRep` is the *only* missing input for the unconditional
 lower bound, and it is specific to one explicit function.  It is **not proved** here for a
-general pair: that is the transport of the relative cycles (note §2, steps 1–2).
+general pair: that is the transport of the relative cycles.
 -/
 
 @[expose] public section
@@ -115,8 +115,8 @@ theorem dim_lower_bound_of_filtRep {n k j : ℕ} {ε w₀ : ℝ} (hε : 0 < ε) 
     have := (pi_pow_mem_saSpan_iff hk).1 hmem'
     omega
 
-/-- **The lower bound from the geometric representation**, by Lemma 10.5.  If the Mellin
-transform of the variation of `G = π^k Li_{j+1}(t)/t` is, for `w ≥ w₀`, an integral
+/-- **The lower bound from the geometric representation**, by the filtered principal parts lemma.
+If the Mellin transform of the variation of `G = π^k Li_{j+1}(t)/t` is, for `w ≥ w₀`, an integral
 `∫_{ℝ^n} τ(u)^w g(u) du` of semialgebraic data over `ℝ_alg` in `n` variables, then
 `k + (j + 1) ≤ n`. -/
 theorem dim_lower_bound_of_saRep {n k j : ℕ} {ε w₀ : ℝ} (hε : 0 < ε) (hw₀ : 0 < w₀)

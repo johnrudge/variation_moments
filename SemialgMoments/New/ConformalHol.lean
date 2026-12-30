@@ -5,15 +5,15 @@ public import SemialgMoments.New.Prop73
 /-!
 # Conformal images of the disc: holomorphic witnesses
 
-Quadrature manuscript, Theorem `thm:conformal`.  For a polynomial `P` injective on the disc and
+For a polynomial `P` injective on the disc and
 `Ω = P(𝔻)`, `δ_hol(Ω)` is the least degree of a witness that is a polynomial in `z` alone.
 
 * `deltaHol`, `delta_le_deltaHol` : `δ(Ω) ≤ δ_hol(Ω)`;
 * `deltaHol_image_le_ceil_two_sqrt` : `δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`, `n = deg P`
   (the witness built in `Prop73.lean` is already a polynomial in `z`);
 * `moment_img` : the area moments of `P(𝔻)` as a finite sum,
-  `∫_{P𝔻} z^j = π ∑_u (P^j P')_u · conj(P_{u+1})` (equation (eq:real) of the manuscript with
-  `F = z^j`; obtained by the change of variables `z = P(t)` instead of Green's formula).
+  `∫_{P𝔻} z^j = π ∑_u (P^j P')_u · conj(P_{u+1})` (obtained by the change of variables `z = P(t)`
+  instead of Green's formula).
 -/
 
 @[expose] public section
@@ -125,7 +125,7 @@ theorem deltaHol_image_le_balanced {P : ℂ[X]}
     simpa [Nat.sub_add_cancel hm] using hb
   · exact integral_image_pow_mul _ hP h0 hinj (le_trans hkl (Nat.mul_le_mul_left k hml))
 
-/-- **Theorem `thm:conformal`(1), upper bound: `δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`.** -/
+/-- **Upper bound: `δ_hol(P𝔻) ≤ ⌈2√n⌉ - 1`.** -/
 theorem deltaHol_image_le_ceil_two_sqrt {P : ℂ[X]}
     (hP : P.natDegree ≠ 0) (h0 : P.eval 0 = 0)
     (hinj : Set.InjOn (fun w => P.eval w) (ball 0 1)) :

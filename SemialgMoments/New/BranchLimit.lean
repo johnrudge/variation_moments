@@ -5,7 +5,7 @@ public import SemialgMoments.Cauchy
 /-!
 # The dominated-convergence limit of Proposition `branch`
 
-This is step (c) of the second half of Proposition `branch` of `notes/shape/structure.tex`:
+This is the limit step in the analysis of a branch on the boundary:
 
 > For the fixed contour term, `|(a - b)/(a - g)|` is uniformly bounded by angular separation
 > near `b` and tends to zero except on `g = b`, where the measure `u dg` has no mass.

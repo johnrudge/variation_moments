@@ -6,7 +6,7 @@ public import SemialgMoments.Families.FormGlue
 /-!
 # Lemma transportlemma for smooth closed forms on the pairs themselves
 
-variation.tex, Lemma `transportlemma`: `ρ_r` is a closed smooth `q`-form *on `X_r`* which restricts
+The paper, Lemma `transportlemma`: `ρ_r` is a closed smooth `q`-form *on `X_r`* which restricts
 to zero on each component of `B_r`. Here a smooth closed form on `X` is a form which near every
 point of `X` is the restriction (to tangent frames) of a smooth ambient form, closed along `X`
 (`LocClosedForm`; `d` commutes with restriction). Only the values on tangent frames at points of
@@ -138,7 +138,7 @@ theorem perCX_eq {s : ℂ} {ρ ρ₁ : Form q 𝔇.N} (h : CompFormX s ρ) (h₁
 
 /-! ## Lemma transportlemma -/
 
-/-- **Lemma transportlemma, fibre pair** (variation.tex, as stated): for an algebraic cube datum,
+/-- **Lemma transportlemma, fibre pair** (the paper, as stated): for an algebraic cube datum,
 every ray `s(r) = a + ξ r` or `ξ / r` (`a, ξ` algebraic, `ξ ≠ 0`, `0 < r < r₀`), every transported
 family `η_r = (Ψ_r)_* η_{r₁} ∈ H_q(F_{s(r)}, F_{s(r)} ∩ D; ℤ)` (`Ψ_r` ambient homeomorphisms of `Y`
 preserving `D`, carrying fibres to fibres), and closed smooth `q`-forms `ρ_r` on `F_{s(r)}`
@@ -169,7 +169,7 @@ theorem transportlemma_fibre_X (h𝔇 : 𝔇.Alg) (a ξ : ℂ) (ha : a ∈ Probl
   filter_upwards [Ioo_mem_nhdsGT hr₀] with r hr
   exact perFX_eq (hρ r hr) (hspec r hr).1 (hspec r hr).2 (η r)
 
-/-- **Lemma transportlemma, complement pair** (variation.tex, as stated): the same for transported
+/-- **Lemma transportlemma, complement pair** (the paper, as stated): the same for transported
 families `η_r = (Ψ_r)_* η_{r₁} ∈ H_q(Y ∖ F_{s(r)}, D ∖ F_{s(r)}; ℤ)` and closed smooth forms on
 `Y ∖ F_{s(r)}` restricting to zero on each component of `D ∖ F_{s(r)}`. -/
 theorem transportlemma_comp_X (h𝔇 : 𝔇.Alg) (a ξ : ℂ) (ha : a ∈ Problem26.KZ.Qbar)

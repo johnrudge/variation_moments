@@ -3,11 +3,11 @@ module
 public import SemialgMoments.New.BranchCandidate
 
 /-!
-# Survey Claim 11.4: an algebraic part cannot hide inside a transcendental moment series
+# The branch space claim: an algebraic part cannot hide inside a transcendental moment series
 
 `New/BranchCandidate.lean` shows that an *algebraic* semialgebraic moment series over `ℝ_alg` with
-algebraic moments is rational, so a counterexample to Claim 11.4 must be transcendental.  The
-natural transcendental candidates are sums
+algebraic moments is rational, so a counterexample to the branch space claim must be transcendental.
+The natural transcendental candidates are sums
 
   (a transcendental moment series, e.g. `-log(1-t)/t`) + (an algebraic function with nontrivial
   monodromy, e.g. `1/√(1-t)`),
@@ -116,10 +116,10 @@ theorem exists_pair_sub (P Q : SemialgPair) :
     ∃ R : SemialgPair, ∀ m, R.moment m = P.moment m - Q.moment m :=
   ⟨P.add Q.neg, fun m => by rw [SemialgPair.add_moment, SemialgPair.neg_moment, sub_eq_add_neg]⟩
 
-/-- **The split case of Claim 11.4.**  Adding to the moment sequence of any semialgebraic pair a
-sequence of algebraic numbers with algebraic, non-rational generating function never gives a
-semialgebraic moment sequence (over `ℝ_alg`).  No hypothesis on `Q`: its moments may be
-transcendental numbers and its series transcendental. -/
+/-- **The split case of the branch space claim.**  Adding to the moment sequence of any
+semialgebraic pair a sequence of algebraic numbers with algebraic, non-rational generating function
+never gives a semialgebraic moment sequence (over `ℝ_alg`).  No hypothesis on `Q`: its moments may
+be transcendental numbers and its series transcendental. -/
 theorem not_moment_add_algebraic (Q : SemialgPair) {a : ℕ → ℂ} (ha : ∀ m, a m ∈ KZ.Qbar)
     (halg : IsAlgebraic (Polynomial ℂ) (mk a))
     (hrat : ¬ ∃ p q : Polynomial ℂ, q ≠ 0 ∧ (q : ℂ⟦X⟧) * mk a = p) :

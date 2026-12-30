@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.FilteredJets
 
 /-!
-# The tame case with the variable count (survey, Lemma 10.5)
+# The tame case with the variable count (the filtered principal parts lemma)
 
 * `logCount`: **a power of a logarithm costs one variable each**:
   `∫_box (log m)^k h ∈ 𝒮_{N+k}` for semialgebraic `m > 0` and `h` in `N` variables.  This is the

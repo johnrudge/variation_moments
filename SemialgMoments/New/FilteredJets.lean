@@ -4,13 +4,13 @@ public import SemialgMoments.New.SASpan
 public import Problem26.ThmZ.Main
 
 /-!
-# Graded jets: Laurent coefficients in the filtration `𝒮_d` (survey, Lemma 10.5)
+# Graded jets: Laurent coefficients in the filtration `𝒮_d` (the filtered principal parts lemma)
 
 The cube paper's Theorem 6.5 is formalised in `Problem26.ThmZ` through the predicate
 `PeriodRep w₀ I`: `D(w) I(w) = F(w)` for `w ≥ w₀`, with `D ∈ ℚ[w]` and `F` analytic on `(0,∞)`
-with an asymptotic expansion at `0+` whose coefficients are periods.  Survey Lemma 10.5 refines
-"period" to "an element of `𝒮_{N-j}`" for the coefficient of `w^{-j}`.  This file sets up the
-graded analogue.
+with an asymptotic expansion at `0+` whose coefficients are periods.  The filtered principal parts
+lemma refines "period" to "an element of `𝒮_{N-j}`" for the coefficient of `w^{-j}`.  This file sets
+up the graded analogue.
 
 * `SAPoly p`: the coefficient of `w^i` lies in `𝒮_i` (`saSpan i`).
 * `FiltJets G`: `G` has an asymptotic expansion at `0+` by `SAPoly` polynomials, to every order.

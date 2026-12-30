@@ -123,10 +123,9 @@ public import SemialgMoments.Families.LemmaCauchy
 public import SemialgMoments.Families.DiagGen
 
 /-!
-# The December 2026 notes: formalised results
+# Further formalised results
 
-The results catalogued in `../notes/INDEX_DEC17.md` that have been formalised, collected in one
-place.  `Main.lean` holds the theorems of the paper itself; this file holds what the notes add.
+Results beyond the main theorems, collected in one place.
 
 Every theorem below is proved, with no `sorry` and no new axioms: each depends only on `propext`,
 `Classical.choice` and `Quot.sound`.  What differs between the results is **what they assume**, and
@@ -136,14 +135,14 @@ that is recorded here, section by section.  Three warnings:
   system with a prescribed comparison matrix.  Such a system is now constructed
   (`isKummerShape_kummerA`), and `kummerShape_exists_rat` discharges the hypothesis outright for
   every rational `q > 0`, `q ≠ 1`.  The unconditional statement is `log_not_piP_alg`.
-* **§3 does not reach the algebraic case.**  The strengthened Theorem 1.10(i) of Bridge 2 is *not*
+* **§3 does not reach the algebraic case.**  The strengthened Theorem 1.10(i) is *not*
   proved.  What is proved is the single-valued (rational/meromorphic germ) case, plus a formal
   reduction of the general case to the atom-free case.
 * Results relying on `1/π ∉ 𝒫` are theorems here, not hypotheses: that statement is proved in the
-  `cube_moments` development.  The notes mark such results `[†]`.
+  `cube_moments` development.
 
-Nothing below assumes "Hypothesis (O)", the period orbit theorem of the notes.  Where the notes use
-it, the proofs here use instead the comparison theorem already proved in the `OAI` library.
+Nothing below assumes "Hypothesis (O)", the period orbit theorem. The proofs use instead the
+comparison theorem already proved in the `OAI` library.
 -/
 
 open MeasureTheory Set Filter Problem26 PowerSeries Topology
@@ -156,12 +155,12 @@ namespace SemialgMoments.MainNew
 
 /-! ## 1. Period obstructions, without Hypothesis (O)
 
-`question2_masses.md` and `diagonal_separation_conjecture.md` §1.  The notes prove these assuming
-the period orbit theorem; the proofs here are unconditional, resting on the comparison theorem of
+These results could be deduced from the period orbit theorem; the proofs here are unconditional,
+resting on the comparison theorem of
 the `OAI` library.  Note that the Lean statement is the concrete one, about integrals in at most
 `k` variables; identifying that span with the cohomological `𝒫_{≤k}` is not formalised. -/
 
-/-- **Period level obstruction** (capstone Theorem 1, here without Hypothesis (O)).  A `ℚ̄`-linear
+/-- **Period level obstruction** (without Hypothesis (O)).  A `ℚ̄`-linear
 combination of convergent Kontsevich–Zagier integrals in at most `k` variables cannot equal
 `π^{k+1}` times a period unless it vanishes. -/
 theorem period_level {k : ℕ} {z y : ℂ} (hz : z ∈ integralSpan k)
@@ -197,7 +196,7 @@ alias saSpan_lt := SemialgMoments.saSpan_lt
 alias pi_pow_mem_saSpan := SemialgMoments.pi_pow_mem_saSpan
 
 /-- **The exact level of `π^j`**: for `j ≥ 1`, `π^j ∈ 𝒮_d` iff `d ≥ j`.  This is the first row
-of the dimension table of the survey, §10. -/
+of the table of dimensions. -/
 alias pi_pow_mem_saSpan_iff := SemialgMoments.pi_pow_mem_saSpan_iff
 
 /-- `π^{k+1}` is not a `ℚ̄`-combination of KZ integrals in at most `k` variables.  For `k = 1`
@@ -215,7 +214,7 @@ alias orbit_criterion := SemialgMoments.orbit_criterion_hGeometric
 /-- The resulting invariant: `profileAt` cannot have a non-zero value at `0` for `z ∈ π𝒫`. -/
 alias not_mem_pi_periodRing_of_profileAt := SemialgMoments.not_mem_pi_periodRing_of_profileAt
 
-/-- **Weight-one criterion**: the unconditional half of Theorem 3 of `question2_masses.md`.  For a
+/-- **Weight-one criterion**. For a
 system of Hodge degrees in `{0,1}`, a `ℚ̄`-combination of periods lying in `π𝒫` has vanishing
 weight-zero part in every conjugate direction. -/
 alias weight_one_criterion := SemialgMoments.weight_one_criterion
@@ -249,15 +248,15 @@ alias kummerShape_exists_rat := SemialgMoments.OAIExt.kummerShape_exists_rat
 /-- And running the criterion on that system gives back `log_not_piP_rat`. -/
 alias log_not_piP_rat' := SemialgMoments.OAIExt.log_not_piP_rat'
 
-/-- **`(log α)/π ∉ 𝒫` for every algebraic `α` that is not a root of unity** — unconditional, and
-more general than the notes state.  The hypothesis is sharp: for a root of unity `log α/(2πi)` is
-rational and fixed by every automorphism of `ℂ`, so the criterion has nothing to say. -/
+/-- **`(log α)/π ∉ 𝒫` for every algebraic `α` that is not a root of unity** — unconditional.  The
+hypothesis is sharp: for a root of unity `log α/(2πi)` is rational and fixed by every automorphism
+of `ℂ`, so the criterion has nothing to say. -/
 alias log_not_piP_alg := SemialgMoments.OAIExt.log_not_piP_alg
 
 /-- The rational case, in terms of the real logarithm. -/
 alias log_not_piP_rat := SemialgMoments.OAIExt.log_not_piP_rat
 
-/-- **`(log 2)/π ∉ 𝒫`**, answering Question 2 for the density `1/(1+x)` on `[0,1]`. -/
+/-- **`(log 2)/π ∉ 𝒫`**; `log 2` is the mass of the density `1/(1+x)` on `[0,1]`. -/
 alias log_two_not_piP := SemialgMoments.OAIExt.log_two_not_piP
 
 /-- A semialgebraic pair whose total mass is `log q` has infinitely many non-zero moments. -/
@@ -267,11 +266,11 @@ alias moments_ne_zero_of_mass_log := SemialgMoments.OAIExt.moments_ne_zero_of_ma
 infinitely many non-zero moments. -/
 alias moments_ne_zero_of_not_piP := SemialgMoments.moments_ne_zero_of_not_piP
 
-/-! ## 3. Bridge 2, Theorem 1 — the strengthened Theorem 1.10(i)
+/-! ## 3. The strengthened Theorem 1.10(i)
 
-**Not proved in the generality of the note.**  The note drops the hypothesis that the moments are
-algebraic; that case needs monodromy, analytic continuation along arbitrary paths and Puiseux
-expansions.  That infrastructure now exists in `SemialgMoments/Monodromy/` (see the README), but
+**Not proved in full generality.** Without the hypothesis that the moments are algebraic, the
+theorem needs monodromy, analytic continuation along arbitrary paths and Puiseux
+expansions.  That infrastructure now exists in `SemialgMoments/Monodromy/`, but
 the theorem has not been derived from it: the arithmetic of the Puiseux coefficients is still
 missing.  What follows is what was reached. -/
 
@@ -280,7 +279,7 @@ hypothesis on the generating function at all. -/
 theorem mass_support_finite (P : SemialgPair) : {a : ℂ | P.mass {a} ≠ 0}.Finite :=
   SemialgMoments.mass_support_finite P
 
-/-- Bridge 2, Theorem 1(1) for a **rational** germ: every moment agrees with the atomic sum
+/-- The case of a **rational** germ: every moment agrees with the atomic sum
 modulo `π𝒫`.  No hypothesis that the moments are algebraic. -/
 theorem theorem_rational_moments (P : SemialgPair) (r : RatFunc ℂ) (h : P.GermIs r) :
     {a : ℂ | P.mass {a} ≠ 0}.Finite ∧
@@ -306,12 +305,12 @@ theorem alg_general_of_atomfree
     {a | P.mass {a} ≠ 0}.Finite ∧ ∀ m, piP (P.moment m - ∑ᶠ a, P.mass {a} * a ^ m) :=
   SemialgMoments.alg_general_of_atomfree' atomfree P halg
 
-/-- Step (5) of the note's plan, in general form and independent of the pair machinery: for a germ
+/-- The last step, in general form and independent of the pair machinery: for a germ
 meromorphic on `ℂ` with algebraic poles whose principal parts have all coefficients in `π𝒫`, every
 coefficient at infinity lies in `π𝒫`. -/
 alias piP_coeff_infty := SemialgMoments.piP_coeff_infty
 
-/-! ## 4. Consequences of Theorem 1.10 (`consequences_thm110.md`) -/
+/-! ## 4. Consequences of Theorem 1.10 -/
 
 /-- Theorem 1.10(ii) for polytope unions, the prerequisite for the rest. -/
 theorem alg_ii_polytope {n : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
@@ -361,7 +360,7 @@ alias hasSum_cauchyTransform := SemialgMoments.hasSum_cauchyTransform
 /-- The same, as an equation. -/
 alias cauchyTransform_eq_tsum := SemialgMoments.cauchyTransform_eq_tsum
 
-/-- **Proposition 3(1) with the hypothesis the notes make.**  The assumption is now on the
+/-- **Proposition 3(1), analytic form.** The assumption is now on the
 *function* `G_ν(s) = ∫ dν(x)/(s - x)`: it satisfies a non-trivial polynomial relation
 `Σ_i c_i(s⁻¹) G_ν(s)^i = 0`, with `c_i ∈ ℚ̄[t]`, at every `s` with `‖s‖ > R`.  The conclusion is
 that of `prop3_1`. -/
@@ -523,7 +522,7 @@ alias prop6_3 := SemialgMoments.prop6_3
 
 alias prop6_3_det := SemialgMoments.prop6_3_det
 
-/-! ## 5. The Factorial Conjecture with a real top layer (Bridge 5)
+/-! ## 5. The Factorial Conjecture with a real top layer
 
 All unconditional.  `f = c·R + q` with `R` a non-zero real form of degree `d` and `deg q < d`. -/
 
@@ -639,8 +638,8 @@ rotation invariance. -/
 alias integral_disc_pow_conj := SemialgMoments.integral_disc_pow_conj
 
 /-- **Orthogonality for polynomials**: if `F` has no coefficient below degree `n` and
-`deg G < n`, then `F ⟂ G` on the disc.  This is the mechanism behind the holomorphic-witness
-bound of the survey, Proposition 7.3. -/
+`deg G < n`, then `F ⟂ G` on the disc.  This is the mechanism behind the holomorphic
+witness bound. -/
 alias integral_disc_orthogonal := SemialgMoments.integral_disc_orthogonal
 
 /-- **The radial value**: `∫_𝔻 z^p conj(z)^p dA = π/(p+1)`.  With `integral_disc_pow_conj` this
@@ -651,18 +650,19 @@ alias integral_disc_pow_conj_self := SemialgMoments.integral_disc_pow_conj_self
 alias integral_disc_pow_conj_eq := SemialgMoments.integral_disc_pow_conj_eq
 
 /-- **Every mixed moment of the unit disc is `π` times an algebraic number.**  This is the disc
-half of the moment assertion in survey Proposition 8.1, and it is what makes `thm_6_2`
+half of the moment assertion in the stadium theorem, and it is what makes `thm_6_2`
 applicable to a disc. -/
 alias mixed_moment_disc := SemialgMoments.mixed_moment_disc
 
-/-- **Survey Proposition 7.3, the vanishing half.**  A nonconstant `P` with `P 0 = 0`, injective
-on the disc, witnesses its own image: every area moment of `P '' 𝔻` of order `≥ deg P` is zero. -/
+/-- **The holomorphic witness bound, the vanishing half.**  A nonconstant `P` with `P 0 = 0`,
+injective on the disc, witnesses its own image: every area moment of `P '' 𝔻` of order `≥ deg P` is
+zero. -/
 alias moment_image_eq_zero := SemialgMoments.moment_image_eq_zero
 
 /-- The real Jacobian of a holomorphic map is `‖f'‖²`. -/
 alias det_fderiv_holomorphic := SemialgMoments.det_fderiv_holomorphic
 
-/-- The balancing step of survey Proposition 7.3: the sums `k+l` reachable with `k l ≥ n` are
+/-- The balancing step of the holomorphic witness bound: the sums `k+l` reachable with `k l ≥ n` are
 exactly those with `(k+l)² ≥ 4n`, i.e. `k+l ≥ ⌈2√n⌉`. -/
 alias four_mul_le_sq_of_le_mul := SemialgMoments.four_mul_le_sq_of_le_mul
 alias exists_balanced := SemialgMoments.exists_balanced
@@ -672,10 +672,10 @@ alias exists_balanced := SemialgMoments.exists_balanced
 /-- A witness on `Ω`: a nonconstant plane polynomial whose positive area moments all vanish. -/
 alias IsWitness := SemialgMoments.IsWitness
 
-/-- `δ Ω`, the least degree of a witness on `Ω` (survey, §7). -/
+/-- `δ Ω`, the least degree of a witness on `Ω`. -/
 alias delta := SemialgMoments.delta
 
-/-- The survey's reduction: eventually vanishing moments yield a witness, by taking a power. -/
+/-- The reduction: eventually vanishing moments yield a witness, by taking a power. -/
 alias isWitness_pow_of_eventually := SemialgMoments.isWitness_pow_of_eventually
 
 /-- **`δ(P(𝔻)) ≤ deg P`** for nonconstant `P` with `P 0 = 0`, injective on the disc. -/
@@ -686,12 +686,12 @@ alias delta_image_le := SemialgMoments.delta_image_le
 /-- `H_{Ω,f}(s) = ∫_Ω dA/(s - f)`. -/
 alias cauchy := SemialgMoments.cauchy
 
-/-- **`δ_alg ≤ δ_rat`**, the first link of the survey's chain of invariants. -/
+/-- **`δ_alg ≤ δ_rat`**, the first link of the chain of invariants. -/
 alias deltaAlg_le_deltaRat := SemialgMoments.deltaAlg_le_deltaRat
 
-/-- The survey's remark after Claim 8.3: `x² + y²` has no linear factor of multiplicity `> 1`, so
-it fails the leading-form test.  (Only this algebraic remark is proved; Claim 8.3 itself is the
-unproved statement `LeadingFormClaim`.) -/
+/-- The remark after the leading-form claim: `x² + y²` has no linear factor of multiplicity `> 1`,
+so it fails the leading-form test.  (Only this algebraic remark is proved; the leading-form claim
+itself is the unproved statement `LeadingFormClaim`.) -/
 alias not_hasMajorityFactor_sumsq := SemialgMoments.not_hasMajorityFactor_sumsq
 
 /-! ### Statements, not theorems
@@ -701,18 +701,18 @@ alias not_hasMajorityFactor_sumsq := SemialgMoments.not_hasMajorityFactor_sumsq
 `MatchingStatement` and `BoundaryRestrictionClaim` (in `New/Transform.lean`), together with
 `BridgeTwoStatement`, `FixedDimensionStatement`, `FilteredPrincipalPartsStatement`,
 `PositiveDilationsStatement`, `SeparationPowersStatement` and `BranchSpaceStatement` (in
-`New/SurveyStatements.lean`), are `Prop`-valued *definitions* recording the survey's remaining
+`New/SurveyStatements.lean`), are `Prop`-valued *definitions* recording the remaining
 results precisely.  **None is asserted or proved**, and no theorem in this library depends on
-any of them.  Each docstring says why: either the survey itself calls the result *proposed*, or
-the proof needs infrastructure the library does not have.
+any of them.  Each docstring says why: the proof is
+incomplete, or it needs infrastructure the library does not have.
 
 `BridgeTwoStatement` and `FixedDimensionStatement` are stated for `M*_m` (`momentStar`, point
 masses removed); with `M_m` they are false (`not_bridgeTwo_naive`, `not_fixedDimension_naive`, in
-`New/BridgeTwo.lean`).  That file proves Claim 10.3 for rational `H` and for algebraic moments,
-reduces it to atom-free pairs, and shows that Claim 10.4 implies it.
+`New/BridgeTwo.lean`).  That file proves the algebraic-transform claim for rational `H` and for
+algebraic moments, reduces it to atom-free pairs, and shows that the fixed-dimension claim implies
+it.
 
-Claim 10.4 itself is still not proved.  What is proved towards it (after an independent review of
-the note, which found no error in the statement or in the outline of its proof):
+The fixed-dimension claim itself is still not proved. What is proved towards it:
 `fixedDimensionPoly_one` (the second row for `n = 1`: `M*_m = 0`, unconditionally; more generally
 `momentStar_eq_zero_of_polytopeData` for polytope domains in any dimension, and
 `fixedDimensionPolyStatement_iff`), in `New/FixedDimPolyOne.lean`;
@@ -723,39 +723,39 @@ variables), in `New/FixedDimSharp.lean`; and `coeff_infty_mem_submodule`,
 `ℚ̄`-subspace such as `piSA d = π𝒮_d`), in `New/FixedDimTrace.lean`.
 
 `FilteredPrincipalPartsStatement` is **refuted** as encoded (`not_filteredPrincipalPartsStatement`):
-it omits "semialgebraic".  The corrected Lemma 10.5 is **proved**: `filtered_principal_parts`,
-`filteredPrincipalParts` (in `New/FilteredPrincipalParts.lean`).
+it omits "semialgebraic".  The corrected filtered principal parts lemma is **proved**:
+`filtered_principal_parts`, `filteredPrincipalParts` (in `New/FilteredPrincipalParts.lean`).
 
 Another exception: `BranchSpaceStatement` is **refuted** as encoded (`not_branchSpaceStatement`, in
-`New/BranchSpace.lean`).  That file proves the linear-algebra part of Claim 11.4 and identifies
-the exact extra hypothesis (`BranchSpace.branchSpace_iff`).
+`New/BranchSpace.lean`).  That file proves the linear-algebra part of the branch space claim and
+identifies the exact extra hypothesis (`BranchSpace.branchSpace_iff`).
 `New/BranchCandidate.lean` settles the candidate counterexample `1/(1-t) + 1/√(1-t)` recorded
 there: over `ℝ_alg` it is **not** a semialgebraic moment series (`BranchCandidate.mixed_not_moment`),
-so Claim 11.4 is not refuted by it; over `ℝ` it **is** one (`BranchCandidate.mixed_moment_R`), so
-the restriction to algebraic data in Claim 11.4 cannot be dropped.
-`New/BranchSplit.lean` extends this to transcendental sums: for any pair `Q` and any algebraic,
-non-rational series `a` with algebraic coefficients, `Q.moment + a` is not a moment sequence
-(`not_moment_add_algebraic`; e.g. `-log(1-t)/t + 1/√(1-t)`, `BranchCandidate.logSqrt_not_moment`,
-which over `ℝ` is one, `logSqrt_moment_R`).  `New/BranchArith.lean` isolates the arithmetic
-mechanism of Claim 11.4 as a theorem about abstract representations
-(`BranchArith.branchDiff_le_of_periodCoeff`, from the Hankel congruence lemma
-`HankelCongr.eventualLinRec_of_congr` and `1/π ∉ 𝒫`), with non-vacuity (`logModel_claim`) and a
-guard for each hypothesis.  That the branch space of an actual pair satisfies those hypotheses
-(branch differences have coefficients in `π𝒫`) is **not** formalised; Claim 11.4 itself stays open
-here.
+so the branch space claim is not refuted by it; over `ℝ` it **is** one
+(`BranchCandidate.mixed_moment_R`), so the restriction to algebraic data in the branch space claim
+cannot be dropped. `New/BranchSplit.lean` extends this to transcendental sums: for any pair `Q` and
+any algebraic, non-rational series `a` with algebraic coefficients, `Q.moment + a` is not a moment
+sequence (`not_moment_add_algebraic`; e.g. `-log(1-t)/t + 1/√(1-t)`,
+`BranchCandidate.logSqrt_not_moment`, which over `ℝ` is one, `logSqrt_moment_R`).
+`New/BranchArith.lean` isolates the arithmetic mechanism of the branch space claim as a theorem
+about abstract representations (`BranchArith.branchDiff_le_of_periodCoeff`, from the Hankel
+congruence lemma `HankelCongr.eventualLinRec_of_congr` and `1/π ∉ 𝒫`), with non-vacuity
+(`logModel_claim`) and a guard for each hypothesis.  That the branch space of an actual pair
+satisfies those hypotheses (branch differences have coefficients in `π𝒫`) is **not** formalised; the
+branch space claim itself stays open here.
 
 `PositiveDilationsStatement` and `SeparationPowersStatement` are stated for polynomial moment
 series; for an arbitrary nonzero function they are false (`not_positiveDilationsNaive`,
 `not_separationPowersNaive`, in `New/Dilations.lean`).  `Independence/Dilations.lean` and
-`Independence/Folner.lean` prove every step of Proposition 11.1 except its analytic input
-(continuation of the moment series with infinitely many branches): in particular
+`Independence/Folner.lean` prove every step of the dilation independence theorem except its analytic
+input (continuation of the moment series with infinitely many branches): in particular
 `positiveDilationsStatement_of_separated` reduces it to scales with disjoint singular sets.
 
-A further exception: `AnalyticPathStatement` (survey Proposition 7.6) **is proved**, as
-`analyticPathStatement` below.  It is now pinned to the survey's disc-to-square family
+A further exception: `AnalyticPathStatement` (the analytic path argument) **is proved**, as
+`analyticPathStatement` below.  It is now pinned to the disc-to-square family
 `pathDomain u`; an earlier version took the family as a parameter. -/
 
-/-- **Survey Proposition 7.6 (analytic path argument)**, unconditional.  In the disc-to-square
+/-- **The analytic path argument**, unconditional.  In the disc-to-square
 family `pathDomain u`, `0 ≤ u < 1`, outside a countable set of parameters every nonconstant
 complex polynomial has a transcendental moment series, also after rescaling the domain (in
 particular to area `π`, `exists_scale_area_pi`).  Files `New/PathCertificate.lean` (Nullstellensatz
@@ -764,10 +764,10 @@ certificate), `New/PathMinors.lean` (minors, homogeneity, the abstract path argu
 series) and `New/PathAnalytic.lean` (analyticity of the moments). -/
 alias analyticPathStatement := SemialgMoments.Path.analyticPathStatement
 
-/-- Proposition 7.6 for formal moment series, for polynomials without constant term. -/
+/-- The analytic path argument for formal moment series, for polynomials without constant term. -/
 alias analytic_path_series := SemialgMoments.Path.analytic_path_series
 
-/-- **The middle of survey Proposition 7.6**, for an abstract analytic path of moment tables. -/
+/-- **The middle of the analytic path argument**, for an abstract analytic path of moment tables. -/
 alias analytic_path_abstract := SemialgMoments.Path.analytic_path_abstract
 
 /-- "A relation is a linear dependence of the columns of Taylor coefficients of `t^i G^j`; all
@@ -787,44 +787,44 @@ alias analyticOnNhd_domTable := SemialgMoments.Path.analyticOnNhd_domTable
 /-- "... and tend to those of the square by dominated convergence." -/
 alias tendsto_domTable_pathDomain := SemialgMoments.Path.tendsto_domTable_pathDomain
 
-/-- **A step of survey Proposition 7.6.**  Shifting the observable by a constant acts on the
+/-- **A step of the analytic path argument.**  Shifting the observable by a constant acts on the
 moment series by `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))`; coefficientwise this is the binomial
-theorem under the integral sign.  The substitution is invertible, which is what lets the survey
+theorem under the integral sign.  The substitution is invertible, which is what lets one
 fix the relation bounds after the change of variable. -/
 alias integral_add_const_pow := SemialgMoments.integral_add_const_pow
 
-/-- **The closing step of survey Proposition 7.6.**  Zeros of a real-analytic function that does
+/-- **The closing step of the analytic path argument.**  Zeros of a real-analytic function that does
 not vanish identically on a preconnected set are countable, so the exceptional parameters for
 each triple of degree bounds are countable and the union over bounds is too. -/
 alias countable_zeros_of_analytic := SemialgMoments.countable_zeros_of_analytic
 
-/-- **Survey Proposition 7.6, structural form.**  The algebraic middle (existence of the
+/-- **The analytic path argument, structural form.**  The algebraic middle (existence of the
 certifying determinants, nonzero at the limiting square) is `exists_path_certificate` and
 `SemialgMoments.Path.exists_certificate`; the full proposition is `analyticPathStatement`. -/
 alias countable_exceptional_of_analytic_certificates :=
   SemialgMoments.countable_exceptional_of_analytic_certificates
 
-/-- **Two steps of survey Lemma 10.5.**  A monomial integrates one variable out of the cube and
-leaves a pole factor; a logarithm costs exactly one variable, being an integral of a
+/-- **Two steps of the filtered principal parts lemma.**  A monomial integrates one variable out of
+the cube and leaves a pole factor; a logarithm costs exactly one variable, being an integral of a
 semialgebraic integrand over a single extra variable.  Together these are the ingredients of the
 lemma's variable count. -/
 alias integral_monomial_unit := SemialgMoments.integral_monomial_unit
 
 alias log_eq_integral := SemialgMoments.log_eq_integral
 
-/-- **Survey Claim 7.1, the upper bound.**  A polynomial automorphism of the plane has constant
+/-- **The orbit claim, the upper bound.**  A polynomial automorphism of the plane has constant
 Jacobian, so `z ∘ T⁻¹` is a witness on `T 𝔻` and `δ(T𝔻) ≤ deg(z ∘ T⁻¹)`.  The matching lower
 bound needs the Deligne invariant cycle theorem and is not formalised. -/
 alias delta_image_le_of_const_jacobian := SemialgMoments.delta_image_le_of_const_jacobian
 
-/-- **The sharpness remark behind survey Claim 7.7.**  Agreement of all mixed moments through
+/-- **The sharpness remark behind the matching claim.**  Agreement of all mixed moments through
 total degree `N` determines `∫ fᵐ` whenever `deg f · m ≤ N` — the first `⌊N/d⌋` moments of every
 degree-`d` observable — and still does not decide whether a witness exists. -/
 alias integral_pow_agree_of_mixed_agree := SemialgMoments.integral_pow_agree_of_mixed_agree
 
-/-- **The general vanishing lemma behind Proposition 7.3.**  `z^k·g(z)` has vanishing `m`-th
-moment on `P 𝔻` whenever `deg P ≤ k·m`, for every polynomial `g`.  This is the `l`-term form of
-`integral_image_two_term`, and it is the analytic half of the survey's balanced choice
+/-- **The general vanishing lemma behind the holomorphic witness bound.**  `z^k·g(z)` has vanishing
+`m`-th moment on `P 𝔻` whenever `deg P ≤ k·m`, for every polynomial `g`.  This is the `l`-term form
+of `integral_image_two_term`, and it is the analytic half of the balanced choice
 `k ≈ l ≈ √n`.  What the full bound `⌈2√n⌉ - 1` still needs is the solvability of the remaining
 low-order conditions — the projective dimension theorem, which Mathlib does not have. -/
 alias integral_image_pow_mul := SemialgMoments.integral_image_pow_mul
@@ -835,26 +835,26 @@ Nullstellensatz; the height of the maximal ideal at the origin comes from the ch
 the maps killing the first `j` variables, with no transport along `finSuccEquiv`. -/
 alias exists_ne_zero_common_zero := SemialgMoments.exists_ne_zero_common_zero
 
-/-- **Survey Proposition 7.3, the existence half**, now unconditional:
+/-- **The holomorphic witness bound, the existence half**, now unconditional:
 `δ(P 𝔻) ≤ ⌈2√n⌉ - 1` for `n = deg P`. -/
 alias delta_image_le_sqrt := SemialgMoments.delta_image_le_sqrt
 
-/-! ## Survey Lemma 10.5: filtered principal parts (`New/FilteredPrincipalParts.lean`)
+/-! ## The filtered principal parts lemma (`New/FilteredPrincipalParts.lean`)
 
-Proved, with no hypothesis left.  The monomial reduction that the survey's proof starts from is
+Proved, with no hypothesis left.  The monomial reduction that the proof starts from is
 a theorem here (`monomialReduction`), because rectilinearisation is proved in the vendored cube
 library (`Rect.complete`). -/
 
-/-- **Survey Lemma 10.5 (filtered principal parts)**, all coefficients at once: for semialgebraic
+/-- **The filtered principal parts lemma**, all coefficients at once: for semialgebraic
 data in `N` variables the continuation of `w ↦ ∫ t^w g` is `Σ_{i ≥ 0} c_i w^{i-N}` at `0+` with
 `c_i ∈ 𝒮_i`.  So `[w^{-j}] ∈ 𝒮_{N-j}` for `1 ≤ j ≤ N`, and there is no pole of order `> N`. -/
 alias filtered_principal_parts := SemialgMoments.filtered_principal_parts
 
-/-- **Survey Lemma 10.5**, limit form: if `w^j A(w) → L` at `0+` for the analytic continuation
-`A`, then `L ∈ 𝒮_{N-j}`, and `L = 0` when `j > N`. -/
+/-- **The filtered principal parts lemma**, limit form: if `w^j A(w) → L` at `0+` for the analytic
+continuation `A`, then `L ∈ 𝒮_{N-j}`, and `L = 0` when `j > N`. -/
 alias filteredPrincipalParts := SemialgMoments.filteredPrincipalParts
 
-/-- Lemma 10.5 with the monomial reduction as an explicit hypothesis. -/
+/-- The filtered principal parts lemma with the monomial reduction as an explicit hypothesis. -/
 alias filteredPrincipalParts_of_monomialReduction :=
   SemialgMoments.filteredPrincipalParts_of_monomialReduction
 
@@ -870,28 +870,29 @@ alias monoUnitFilt := SemialgMoments.monoUnitFilt
 /-- **Hadamard's lemma for analytic semialgebraic (`Gate`) functions on the closed cube.** -/
 alias gate_peel := SemialgMoments.gate_peel
 
-/-- **The earlier encoding `FilteredPrincipalPartsStatement` of Lemma 10.5 is false**: it omits
-"semialgebraic".  Counterexample `r = |x|`, `g = π x⁻¹ 1_{(0,1]}`, coefficient `π ∉ 𝒮_0`. -/
+/-- **The earlier encoding `FilteredPrincipalPartsStatement` of the filtered principal parts lemma
+is false**: it omits "semialgebraic".  Counterexample `r = |x|`, `g = π x⁻¹ 1_{(0,1]}`, coefficient
+`π ∉ 𝒮_0`. -/
 alias not_filteredPrincipalPartsStatement := SemialgMoments.not_filteredPrincipalPartsStatement
 
-/-! ## Survey Claim 8.2: the stadium-lens (`New/LensMoment.lean`)
+/-! ## The lens and oval claim: the stadium-lens (`New/LensMoment.lean`)
 
 The lens half of the claim, as far as it goes without the arc-to-full-circle identity (2) of
-`notes/quadrature/cubic_traces_dec18.md` §3.1.  Everything below is unconditional. -/
+`New/LensMoment.lean`. Everything below is unconditional. -/
 
 /-- **Fubini for the stadium-lens.** -/
 alias setIntegral_lensSet := SemialgMoments.Lens.setIntegral_lensSet
 
 /-- **Green's formula on the stadium-lens, horizontal direction**: for a concrete region between
 two graphs, Fubini and the fundamental theorem of calculus replace the Stokes theorem for
-semialgebraic chains that Proposition `branch` of `notes/shape/structure.tex` begins with. -/
+semialgebraic chains. -/
 alias green_lens := SemialgMoments.Lens.green_lens
 
-/-- **`|L| = 2π/3` for the survey's lens**, the value the survey states, computed here. -/
+/-- **`|L| = 2π/3` for the lens**. -/
 alias survey_lens_area := SemialgMoments.Lens.survey_lens_area
 
 /-- **The first moment of the exceptional cubic `(z+p)²(w-p) - (z+p)` on the stadium-lens** is
-`-(8/3) p² b (1 + 3p²)`, the value asserted in §3.3 of `cubic_traces_dec18.md`. -/
+`-(8/3) p² b (1 + 3p²)`. -/
 alias lens_integral_excCubic := SemialgMoments.Lens.lens_integral_excCubic
 
 /-- **The same moment on the unit disc centred at a real `c`** is `π (c+p)² (c-p)`, so it
@@ -899,20 +900,19 @@ vanishes at both centres `c = ±p` of the lens' circular arcs. -/
 alias disc_integral_excCubic := SemialgMoments.Lens.disc_integral_excCubic
 
 /-- **The lens moment is no multiple of the sum of the two disc moments.**  So equation (2) of
-`cubic_traces_dec18.md` §3.1 fails for the exceptional cubic, which is what §3.3 needs; the
+`New/LensMoment.lean` fails for the exceptional cubic; the
 identity itself (from "`H_L` algebraic") is not formalised. -/
 alias lens_ne_disc_combination := SemialgMoments.Lens.lens_ne_disc_combination
 
-/-- The same for the survey's own lens `θ = π/3`. -/
+/-- The same for the lens `θ = π/3`. -/
 alias survey_lens_ne_disc_combination := SemialgMoments.Lens.survey_lens_ne_disc_combination
 
 /-! ## The factor theorem for binary forms (`New/BinaryFactor.lean`)
 
-`orbit.tex` states the conclusion of its Theorem `disc` as `g_d(1,i) g_d(1,-i) = 0`, and adds
-"equivalently `x + iy` or `x - iy` divides `g_d`".  `New/InvariantCycle.lean` assumes the first,
-weaker, form and proved only the easy direction of the equivalence.  The converse is now a
-theorem, so the two forms are interchangeable and `DiscIsotropicObstruction` yields the
-conclusion exactly as `orbit.tex` states it. -/
+The condition `g_d(1,i) g_d(1,-i) = 0` says that `x + iy` or `x - iy` divides `g_d`.
+`New/InvariantCycle.lean` assumes the first, weaker, form and proved only the easy direction of the
+equivalence.  The converse is now a theorem, so the two forms are interchangeable and
+`DiscIsotropicObstruction` yields the divisibility form. -/
 
 /-- **The factor theorem for binary forms**: a homogeneous `g ∈ ℂ[X₀, X₁]` with `g(1, ε) = 0`
 is divisible by `X₁ - ε X₀`.  Proved by the shear `X₁ ↦ X₁ + ε X₀`. -/
@@ -924,14 +924,14 @@ alias topIso_I_eq_zero_iff := SemialgMoments.BinaryFactor.topIso_I_eq_zero_iff
 /-- `g_d(1, -i) = 0` **iff** `x - iy` divides `g_d`. -/
 alias topIso_negI_eq_zero_iff := SemialgMoments.BinaryFactor.topIso_negI_eq_zero_iff
 
-/-- **`DiscIsotropicObstruction` in the form `orbit.tex` states it**: `x + iy` or `x - iy`
+/-- **`DiscIsotropicObstruction` in divisibility form**: `x + iy` or `x - iy`
 divides the top homogeneous part. -/
 alias dvd_of_discIsotropicObstruction :=
   SemialgMoments.BinaryFactor.dvd_of_discIsotropicObstruction
 
-/-! ## Survey Claim 8.2: the sixfold oval (`New/OvalMoment.lean`, `New/OvalQuartic.lean`)
+/-! ## The lens and oval claim: the sixfold oval (`New/OvalMoment.lean`, `New/OvalQuartic.lean`)
 
-The last step of the oval half of the claim (`three_levels_dec18.md` §2.4), exactly.  Everything
+The last step of the oval half of the claim, exactly.  Everything
 below is unconditional; the reduction to the last quartic is not formalised. -/
 
 /-- **The polar description of the oval** `r² < 1 + d cos 2hθ`. -/
@@ -948,7 +948,7 @@ alias green_ovalH := SemialgMoments.Oval.green_ovalH
 finite sum. -/
 alias integral_ovalH_eq_mu := SemialgMoments.Oval.integral_ovalH_eq_mu
 
-/-- **The survey's sixfold oval has area `π`.** -/
+/-- **The sixfold oval has area `π`.** -/
 alias volume_oval := SemialgMoments.Oval.volume_oval
 
 /-- **The last quartic `(z+b)²((z+b)(z̄+e) - 2)` is not a witness on the sixfold oval**,
@@ -971,11 +971,10 @@ alias lastQ_zero_witness_disc := SemialgMoments.Oval.lastQ_zero_witness_disc
 /-- **The moments of order `6j` of `z + c z̄²` on the sixfold oval are positive.** -/
 alias integral_quadCoord_pow_pos := SemialgMoments.Oval.integral_quadCoord_pow_pos
 
-/-! ## Survey Claim 8.2, oval half: the trace arithmetic of the reduction
+/-! ## The lens and oval claim, oval half: the trace arithmetic of the reduction
 (`New/OvalTrace.lean`)
 
-The algebraic core of §2.1–§2.3 of `three_levels_dec18.md` and §4.2–§4.3 of
-`cubic_traces_dec18.md`, the reduction that produces the last quartic.  The pole-order table is
+The algebraic core of the reduction that produces the last quartic.  The pole-order table is
 taken as a definition (`PoleTotals`); everything derived from it is unconditional, and the trace
 identity (4) is recorded in the `branch_contradiction` style with every analytic input an
 explicit, guarded hypothesis. -/
@@ -988,7 +987,7 @@ alias PoleTotals := SemialgMoments.Oval.PoleTotals
 unless `L, M` are the opposite pure directions `z, w`, where it is `±4h`. -/
 alias poleTotals_cases := SemialgMoments.Oval.poleTotals_cases
 
-/-- **The trace identity (4)** of `three_levels_dec18.md` §2.1, from Green's formula, the
+/-- **The trace identity (4)**, from Green's formula, the
 full-trace residue count and the averaging `T_0 = qT`. -/
 alias trace_identity := SemialgMoments.Oval.trace_identity
 
@@ -998,28 +997,28 @@ alias traceCoef_ne_zero := SemialgMoments.Oval.traceCoef_ne_zero
 /-- The hypotheses of the trace identity are non-vacuous. -/
 alias trace_nonvacuous := SemialgMoments.Oval.trace_nonvacuous
 
-/-- **The cubic count** of `cubic_traces_dec18.md` §4.2: an integer with `|numerator| ≤ 4h` and
+/-- **The cubic count**: an integer with `|numerator| ≤ 4h` and
 denominator `n ≥ 6h` vanishes. -/
 alias cubic_count_eq_zero := SemialgMoments.Oval.cubic_count_eq_zero
 
 /-- … contradicting positive area. -/
 alias cubic_exclusion := SemialgMoments.Oval.cubic_exclusion
 
-/-- **§2.3, case 2**: `|qℓ - ℓ_0| ≤ 1/2` for `n_i = 3ℓ_i + m_i`. -/
+/-- **Case 2**: `|qℓ - ℓ_0| ≤ 1/2` for `n_i = 3ℓ_i + m_i`. -/
 alias abs_defect_three_le_half := SemialgMoments.Oval.abs_defect_three_le_half
 
 /-- … with equality exactly for the opposite pure directions. -/
 alias abs_defect_three_eq_half_iff := SemialgMoments.Oval.abs_defect_three_eq_half_iff
 
-/-- **§2.3, case 3**: condition (5) with `r = 2` forces `L = z`, `M = w` (or the exchange) and
+/-- **Case 3**: condition (5) with `r = 2` forces `L = z`, `M = w` (or the exchange) and
 `ℓ_0 - qℓ = ∓1/2` — the normalisation that produces equation (6). -/
 alias quartic_triple := SemialgMoments.Oval.quartic_triple
 
-/-- **§2.3, case 3, the final normalisation**: `J = -2i`, defect `1/2`, mass `π` give `c = -2`,
+/-- **Case 3, the final normalisation**: `J = -2i`, defect `1/2`, mass `π` give `c = -2`,
 the constant in equation (6). -/
 alias lastQuartic_constant := SemialgMoments.Oval.lastQuartic_constant
 
-/-- **The translation argument of §2.3**: composing the two reflections gives
+/-- **The translation argument**: composing the two reflections gives
 `F(s) - F(s+τ)` rational with `τ = 2b(1-ζ) ≠ 0`. -/
 alias isRatFn_sub_translate := SemialgMoments.Oval.isRatFn_sub_translate
 
@@ -1056,7 +1055,7 @@ alias eventualLinRec_of_rationalAtInfty :=
 /-- A transform whose expansion at infinity has a logarithmic tail is not rational. -/
 alias not_rationalAtInfty_of_log_tail := SemialgMoments.RatRec.not_rationalAtInfty_of_log_tail
 
-/-! ## Survey Claim 8.2, oval half: the logarithmic tail of §2.3 case 2
+/-! ## The lens and oval claim, oval half: the logarithmic tail
 (`New/OvalLogTail.lean`) -/
 
 /-- **The moments of a rational Cauchy transform satisfy a linear recurrence.** -/
@@ -1066,14 +1065,14 @@ alias eventualLinRec_moments_of_rational := SemialgMoments.eventualLinRec_moment
 `C = -(2πi)(ℓ_0 - qℓ)/(J a²)`. -/
 alias logTail_moment_shape := SemialgMoments.Oval.logTail_moment_shape
 
-/-- **§2.3, case 2: `V(a) = 0`**, from the recurrence satisfied by the moments. -/
+/-- **Case 2: `V(a) = 0`**, from the recurrence satisfied by the moments. -/
 alias logTail_contradiction := SemialgMoments.Oval.logTail_contradiction
 
 /-- … with the recurrence supplied by rationality of the transform itself. -/
 alias quartic_double_simple_log := SemialgMoments.Oval.quartic_double_simple_log
 
 
-/-! ## December 21: the quadrature manuscript's balls and stadium theorems, and the variation
+/-! ## Balls and stadiums, and the variation
 inclusion `𝒱_n ⊆ 2πi·ℐ_{n-1}` for `n = 1` and (partly) `n = 2`
 
 All unconditional unless the name says `_of_…`, in which case the hypothesis is the argument. -/
@@ -1083,17 +1082,17 @@ noncomputable section
 
 namespace SemialgMoments.MainNew
 
-/-- **Balls** (quadrature manuscript, Theorem `thm:mz`): on the unit ball of `ℝ^k`, `k ≥ 2`,
+/-- **Balls**: on the unit ball of `ℝ^k`, `k ≥ 2`,
 `f = (u-1)((u-1)v+ρ-1)` has `∫ f^m = 0` and `∫ u f^m ≠ 0` for every `m ≥ 1`. -/
 alias balls := SemialgMoments.BallWitness.balls
 alias balls_euclidean := SemialgMoments.BallWitness.balls_euclidean
 /-- The disc case as a counterexample to Zhao's conjecture on the disc. -/
 alias zhao_counterexample_disc := SemialgMoments.BallWitness.zhao_counterexample_disc
 
-/-- **The stadium** (quadrature manuscript, Theorem `thm:stadium`): area `π`, moments in
+/-- **The stadium**: area `π`, moments in
 `πℚ[π²]`, transcendental moment series for every nonconstant `f`, and `δ(S_r) = ∞`. -/
 alias stadium_theorem := SemialgMoments.Stadium.stadium_theorem
-/-- The survey's `StadiumStatement` (`New/Transform.lean`) is proved. -/
+/-- The `StadiumStatement` (`New/Transform.lean`) is proved. -/
 alias stadiumStatement_proved := SemialgMoments.Stadium.stadiumStatement
 
 /-- **`𝒱_1 ⊆ 2πi·ℐ_0`**, the full hypothesis `VarInclusion 1`. -/
@@ -1107,8 +1106,8 @@ alias expHyp_zero := SemialgMoments.ArithVar.expHyp_zero
 alias thmC_iff_one := SemialgMoments.ArithVar.thmC_iff_one
 alias min_dim_iff_one := SemialgMoments.ArithVar.min_dim_iff_one
 
-/-- **Transport for curves** (paper §5, fibre dimension one): periods over continuous families
-of paths on a ℚ̄-family of plane curves lie in `ℐ_1`. No Hardt triviality is used. -/
+/-- **Transport for curves** (Section 9 of the paper, fibre dimension one): periods over continuous
+families of paths on a ℚ̄-family of plane curves lie in `ℐ_1`. No Hardt triviality is used. -/
 alias inI_per := SemialgMoments.ArithVar.Two.inI_per
 /-- **`VarInclusion 2` from the arc–period decomposition** (the remaining hypothesis
 `ArcPerDecomp2`: Lemma lift + coarea/Green in two variables). -/
@@ -1125,9 +1124,9 @@ alias arcPerDecomp2_instance := SemialgMoments.ArithVar.Leray.arcPerDecomp2_inst
 
 /-- **`𝒱_n ⊆ 2πi·ℐ_{n-1}` for all `n`** from five classical inputs (Lemma lift, local triviality of
 `U : (Y,D) → ℂ`, chain-level Leray tube exactness, local system of fibre periods, transport on
-clean rays for fibre dimension `≥ 1`); see the README section "`VarInclusion n` for all `n`". -/
+clean rays for fibre dimension `≥ 1`). -/
 alias varInclusion_all_current := SemialgMoments.ArithVar.VarN.varInclusion_all_current
-/-- Transport (`§5`) for presentations of dimension `1`, unconditionally. -/
+/-- Transport (Section 9 of the paper) for presentations of dimension `1`, unconditionally. -/
 alias transportHyp_one := SemialgMoments.ArithVar.VarN.transportHyp_one
 /-- The analytic half of the Leray step: chain-level tube exactness implies `LerayHyp`. -/
 alias lerayHyp_of_tubeHyp := SemialgMoments.ArithVar.VarN.lerayHyp_of_tubeHyp
@@ -1150,7 +1149,7 @@ the tube decomposition at one regular fibre (`TubeHypAt`), the plane-model repre
 (fibre dimension 1) and transport on clean rays (fibre dimension `≥ 2`). -/
 alias varInclusion_all_current''' := SemialgMoments.ArithVar.VarN.varInclusion_all_current'''
 
-/-! ## Theorem `shifts` of `variation.tex` (`Shifts/`)
+/-! ## Theorem `shifts`  of the paper (`Shifts/`)
 
 For `Y ∈ 𝔐 ∖ K`, the dilations `Y(at)` (`a` in a torsion free subgroup of `ℂˣ`) and the
 substitutions `Y(t/(1+bt))` (`b ∈ ℂ`) are algebraically independent over the algebraic closure of
@@ -1166,7 +1165,7 @@ alias shifts_one_frac := SemialgMoments.Shifts.shifts_one_frac
 /-- Theorem `shifts`(2) in `Frac ℂ[[t]]`. -/
 alias shifts_two_frac := SemialgMoments.Shifts.shifts_two_frac
 
-/-! ## Lemma `growth`(1) of `variation.tex` in general (`Families/G1*.lean`)
+/-! ## Lemma `growth`(1)  of the paper in general (`Families/G1*.lean`)
 
 Every presentation `P(r) = ∫ K(r,x) dx` agrees near `0+` with a Nilsson function; no continuity
 hypothesis. The germ is continuous at every small `r` outside a finite set

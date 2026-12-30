@@ -6,7 +6,7 @@ public import SemialgMoments.New.FiltVarUnique
 /-!
 # Arithmetic variation: definitions
 
-Definitions for the formalisation of `paper/arithmetic_variation.tex`.
+Definitions for the formalisation of the paper.
 
 * `ParamRep q K P`, `InI q P`: the class `ℐ_q` of germs on `0 < r ≪ 1` of parameter integrals
   `P(r) = ∫_{ℝ^q} K(r, x) dx`, `K` jointly semialgebraic over the real algebraic numbers, every

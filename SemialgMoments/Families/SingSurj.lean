@@ -12,7 +12,7 @@ smooth concrete relative cycle, modulo degenerate chains (**`surj_class`**).
 The proof: subdivide (`Sd^[k]`), so that the cubes in `D` are small; pinch (`pinchV`), which makes
 them face-adapted (`inFace_pinch`); then smooth by Bernstein polynomials and retract onto `S`
 (`homStep_succ` twice). Degenerate cubes are carried along. Compare Appendix A.1 of the
-manuscript, where local cones play the role of the pinch.
+paper, where local cones play the role of the pinch.
 -/
 
 @[expose] public section

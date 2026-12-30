@@ -5,9 +5,9 @@ public import SemialgMoments.New.RationalRecurrence
 public import SemialgMoments.Cauchy
 
 /-!
-# The logarithmic tail of §2.3, case 2
+# The logarithmic tail in the case of a double and a simple root
 
-`New/OvalTrace.lean` formalises §2.1–§2.3 of `notes/quadrature/three_levels_dec18.md` except
+`New/OvalTrace.lean` formalises the trace arithmetic for the oval, except
 for one step of case 2 (a double root and a simple root of `A`), which it declined as separate
 work:
 
@@ -34,7 +34,7 @@ rational germ satisfy a linear recurrence, and `λ^k/k` satisfies none — and t
 
 ### The residue shape of case 2 (faithfulness of `hrho`)
 
-The note's `ρ_k = V(a)^k/a²` for `k ≥ 2` is the sum of two residues of `V(u)^k/A(u)` at the
+The value `ρ_k = V(a)^k/a²` for `k ≥ 2` is the sum of two residues of `V(u)^k/A(u)` at the
 roots of `A = L²(L-a)`.  Two polynomial identities say it is the right value:
 
 * `derivative_cubic_eval` — `A'(a) = a²`, so the simple pole at `a` contributes `V(a)^k/a²`.
@@ -46,9 +46,9 @@ roots of `A = L²(L-a)`.  Two polynomial identities say it is the right value:
 * `logTail_moment_shape` — **the trace identity (4) with `ρ_k = λ^k/a²` gives
   `M_k = C λ^k / k` for `k ≥ 2`**, with `C = -(2πi)(ℓ_0 - qℓ)/(J a²)`, which is nonzero as soon
   as `ℓ_0 ≠ qℓ` (i.e. as soon as the mass is nonzero, by `traceCoef_ne_zero`).  This is the
-  "coefficients proportional to `V(a)^k/k`" of the note.
+  coefficients proportional to `V(a)^k/k`.
 * `logTail_contradiction` — a logarithmic tail is incompatible with a linear recurrence, so
-  `λ = 0`: the note's `V(a) = 0`.
+  `λ = 0`, that is `V(a) = 0`.
 * `quartic_double_simple_log` — the same with the recurrence supplied by rationality of the
   transform, so the only analytic input is `RationalAtInfty (Phi μ f g)` itself.
 
@@ -68,7 +68,7 @@ normalisation under which `lastQuartic_constant` operates.
 ## What is still not proved
 
 The geometry feeding `GreenHyp`/`FullHyp`/`AvgHyp` (unchanged), and the identification of the
-abstract `ρ` with the residue sum of the note: `derivative_cubic_eval` and
+abstract `ρ` with the residue sum: `derivative_cubic_eval` and
 `sq_dvd_pow_of_eval_zero` check the two ingredients of that computation, but no residue
 calculus is formalised here.
 -/
@@ -161,7 +161,7 @@ namespace Oval
 
 /-! ## B. The residue shape of case 2
 
-`A = L²(L - a)` with `a ≠ 0`, and `V(0) = 0`.  The note's `ρ_k = V(a)^k/a²` for `k ≥ 2` is the
+`A = L²(L - a)` with `a ≠ 0`, and `V(0) = 0`.  The value `ρ_k = V(a)^k/a²` for `k ≥ 2` is the
 sum of the residues of `V(u)^k/A(u)` over the distinct roots of `A`.  Two polynomial identities
 check the two contributions. -/
 
@@ -199,8 +199,7 @@ theorem logTailConst_ne_zero {J a : ℂ} {tc : ℚ} (hJ : J ≠ 0) (ha : a ≠ 0
 
 /-- **The trace identity (4) with the case-2 residues gives a logarithmic tail.**  With
 `ρ_k = λ^k/a²` for `k ≥ 2`, equation (4) reads `M_k = C λ^k / k` with
-`C = -(2πi)(ℓ_0 - qℓ)/(J a²)`.  These are the note's "coefficients proportional to
-`V(a)^k/k`". -/
+`C = -(2πi)(ℓ_0 - qℓ)/(J a²)`.  These are coefficients proportional to `V(a)^k/k`. -/
 theorem logTail_moment_shape {J : ℂ} {l0 linf : ℤ} {q : ℚ} {rho mom tr0 trFull : ℕ → ℂ}
     {a lam : ℂ} (green : GreenHyp J l0 rho mom tr0) (full : FullHyp l0 linf rho trFull)
     (avg : AvgHyp q tr0 trFull) (hJ : J ≠ 0) (ha : a ≠ 0)
@@ -231,7 +230,7 @@ theorem logTail_moment_vanish {J : ℂ} {l0 linf : ℤ} {q : ℚ} {rho mom tr0 t
     (fun j hj => by rw [hrho j hj, zero_pow (by omega : j ≠ 0), one_pow, zero_div]) k hk
   rw [h, zero_pow (by omega : k ≠ 0), mul_zero, zero_div]
 
-/-- **§2.3, case 2: `V(a) = 0`.**  A double root and a simple root of `A`, with `V(0) = 0` and
+/-- **Case 2: `V(a) = 0`.**  A double root and a simple root of `A`, with `V(0) = 0` and
 `ρ_k = V(a)^k/a²` for `k ≥ 2`, make the moment sequence a logarithmic tail `C V(a)^k/k` with
 `C ≠ 0` (because the mass is nonzero, so `ℓ_0 ≠ qℓ`).  A sequence with a logarithmic tail
 satisfies no linear recurrence, so if the moments do satisfy one — which they must when the

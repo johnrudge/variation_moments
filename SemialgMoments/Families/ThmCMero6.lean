@@ -15,7 +15,7 @@ negative rationals with bounded denominators. At every `w₀`,
 `F(w) = Σ_h A_h (w - w₀)^{-h} + G(w)` near `w₀` with `G` analytic at `w₀`, and the coefficient
 `A_h` of `(w - w₀)^{-h}` lies in `𝒮_{n-h}` and vanishes for `h > n`.
 
-The proof is the manuscript's. Near `0` the measure has a density `P ∈ ℐ_{n-1}`, continuous on
+The proof is the paper's. Near `0` the measure has a density `P ∈ ℐ_{n-1}`, continuous on
 `(0, ε)` (`densHypC_all`). `P` has a convergent expansion (Lemma growth (1), `expHypC_of_coreG`)
 whose coefficients satisfy Proposition `moving` (`prop_moving`). The truncated Mellin transform
 continues by `mellin_mero`, and the rest is entire (`differentiable_tail`).

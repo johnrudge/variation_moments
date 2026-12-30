@@ -9,8 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 /-!
 # The even Fourier ovals: polar Fubini, Green's formula, area, and all mixed moments
 
-The survey's sixfold oval is `O_d = {r² < 1 + d cos 6θ}` (`SemialgMoments.oval`); the notes
-(`notes/quadrature/three_levels_dec18.md`, §2) treat the family
+The sixfold oval is `O_d = {r² < 1 + d cos 6θ}` (`SemialgMoments.oval`); it belongs
+to the family
 `Ω_{2h} = {r² < 1 + d cos 2hθ}`, here `ovalH h d`, with `oval d = ovalH 3 d` definitionally
 (`oval_eq_ovalH`).
 
@@ -29,12 +29,10 @@ everything.
   calculus on each ray.  `green_ovalH_one` cross-checks it against the area.
 * `integral_ovalH_eq_mu` — **every mixed moment exactly**:
   `∫_Ω z^i z̄^j dA = π · mu h d i j`, where `mu` is the explicit finite sum
-  `(1/N) [u^{j-i}] (1 + (d/2)(u^{2h} + u^{-2h}))^N`, `N = 1 + (i+j)/2` — the formula quoted at
-  the end of §2.4 of the note ("radial integration followed by Laurent coefficient
-  extraction"), here derived rather than assumed.  `mu_eq_zero`: the moment vanishes unless
+  `(1/N) [u^{j-i}] (1 + (d/2)(u^{2h} + u^{-2h}))^N`, `N = 1 + (i+j)/2` — by radial
+  integration followed by Laurent coefficient extraction.  `mu_eq_zero`: the moment vanishes unless
   `2h ∣ i - j`.
-* `volume_ovalH`, `volume_oval` — **the area is `π`** for every `h ≥ 1`, `|d| ≤ 1`, as the note
-  and the survey state.
+* `volume_ovalH`, `volume_oval` — **the area is `π`** for every `h ≥ 1`, `|d| ≤ 1`.
 
 The hypothesis `|d| ≤ 1` is what makes `1 + d cos 2hθ ≥ 0`, so that `ρ^{2N} = (1 + d cos)^N`;
 for `|d| > 1` the region is a union of petals and the formulas change.
@@ -49,13 +47,12 @@ open MeasureTheory Set Complex
 
 /-! ### The ovals and their polar description -/
 
-/-- The even Fourier oval `Ω_{2h} = {r² < 1 + d cos(2hθ)}` of `three_levels_dec18.md`, §2,
-origin included, written polynomially as in `SemialgMoments.oval`:
-`r^{2h+2} < r^{2h} + d · Re z^{2h}` away from the origin. -/
+/-- The even Fourier oval `Ω_{2h} = {r² < 1 + d cos(2hθ)}`, origin included, written polynomially
+as in `SemialgMoments.oval`: `r^{2h+2} < r^{2h} + d · Re z^{2h}` away from the origin. -/
 def ovalH (h : ℕ) (d : ℝ) : Set ℂ :=
   {z : ℂ | z = 0 ∨ ‖z‖ ^ (2 * h + 2) < ‖z‖ ^ (2 * h) + d * (z ^ (2 * h)).re}
 
-/-- The survey's sixfold oval is the case `h = 3`. -/
+/-- The sixfold oval is the case `h = 3`. -/
 theorem oval_eq_ovalH (d : ℝ) : SemialgMoments.oval d = ovalH 3 d := rfl
 
 /-- The squared polar radius `ρ(θ)² = 1 + d cos(2hθ)` of the boundary. -/
@@ -78,7 +75,7 @@ theorem conj_pol (r θ : ℝ) : (starRingEnd ℂ) (pol r θ) = r * Complex.exp (
   simp [Complex.conj_I]
 
 /-- **The polar description of the oval**: for `r > 0` the point `r e^{iθ}` lies in `Ω_{2h}`
-exactly when `r² < 1 + d cos(2hθ)`.  This checks the polynomial definition against the survey's
+exactly when `r² < 1 + d cos(2hθ)`.  This checks the polynomial definition against
 `{r² < 1 + d cos 6θ}`. -/
 theorem pol_mem_ovalH {h : ℕ} {d r : ℝ} (hr : 0 < r) (θ : ℝ) :
     pol r θ ∈ ovalH h d ↔ r ^ 2 < rhoSq h d θ := by
@@ -334,8 +331,7 @@ theorem monomial_pol (i j : ℕ) (r θ : ℝ) :
 
 /-- **The mixed moments of the oval**, exactly: for `i + j + 2 = 2N`,
 `∫_{Ω_{2h}} z^i z̄^j dA = (π/N) · [u^{j-i}] (1 + (d/2)(u^{2h} + u^{-2h}))^N`.
-This is the formula quoted at the end of `three_levels_dec18.md`, §2.4, "radial integration
-followed by Laurent coefficient extraction". -/
+The proof is radial integration followed by Laurent coefficient extraction. -/
 theorem integral_ovalH_monomial {h : ℕ} {d : ℝ} (hd : |d| ≤ 1) {i j N : ℕ}
     (hN : i + j + 2 = 2 * N) :
     ∫ z in ovalH h d, z ^ i * (starRingEnd ℂ) z ^ j
@@ -447,8 +443,8 @@ theorem fourierCoef_zero_eq {h : ℕ} (hh : 1 ≤ h) (N : ℕ) (d : ℝ) :
 theorem mu_diag_eq {h : ℕ} (hh : 1 ≤ h) (d : ℝ) (i : ℕ) : mu h d i i = mu 1 d i i := by
   simp only [mu, sub_self, fourierCoef_zero_eq hh]
 
-/-- **The area of every oval `Ω_{2h}`, `h ≥ 1`, `|d| ≤ 1`, is `π`** (as stated in
-`three_levels_dec18.md`, §2).  Computed here from the polar Fubini formula. -/
+/-- **The area of every oval `Ω_{2h}`, `h ≥ 1`, `|d| ≤ 1`, is `π`**. Computed here from the polar
+Fubini formula. -/
 theorem integral_ovalH_one {h : ℕ} (hh : 1 ≤ h) {d : ℝ} (hd : |d| ≤ 1) :
     ∫ _z in ovalH h d, (1 : ℂ) = Real.pi := by
   have := integral_ovalH_eq_mu h hd 0 0
@@ -468,7 +464,7 @@ theorem volume_ovalH {h : ℕ} (hh : 1 ≤ h) {d : ℝ} (hd : |d| ≤ 1) :
     simpa using this
   rw [← h2, Measure.real, ENNReal.ofReal_toReal hfin]
 
-/-- **The survey's sixfold oval has area `π`.** -/
+/-- **The sixfold oval has area `π`.** -/
 theorem volume_oval {d : ℝ} (hd : |d| ≤ 1) :
     volume (SemialgMoments.oval d) = ENNReal.ofReal Real.pi :=
   volume_ovalH (h := 3) (by norm_num) hd

@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.AlgGen6
 
 /-!
-# Theorem 1 (1) of the bridge note, for a rational germ
+# Moments modulo `π𝒫` for a rational germ
 
 `theorem_rational_moments`: for a semialgebraic pair whose germ at `∞` is a rational function, the
 set of atoms is finite and `M_m - Σ_a a^m μ({f = a}) ∈ π𝒫` for every `m`.  No hypothesis on the
@@ -23,7 +23,7 @@ noncomputable section
 
 namespace SemialgMoments
 
-/-- **Theorem 1 (1) of `bridge2_arnold_vassiliev.md` for a meromorphic germ.**  If the Cauchy
+/-- **Moments modulo `π𝒫` for a meromorphic germ.**  If the Cauchy
 transform of a semialgebraic pair agrees near `∞` with a function `r` which is holomorphic off a
 finite set `Z` of algebraic numbers and meromorphic at each point of `Z`, then the pair has finitely
 many atoms and `M_m - Σ_a a^m μ({f = a}) ∈ π𝒫` for every `m`.  There is no hypothesis on the
@@ -66,7 +66,7 @@ theorem theorem_mero_moments (P : SemialgPair) {r : ℂ → ℂ} {Z : Finset ℂ
     Finset.sum_congr rfl fun a _ => by rw [hmass a]
   rwa [h2] at h1
 
-/-- **Theorem 1 (1) of `bridge2_arnold_vassiliev.md` for a rational germ.**  If the generating
+/-- **Moments modulo `π𝒫` for a rational germ.**  If the generating
 function `Σ_m M_m s^{-m-1}` of a semialgebraic pair is a rational function near `∞`, then the pair
 has finitely many atoms and `M_m - Σ_a a^m μ({f = a}) ∈ π𝒫` for every `m`.  There is no hypothesis
 on the moments. -/

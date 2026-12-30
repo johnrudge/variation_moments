@@ -3,13 +3,13 @@ module
 public import SemialgMoments.New.Witness
 
 /-!
-# What agreement through a fixed degree does and does not decide (survey, Claim 7.7)
+# What agreement through a fixed degree does and does not decide (the matching claim)
 
-Claim 7.7 produces, for each `N`, two strictly convex analytic domains of area `π` that agree on
-every `∫ xⁱyʲ dA` with `i + j ≤ N`, one with `δ_alg = ∞` and the other carrying a witness `zᵏ`
-for some `k > N`.  The construction deforms boundaries and is not formalised.
+The matching claim produces, for each `N`, two strictly convex analytic domains of area `π` that
+agree on every `∫ xⁱyʲ dA` with `i + j ≤ N`, one with `δ_alg = ∞` and the other carrying a witness
+`zᵏ` for some `k > N`.  The construction deforms boundaries and is not formalised.
 
-What *is* proved here is the survey's accompanying remark, which is what makes the claim sharp:
+What *is* proved here is the accompanying remark, which is what makes the claim sharp:
 agreement through total degree `N` **does** determine `∫ fᵐ` for every polynomial `f` of degree
 `d` with `dm ≤ N` — so the two domains of the claim agree on the first `⌊N/d⌋` moments of every
 degree-`d` observable, and yet this still fails to decide whether a witness exists.
@@ -55,7 +55,7 @@ theorem integral_agree_of_mixed_agree {Ω₁ Ω₂ : Set ℂ} {N : ℕ}
   rw [MeasureTheory.integral_const_mul, MeasureTheory.integral_const_mul,
     h (s 0) (s 1) (hdegs s hs)]
 
-/-- **The survey's sharpness remark for Claim 7.7.**  Agreement through total degree `N`
+/-- **The sharpness remark for the matching claim.**  Agreement through total degree `N`
 determines the first `⌊N/d⌋` moments of every observable of degree `d`: if `deg f ≤ d` and
 `d * m ≤ N`, the two domains give the same `∫ fᵐ`.  The claim's force is that this is still not
 enough to decide whether a witness exists. -/

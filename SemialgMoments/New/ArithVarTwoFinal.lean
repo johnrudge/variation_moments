@@ -150,7 +150,7 @@ theorem inTwoPiI_two_of_periods {Δ : ℝ → ℂ} {P N D : KZ.Qbar[X][X][X]} {B
   · exact InI.sum Finset.univ fun j _ => (inI_per hr₂ hfam (hc j)).zsmul (n j)
   · filter_upwards [Ioc_mem_nhdsGT hr₂] with r hr using hΔ r hr
 
-/-- **`VarInclusion 2`, conditional on the hypothesis `Leray2`** (paper §4 for `p ≤ 2`). -/
+/-- **`VarInclusion 2`, conditional on the hypothesis `Leray2`** (paper Section 8 for `p ≤ 2`). -/
 theorem varInclusion_two_of_leray2 (hL : Leray2) : VarInclusion 2 := by
   intro Δ hΔ
   obtain ⟨P, N, D, B, m, n, c, E₀, E₁, r₂, hr₂, hfam, hc, hΔe⟩ := hL Δ hΔ

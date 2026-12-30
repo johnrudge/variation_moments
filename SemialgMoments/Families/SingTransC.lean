@@ -10,9 +10,9 @@ public import SemialgMoments.Families.FormSusp2
   `(Y ∖ F_s, D ∖ F_s)`, zero on the faces, over a class `η ∈ H_q(Y ∖ F_s, D ∖ F_s; ℤ)` of singular
   homology;
 * `IsTransportCS`: near each parameter the classes `η_r` are represented by one compact continuous
-  relative cycle (as in the proof of Lemma `pairing` of the manuscript);
+  relative cycle (as in the proof of Lemma `pairing` of the paper);
 * `mapCS`: the class of the suspension datum attached to a class of the complement pair;
-* **`transportlemma_comp_sing`** (variation.tex, Lemma `transportlemma`, complement pair).
+* **`transportlemma_comp_sing`** (the paper, Lemma `transportlemma`, complement pair).
 -/
 
 @[expose] public section

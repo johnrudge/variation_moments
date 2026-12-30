@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 /-!
 # Rationality passes through a congruence modulo `π𝒫`
 
-This is the arithmetic engine behind survey Claim 11.4 (branch space), isolated from all
+This is the arithmetic engine behind the branch space claim, isolated from all
 geometry.
 
 * `eventualLinRec_of_congr` — **the Hankel congruence lemma.**  Let `y` be a sequence of algebraic

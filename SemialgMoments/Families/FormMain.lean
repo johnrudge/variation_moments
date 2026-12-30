@@ -10,7 +10,7 @@ triangulation of the fibre at one base point (`TriAt`), a transported family of 
 `κ_r ∈ H_q(F_{sr r}, F_{sr r} ∩ D)` and forms `ρ_r` on the fibre pairs whose coefficients in `z`
 are semialgebraic over `kp`, the function `r ↦ ∫_{κ_r} ρ_r` belongs to `ℐ_q` (over `kp`).
 
-Proof, as in the manuscript: represent `κ_{rs}` by one continuous semialgebraic face-adapted
+Proof, as in the paper: represent `κ_{rs}` by one continuous semialgebraic face-adapted
 cycle `Z` (triangulation); its Hardt images represent `κ_r` for all `r` (`homCS_along_ray`); the
 integral of `ρ_r` over `κ_r` is the integral over the Hardt image (`pairingFS`); this is
 `Σ_c n_c ∫_{[0,1]^q} K_c(r, x) dx` with `K_c` semialgebraic (`sa_Kz`, `fDens_eq_Kz`).

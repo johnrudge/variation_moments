@@ -6,9 +6,9 @@ public import SemialgMoments.New.PathFamily
 public import SemialgMoments.New.DiscMoments
 
 /-!
-# The invariant-cycle input behind survey Claim 7.1, and what it gives
+# The invariant-cycle input behind the orbit claim, and what it gives
 
-Survey Claim 7.1 (`cl:orbit`) asserts that for a real polynomial automorphism `T` of the plane
+The orbit claim asserts that for a real polynomial automorphism `T` of the plane
 of degree `N`,
 
   `δ_alg(T𝔻) = 1`,  `δ_rat(T𝔻) = δ_ev(T𝔻) = δ_simp(T𝔻) = δ(T𝔻) = N`,
@@ -17,7 +17,7 @@ the least-degree witnesses being exactly the nonzero multiples of `z ∘ T⁻¹`
 The **upper bound** is unconditional and is proved in `New/OrbitBound.lean`
 (`delta_image_le_of_const_jacobian`).  The lower bound is the hard half.
 
-## The shape of the argument in `notes/shape/orbit.tex`
+## The shape of the argument
 
 1. **Theorem `disc`.**  If `g` has degree `d ≥ 1`, `∫_𝔻 h dA ≠ 0`, and `H(s) = ∫_𝔻 h/(s-g) dA`
    is rational, then `g_d(1,i) g_d(1,-i) = 0`.
@@ -26,8 +26,8 @@ The **upper bound** is unconditional and is proved in `New/OrbitBound.lean`
 3. **First two moments.**  At equality `g` is affine, and `az + b z̄ + c` is a witness on `𝔻`
    only when `c = 0` and `ab = 0`.
 
-Step 1 is where the Deligne global invariant cycle theorem enters (via Proposition `residue` of
-`orbit.tex`); steps 2 and 3 do not use it.
+Step 1 is where the Deligne global invariant cycle theorem enters (via a residue obstruction for
+integrals on level curves); steps 2 and 3 do not use it.
 
 ## What is in this file
 
@@ -44,12 +44,12 @@ Step 1 is where the Deligne global invariant cycle theorem enters (via Propositi
 * `shear_isoNondeg` — **step 2 for shears, proved outright**: for `T(x,y) = (x, y + a x^N)` with
   `a ≠ 0` and `N ≥ 2`, every `f` of degree `< N` has `f ∘ T` isotropically nondegenerate.
 * `affine_witness_disc` — **step 3, proved outright**: the degree-one witnesses on `𝔻` are
-  exactly the nonzero multiples of `z` and of `z̄`.  This is the clause of Claim 7.1 that
+  exactly the nonzero multiples of `z` and of `z̄`.  This is the clause of the orbit claim that
   `OrbitClaim` in `New/Transform.lean` omits.
-* `delta_shear_image` — Claim 7.1 for the survey's own headline family, conditional on
+* `delta_shear_image` — the orbit claim for the headline family, conditional on
   `DiscIsotropicObstruction` and nothing else.
 
-The averaging mechanism that `orbit.tex` uses to *prove* step 1 from Deligne's theorem is proved
+The averaging mechanism used to *prove* step 1 from Deligne's theorem is proved
 unconditionally in `New/MonodromyAveraging.lean`; only the Hodge-theoretic input ("the compact
 part has no trivial constituent") is missing, and that is what the hypothesis here stands in for.
 -/
@@ -107,7 +107,7 @@ def discMass (h : MvPolynomial (Fin 2) ℂ) : ℂ := ∫ z in ball (0 : ℂ) 1, 
 
 /-! ## The hypothesis
 
-This is Theorem `disc` of `notes/shape/orbit.tex`, verbatim, as a `Prop`-valued definition.
+This is Theorem `disc` of the file header, as a `Prop`-valued definition.
 Clause by clause:
 
 * `0 < g.totalDegree` is "`g ∈ ℂ[x,y]` of degree `d ≥ 1`";
@@ -179,11 +179,9 @@ theorem cauchy_disc_C (c s : ℂ) :
 
 /-! ## Faithfulness: both hypotheses are load-bearing
 
-Twelve `Prop`-valued statements of survey claims in this repository were written quickly and
-eight turned out to be false, each by keeping the conclusion and dropping a hypothesis.  The two
-theorems below are the corresponding audit for `DiscIsotropicObstruction`: each exhibits data
+The two theorems below check the hypotheses of `DiscIsotropicObstruction`: each exhibits data
 satisfying all clauses but one, and violating the conclusion.  So neither clause can be
-dropped, and the statement is not accidentally stronger than `orbit.tex`'s. -/
+dropped. -/
 
 @[simp] theorem topIso_X0 (ε : ℂ) : topIso ε (MvPolynomial.X 0 : MvPolynomial (Fin 2) ℂ) = 1 := by
   rw [topIso_of_isHomogeneous (isHomogeneous_X ℂ (0 : Fin 2)) (X_ne_zero 0)]
@@ -324,10 +322,10 @@ theorem topIso_ne_zero_of_coeff {ε : ℂ} {g : MvPolynomial (Fin 2) ℂ} {D : �
   have heq : g.totalDegree = D := le_antisymm hD hge
   exact ⟨heq, by rw [topIso_eq_coeff_isoLine, heq]; exact h⟩
 
-/-! ## Step 2 of `orbit.tex` for shears
+/-! ## Step 2 for shears
 
-`orbit.tex`, Lemma `degree`, says that if `g = f ∘ T` and `g_d` vanishes at one of `I_±` then
-`deg f ≥ N`.  For the shear `T(x,y) = (x, y + a x^N)` — the survey's own headline example, "the
+Lemma `degree` of the file header says that if `g = f ∘ T` and `g_d` vanishes at one of `I_±` then
+`deg f ≥ N`.  For the shear `T(x,y) = (x, y + a x^N)` — the headline example, "the
 shear by `a x^20`" — this is proved here outright, in the contrapositive and sharper form: if
 `deg f < N` then the top form of `f ∘ T` is a nonzero multiple of `x^D`, so it vanishes at
 *neither* circular direction.
@@ -489,11 +487,11 @@ theorem wdeg_unique {N : ℕ} {f : MvPolynomial (Fin 2) ℂ} (hdeg : f.totalDegr
   · exact hval.1
   · exact hval.2
 
-/-- **Step 2 of `orbit.tex` for shears, proved.**  For the shear `T(x,y) = (x, y + a x^N)` with
+/-- **Step 2 for shears, proved.**  For the shear `T(x,y) = (x, y + a x^N)` with
 `a ≠ 0` and `N ≥ 2`, every nonzero `f` of total degree `< N` has `f ∘ T` isotropically
 nondegenerate: the top form of `f ∘ T` vanishes at *neither* circular direction.
 
-Contrapositively, this is `orbit.tex`'s Lemma `degree` for shears: if the top form of `f ∘ T`
+Contrapositively, this is Lemma `degree` for shears: if the top form of `f ∘ T`
 does vanish at `I_+` or `I_-`, then `deg f ≥ N`. -/
 theorem shear_isoNondeg {a : ℂ} {N : ℕ} (ha : a ≠ 0) (hN : 2 ≤ N)
     {f : MvPolynomial (Fin 2) ℂ} (hf0 : f ≠ 0) (hdeg : f.totalDegree < N) :
@@ -533,11 +531,11 @@ theorem shear_isoNondeg {a : ℂ} {N : ℕ} (ha : a ≠ 0) (hN : 2 ≤ N)
   have h2 := topIso_ne_zero_of_coeff (ε := -Complex.I) htd (by rw [hcoeff]; exact hc0)
   exact ⟨h1.1, h1.2, h2.2⟩
 
-/-! ## Step 3 of `orbit.tex`: the degree-one witnesses on the disc
+/-! ## Step 3: the degree-one witnesses on the disc
 
 > "On the disc the first two moments of `az + b z̄ + c` force `c = 0` and `ab = 0`."
 
-This is the clause of Claim 7.1 — "the least-degree witnesses are exactly nonzero multiples of
+This is the clause of the orbit claim — "the least-degree witnesses are exactly nonzero multiples of
 `z ∘ T⁻¹` or `z̄ ∘ T⁻¹`" — that `OrbitClaim` in `New/Transform.lean` omits.  It uses no
 invariant-cycle input at all, and is proved here outright. -/
 
@@ -594,7 +592,7 @@ theorem pi_div_cast_ne_zero (n : ℕ) : ((Real.pi / (n + 1) : ℝ) : ℂ) ≠ 0 
   have : (0 : ℝ) < Real.pi / (n + 1) := by positivity
   exact ne_of_gt this
 
-/-- **Step 3 of `orbit.tex`, proved.**  On the unit disc, a witness `α z + β z̄ + γ` has
+/-- **Step 3, proved.**  On the unit disc, a witness `α z + β z̄ + γ` has
 `γ = 0` and `α β = 0`: the first moment kills the constant, the second kills one of the two
 coefficients. -/
 theorem affine_witness_disc {α β γ : ℂ}
@@ -672,14 +670,13 @@ theorem affine_witness_disc_classified {α β γ : ℂ}
 
 /-! ## What `topIso ε g = 0` means
 
-`orbit.tex` states the conclusion of Theorem `disc` as `g_d(1,i) g_d(1,-i) = 0`, and adds
-"equivalently `x + iy` or `x - iy` divides `g_d`".  The hypothesis above is stated in the first,
+The conclusion of Theorem `disc` is `g_d(1,i) g_d(1,-i) = 0`; equivalently `x + iy` or `x - iy`
+divides `g_d`.  The hypothesis above is stated in the first,
 *weaker-looking*, form.  That is deliberate: a hypothesis should be assumed in the weakest form
 that suffices, and the easy direction below shows the divisibility form implies it.  (The
 converse — the homogeneous factor theorem for binary forms — is proved in
 `New/BinaryFactor.lean`: `dvd_of_eval_eq_zero`, with `topIso_I_eq_zero_iff` and
-`dvd_of_discIsotropicObstruction` turning the hypothesis' conclusion into the divisibility form
-`orbit.tex` states.) -/
+`dvd_of_discIsotropicObstruction` turning the hypothesis' conclusion into the divisibility form.) -/
 
 /-- The restriction of a homogeneous polynomial to the isotropic line is a monomial, with
 coefficient the value at `(1, ε)`.  So `topIso ε g = 0` says exactly that the top form of `g`
@@ -699,7 +696,7 @@ theorem isoLine_of_isHomogeneous {p : MvPolynomial (Fin 2) ℂ} {d : ℕ} (hp : 
 @[simp] theorem eval_iso_Zbar : MvPolynomial.eval ![1, -Complex.I] Zbar = 0 := by
   rw [Zbar]; simp [Complex.I_mul_I]
 
-/-- The easy direction of `orbit.tex`'s "equivalently": divisibility of the top form by `x + iy`
+/-- The easy direction of this equivalence: divisibility of the top form by `x + iy`
 forces `g_d(1,i) = 0`. -/
 theorem topIso_I_eq_zero_of_dvd {g : MvPolynomial (Fin 2) ℂ}
     (h : Zpoly ∣ MvPolynomial.homogeneousComponent g.totalDegree g) : topIso Complex.I g = 0 := by
@@ -713,14 +710,14 @@ theorem topIso_negI_eq_zero_of_dvd {g : MvPolynomial (Fin 2) ℂ}
   obtain ⟨q, hq⟩ := h
   rw [topIso, hq, map_mul, eval_iso_Zbar, zero_mul]
 
-/-! ## Claim 7.1 for the shear family, conditional on the invariant-cycle input
+/-! ## The orbit claim for the shear family, conditional on the invariant-cycle input
 
 Putting the three steps together for `T(x,y) = (x, y + a x^N)`, `a ≠ 0`, `N ≥ 2`: this is the
-survey's own headline example ("the shear by `a x^20` would give `δ_alg = 1` and `δ = 20`").
+the headline example ("the shear by `a x^20` would give `δ_alg = 1` and `δ = 20`").
 
 The upper bound is unconditional (`New/OrbitBound.lean`), step 2 is proved here
 (`shear_isoNondeg`), step 3 is proved here (`affine_witness_disc`), and only step 1 — Theorem
-`disc` of `orbit.tex`, the invariant-cycle input — is a hypothesis. -/
+`disc`, the invariant-cycle input — is a hypothesis. -/
 
 theorem totalDegree_shearComp_pos {N : ℕ} (hN : 2 ≤ N)
     {f : MvPolynomial (Fin 2) ℂ} (hf : 0 < f.totalDegree) :
@@ -739,7 +736,7 @@ theorem totalDegree_shearComp_pos {N : ℕ} (hN : 2 ≤ N)
   have h2 : 0 < wdeg N s₀ := by rw [wdeg]; omega
   exact lt_of_lt_of_le h2 (Finset.le_sup hs₀mem)
 
-/-- **Claim 7.1's lower bound for shears, conditional on `DiscIsotropicObstruction`.**
+/-- **The orbit claim's lower bound for shears, conditional on `DiscIsotropicObstruction`.**
 For the shear `T` of degree `N ≥ 2`, no observable of degree `< N` has a rational transform
 after transport to the disc. -/
 theorem shear_not_rational (hIC : DiscIsotropicObstruction) {a : ℂ} (ha : a ≠ 0) {N : ℕ}
@@ -770,15 +767,15 @@ theorem shear_comp_inv (a : ℂ) (N : ℕ) :
   simp only [MvPolynomial.algebraMap_eq, MvPolynomial.C_mul]
   ring
 
-/-! ## Survey Claim 7.1 in full, including the witness clause
+/-! ## The orbit claim in full, including the witness clause
 
-`OrbitClaim` in `New/Transform.lean` records the five degree equalities of Claim 7.1 but omits
+`OrbitClaim` in `New/Transform.lean` records the five degree equalities of the orbit claim but omits
 its last sentence, "the least-degree witnesses are exactly nonzero multiples of `z ∘ T⁻¹` or
 `z̄ ∘ T⁻¹`".  `OrbitWitnessClause` records that sentence, so that the pair states the claim in
 full.  For `T = id` (`N = 1`) the clause is `affine_witness_disc_classified`, which is proved
 above; that is the only case verified here. -/
 
-/-- The missing clause of survey Claim 7.1: on `T𝔻` every witness of the minimal degree `N` is
+/-- The missing clause of the orbit claim: on `T𝔻` every witness of the minimal degree `N` is
 a nonzero constant multiple of `z ∘ T⁻¹` or of `z̄ ∘ T⁻¹`. -/
 def OrbitWitnessClause : Prop :=
   ∀ T : PolyAuto, ∀ f : MvPolynomial (Fin 2) ℂ,
@@ -818,24 +815,23 @@ theorem crosscheck_upper_bound (a : ℂ) (N : ℕ) :
   rwa [cauchyDen_one] at h
 
 
-/-! ## What this gives towards the divisibility clause of survey Claim 8.2
+/-! ## What this gives towards the divisibility clause of the lens and oval claim
 
-Claim 8.2's last clause (`BoundaryRestrictionClaim` in `New/Transform.lean`) says that on the
-lens `L`, rationality of the transform *in any degree* forces `x + iy` or `x - iy` to divide the
-top homogeneous part.  `notes/quadrature/three_levels_dec18.md` (Theorem 1) derives it from
+The lens and oval claim's last clause (`BoundaryRestrictionClaim` in `New/Transform.lean`) says that
+on the lens `L`, rationality of the transform *in any degree* forces `x + iy` or `x - iy` to divide
+the top homogeneous part.  The proposed argument derives it from
 
-1. the **same** invariant-cycle averaging argument as `orbit.tex` — the "Averaging on the disc"
-   paragraph of §1.1, whose group-algebra core is proved in `New/MonodromyAveraging.lean` and
-   whose Hodge-theoretic input is `DiscIsotropicObstruction` here;
+1. the **same** invariant-cycle averaging argument as step 1 above, whose
+   group-algebra core is proved in `New/MonodromyAveraging.lean` and whose Hodge-theoretic input is
+   `DiscIsotropicObstruction` here;
 2. a transfer from the lens to a weighted sum of discs, using either `1/π ∉ 𝒫`
-   (`SemialgMoments.inv_pi_not_mem`, already proved in this repository) or the proposed planar
-   residue theorem of `notes/quadrature/planar_residues_dec18.md`;
+   (`SemialgMoments.inv_pi_not_mem`, already proved in this repository) or a planar residue theorem;
 3. a Nullstellensatz specialisation of the rationality relation to algebraic coefficients.
 
 Only (1) is addressed here.  On the **disc** itself the clause is immediate from the hypothesis,
 and that is recorded below; the lens case needs (2) and (3), neither of which is formalised. -/
 
-/-- **The disc case of the divisibility clause of Claim 8.2**, conditional on the
+/-- **The disc case of the divisibility clause of the lens and oval claim**, conditional on the
 invariant-cycle input: rationality of the transform on `𝔻`, in any degree, forces the top
 homogeneous part to vanish at one of the two circular directions. -/
 theorem disc_boundary_restriction (hIC : DiscIsotropicObstruction)

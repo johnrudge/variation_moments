@@ -4,14 +4,14 @@ public import SemialgMoments.Disc
 public import SemialgMoments.New.PathMinors
 
 /-!
-# The specialisation lemma of the stadium theorem (quadrature paper, Lemma `spec`)
+# The specialisation lemma of the stadium theorem
 
 For each `u` let `L_u` be the functional on `ℂ[X,y]` with `L_u(X^i y^j) = p_{ij}(u)`, `p_{ij} ∈ ℚ[u]`.
 If at `u = 0` every nonconstant polynomial has a moment series transcendental over `ℂ(t)`, then
 so it has at every `τ` transcendental over `ℚ` (`spec_transcendental`), for polynomials without
 constant term.
 
-The manuscript argues by elimination theory over the projective space of coefficients.  Here
+One could argue by elimination theory over the projective space of coefficients. Here
 the specialisation `τ ↦ 0` is made by a valuation ring of `ℂ` containing `ℚ̄[τ]` with `τ` in its
 maximal ideal, as in `Disc.lean`: the polynomial and the relation are rescaled into the valuation
 ring, reduced to the residue field, and the resulting solution of the (infinitely many)

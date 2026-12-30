@@ -8,7 +8,7 @@ public import SemialgMoments.Families.SingClass
 A **period functional** on smooth `q`-chains in `S` (`PerFun`) is additive, vanishes on smooth
 boundaries in `S`, on smooth chains in `D ∩ S` and on smooth degenerate chains, is invariant under
 subdivision, and only sees the values of a smooth cube on `[0,1]^q`. (Stokes' theorem, and the
-vanishing of the form on the faces, as in Appendix A.1 of the manuscript.)
+vanishing of the form on the faces, as in Appendix A.1 of the paper.)
 
 * `P_homStep`: the smooth homotopy step leaves a period functional unchanged.
 * `cubeEq_*`: the operators used are blind to values off the cube.

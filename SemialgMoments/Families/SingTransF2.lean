@@ -5,12 +5,12 @@ public import SemialgMoments.Families.SingTransF
 /-!
 # Lemma transportlemma for the fibre pair, on singular homology
 
-**`transportlemma_fibre_sing`** (variation.tex, Lemma `transportlemma`, fibre pair): for a
+**`transportlemma_fibre_sing`** (the paper, Lemma `transportlemma`, fibre pair): for a
 transported family of classes `η_r ∈ H_q(F_{s(r)}, F_{s(r)} ∩ D; ℤ)` of singular homology along a
 ray `s(r)` avoiding a finite set, and closed forms `ρ_r` on the fibre pairs, zero on the faces,
 whose coefficients are semialgebraic in `(r, z)`, the function `r ↦ ∫_{η_r} ρ_r` belongs to `ℐ_q`.
 
-Proof, as in the manuscript: a smooth representative of `η` at a rational base point is
+Proof, as in the paper: a smooth representative of `η` at a rational base point is
 normalised (`J`) and triangulated; the Hardt images of the resulting semialgebraic cycle represent
 `η_r` for all `r` (`clsS_along_ray`); the integral over such a class is the integral over the
 cycle (`perFS_SA`), which is a semialgebraic integral.

@@ -4,7 +4,7 @@ public import SemialgMoments.New.RealTopFactorial
 public import Mathlib.Analysis.MeanInequalities
 
 /-!
-# The factorial functional with a real top layer: Theorem 1.2 and Corollaries 1.2A–C of bridge 5
+# The factorial functional with a real top layer: the asymptotic theorem and its corollaries
 
 `f = c R(x) + q(x, y)`, `c ≠ 0`, `R ∈ ℝ[x₁,…,x_a]` homogeneous of degree `d ≥ 1`, `R ≠ 0`,
 `q ∈ ℂ[x, y]` with `deg q < d`. `L = factorialL`. The ratios
@@ -82,7 +82,7 @@ def realTopRatio (c : ℂ) (R : MvPolynomial (Fin a) ℝ) (q : MvPolynomial (Fin
     (m : ℕ) : ℂ :=
   factorialL _ (realTopPoly c R q ^ m) / (c ^ m * factorialL _ (map Complex.ofRealHom R ^ m))
 
-/-- **Bridge 5, Theorem 1.2, asymptotic form.** -/
+/-- **Real top layer, factorial functional, asymptotic form.** -/
 theorem factorial_realTopAsymp {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d) :
@@ -135,9 +135,9 @@ theorem integral_fcP_pow_even (R : MvPolynomial (Fin a) ℝ) (l : ℕ) :
     ∫ τ, fcP R τ ^ (2 * l) ∂simplexMeasure a = absMoment (simplexMeasure a) (fcP R) (2 * l) := by
   simp only [absMoment, pow_mul, sq_abs]
 
-/-- **Bridge 5, Theorem 1.2.** Along a subsequence `ℓ_j` such that the probability measures
-`R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` converge weakly to `ν` (tested against continuous functions), `ν` is
-carried by the set of the maximisers of `|R|` on the simplex, and
+/-- **Real top layer, factorial functional.** Along a subsequence `ℓ_j` such that the probability
+measures `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` converge weakly to `ν` (tested against continuous functions), `ν`
+is carried by the set of the maximisers of `|R|` on the simplex, and
 `L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → ∫ exp(q_{d-1}(τ, 0) / (d c R(τ))) dν(τ)`. -/
 theorem factorial_realTop_weak {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
@@ -161,8 +161,9 @@ theorem factorial_realTop_weak {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a
   refine h2.congr fun j => ?_
   rw [realTopRatio_eq ha hR, div_div]
 
-/-- **Bridge 5, Corollaries 1.2A and 1.2C.** If `q_{d-1}(τ,0) / (d c R(τ)) = w` at all maximisers
-of `|R|` on the simplex, then `L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → exp w`. -/
+/-- **Real top layer, factorial functional, top part zero or constant.** If
+`q_{d-1}(τ,0) / (d c R(τ)) = w` at all maximisers of `|R|` on the simplex, then
+`L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → exp w`. -/
 theorem factorial_realTop_const {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d) {w : ℂ}
@@ -183,7 +184,8 @@ theorem eventually_ne_zero_of_ratio {R : MvPolynomial (Fin a) ℝ} {c : ℂ}
   rw [realTopRatio, h0, zero_div] at hl
   exact hl rfl
 
-/-- **Bridge 5, Corollary 1.2A.** If `q_{d-1}(x, 0) = 0` then `L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → 1`. -/
+/-- **Real top layer, factorial functional, top part zero or constant.** If `q_{d-1}(x, 0) = 0` then
+`L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → 1`. -/
 theorem factorial_realTop_topPart_zero {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d) (htop : topPart (d - 1) q = 0) :
@@ -199,9 +201,9 @@ theorem topPart_eq_zero_of_totalDegree {d : ℕ} {q : MvPolynomial (Fin a ⊕ Fi
   have := xDeg_add_le (le_refl _) hs.1
   omega
 
-/-- **Bridge 5, Corollary 1.2A, degree gap `≥ 2`.** For `deg q ≤ d - 2` (arbitrary complex `q`,
-arbitrary extra variables `y`): `L(f^{2ℓ}) ~ c^{2ℓ} L(R^{2ℓ})`, in particular `L(f^{2ℓ}) ≠ 0` for all
-large `ℓ`. -/
+/-- **Real top layer, factorial functional, top part zero or constant, degree gap `≥ 2`.** For
+`deg q ≤ d - 2` (arbitrary complex `q`, arbitrary extra variables `y`):
+`L(f^{2ℓ}) ~ c^{2ℓ} L(R^{2ℓ})`, in particular `L(f^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 theorem factorial_realTop_gap_two {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree + 2 ≤ d) :
@@ -212,9 +214,9 @@ theorem factorial_realTop_gap_two {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fi
   refine ⟨h, eventually_ne_zero_of_ratio (w := 0) ?_⟩
   rwa [Complex.exp_zero]
 
-/-- **Bridge 5, Corollary 1.2B, in a stronger form.** If the values `u · exp(q_{d-1}(τ,0)/(d c R(τ)))`
-at all maximisers of `|R|` on the simplex lie in the open right half plane, then `L(f^{2ℓ}) ≠ 0`
-for all large `ℓ`. -/
+/-- **Real top layer, factorial functional, non-vanishing, in a stronger form.** If the values
+`u · exp(q_{d-1}(τ,0)/(d c R(τ)))` at all maximisers of `|R|` on the simplex lie in the open right
+half plane, then `L(f^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 theorem factorial_realTop_halfPlane {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d) (u : ℂ)
@@ -228,8 +230,8 @@ theorem factorial_realTop_halfPlane {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (
   rw [h0, zero_div] at hl
   exact hl rfl
 
-/-- **Bridge 5, Corollary 1.2B.** If `q_{d-1}(x, 0)/c` has real coefficients then `L(f^{2ℓ}) ≠ 0`
-for all large `ℓ`. -/
+/-- **Real top layer, factorial functional, non-vanishing.** If `q_{d-1}(x, 0)/c` has real
+coefficients then `L(f^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 theorem factorial_realTop_real {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d)
@@ -255,9 +257,9 @@ theorem factorial_realTop_real {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a
   rw [h3, one_mul, ← Complex.ofReal_exp, Complex.ofReal_re]
   exact Real.exp_pos _
 
-/-- **Bridge 5, Corollary 1.2C.** If `|R|` has a unique maximiser `τ₀` on the simplex, then
-`L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → exp(q_{d-1}(τ₀,0)/(d c R(τ₀))) ≠ 0`, for every complex `q` with
-`deg q < d`. -/
+/-- **Real top layer, factorial functional, unique maximiser.** If `|R|` has a unique maximiser `τ₀`
+on the simplex, then `L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ})) → exp(q_{d-1}(τ₀,0)/(d c R(τ₀))) ≠ 0`, for
+every complex `q` with `deg q < d`. -/
 theorem factorial_realTop_unique {d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
     {q : MvPolynomial (Fin a ⊕ Fin b) ℂ} (hq : q.totalDegree < d) {τ₀ : simplex a}
@@ -323,9 +325,9 @@ theorem prod_X_ne_zero (a : ℕ) : (∏ i : Fin a, X i : MvPolynomial (Fin a) �
   have := congrArg (eval fun _ => (1 : ℝ)) h
   simp at this
 
-/-- **Bridge 5, Corollary 1.2C for `x₁ ⋯ x_a`.** For `c ≠ 0` and every complex `q(x, y)` of degree
-`< a`, `L((c x₁⋯x_a + q)^{2ℓ}) ≠ 0` for all large `ℓ`, and the normalised ratio converges to
-`exp(a^{a-1} q_{a-1}(1/a, …, 1/a; 0) / c)`. -/
+/-- **Real top layer, factorial functional, unique maximiser for `x₁ ⋯ x_a`.** For `c ≠ 0` and every
+complex `q(x, y)` of degree `< a`, `L((c x₁⋯x_a + q)^{2ℓ}) ≠ 0` for all large `ℓ`, and the
+normalised ratio converges to `exp(a^{a-1} q_{a-1}(1/a, …, 1/a; 0) / c)`. -/
 theorem factorial_prod_top (ha : 1 ≤ a) {c : ℂ} (hc : c ≠ 0) {q : MvPolynomial (Fin a ⊕ Fin b) ℂ}
     (hq : q.totalDegree < a) :
     Tendsto (fun l => realTopRatio c (∏ i : Fin a, X i) q (2 * l)) atTop

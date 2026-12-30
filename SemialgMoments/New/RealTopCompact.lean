@@ -15,8 +15,8 @@ subsequence converges.  This is Prokhorov's theorem in the form Mathlib provides
 (`MeasureTheory.ProbabilityMeasure.instCompactSpace` together with
 `instMetrizableSpaceProbabilityMeasure`).
 
-`factorial_realTop_subseq` below is therefore Bridge 5 Theorem 1.2 with no hypothesis on the
-measures at all.
+`factorial_realTop_subseq` below is therefore the theorem on the factorial functional with no
+hypothesis on the measures at all.
 -/
 
 set_option linter.unusedSectionVars false
@@ -104,9 +104,9 @@ end Extract
 
 variable {a b : ℕ}
 
-/-- **Bridge 5, Theorem 1.2, with no hypothesis on the measures.**  There is a subsequence `ℓ_j`
-and a probability measure `ν` on the simplex, carried by the maximisers of `|R|`, with
-`L(f^{2ℓ_j}) / (c^{2ℓ_j} L(R^{2ℓ_j})) → ∫ exp(q_{d-1}(τ, 0) / (d c R(τ))) dν(τ)`.
+/-- **Real top layer, factorial functional, with no hypothesis on the measures.**  There is a
+subsequence `ℓ_j` and a probability measure `ν` on the simplex, carried by the maximisers of `|R|`,
+with `L(f^{2ℓ_j}) / (c^{2ℓ_j} L(R^{2ℓ_j})) → ∫ exp(q_{d-1}(τ, 0) / (d c R(τ))) dν(τ)`.
 
 This is `factorial_realTop_weak` with its weak-convergence hypothesis discharged by Prokhorov's
 theorem rather than assumed. -/

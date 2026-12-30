@@ -4,7 +4,7 @@ public import SemialgMoments.New.BranchClaimOneVar
 public import SemialgMoments.AlgThm
 
 /-!
-# Claim 11.4 for rational moment series
+# The branch space claim for rational moment series
 
 If the moment series `Σ M_m t^m` is (the germ of) a nonzero rational function, or more generally
 of a function holomorphic off a finite set, then every continuation along a loop avoiding the
@@ -66,7 +66,7 @@ theorem diffSpace_of_analyticOff (h0 : t₀ ∉ S) (hf : ∀ z, z ∉ S → Anal
   rw [branches_of_analyticOff h0 hf] at hh
   rw [Set.mem_singleton_iff.1 hh, sub_self]
 
-/-- **Claim 11.4 for a nonzero germ of a function holomorphic off `S`.** -/
+/-- **The branch space claim for a nonzero germ of a function holomorphic off `S`.** -/
 theorem claimAt_of_analyticOff (h0 : t₀ ∉ S) (hf : ∀ z, z ∉ S → AnalyticAt ℂ f z)
     (hne : (f : GermAt t₀) ≠ 0) : ClaimAt S t₀ (f : GermAt t₀) := by
   have hc : Continuable S t₀ (f : GermAt t₀) := fun γ => ⟨_, cont_of_analyticOff hf γ⟩
@@ -94,8 +94,8 @@ theorem claimForDisc_of_eqOn {M : ℕ → ℂ} {r : ℝ} (hr : 0 < r)
   rw [hg] at hne' ⊢
   exact claimAt_of_analyticOff h0 hf hne'
 
-/-- **Claim 11.4 for a rational moment series**: the sum `G` satisfies `G q = p` on its disc with
-polynomials `p`, `q ≠ 0`.  The singular set is the set of zeros of `q`. -/
+/-- **The branch space claim for a rational moment series**: the sum `G` satisfies `G q = p` on its
+disc with polynomials `p`, `q ≠ 0`.  The singular set is the set of zeros of `q`. -/
 theorem claimForDisc_of_rational {M : ℕ → ℂ} {r : ℝ} (hr : 0 < r)
     (hs : ∀ t : ℂ, ‖t‖ < r → Summable fun m => M m * t ^ m) (hne : ∃ m, M m ≠ 0)
     (p q : Polynomial ℂ) (hq : q ≠ 0)
@@ -198,8 +198,8 @@ theorem summable_of_geom_bound {M : ℕ → ℂ} {C K : ℝ} (hK : 0 ≤ K)
   rw [norm_mul, norm_pow, mul_pow, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hb m) (pow_nonneg (norm_nonneg _) _)
 
-/-- **Claim 11.4 for a formally rational moment series**: `(Σ M_m t^m) · q = p` in `ℂ⟦t⟧` with
-`q(0) ≠ 0`.  Convergence is a consequence. -/
+/-- **The branch space claim for a formally rational moment series**: `(Σ M_m t^m) · q = p` in
+`ℂ⟦t⟧` with `q(0) ≠ 0`.  Convergence is a consequence. -/
 theorem claimForDisc_of_formal_rational {M : ℕ → ℂ} (hne : ∃ m, M m ≠ 0) {p q : Polynomial ℂ}
     (hq0 : q.coeff 0 ≠ 0)
     (h : PowerSeries.mk M * (q : PowerSeries ℂ) = (p : PowerSeries ℂ)) : ClaimForDisc M := by
@@ -222,8 +222,8 @@ theorem claimForDisc_of_formal_rational {M : ℕ → ℂ} (hne : ∃ m, M m ≠ 
 
 /-! ### Exponential sums and semialgebraic pairs with algebraic generating function -/
 
-/-- **Claim 11.4 for exponential sums** `M_m = Σ_a c_a a^m`: the series is the rational function
-`Σ_a c_a / (1 - a t)`. -/
+/-- **The branch space claim for exponential sums** `M_m = Σ_a c_a a^m`: the series is the rational
+function `Σ_a c_a / (1 - a t)`. -/
 theorem claimForDisc_expSum {M : ℕ → ℂ} (A : Finset ℂ) (c : ℂ → ℂ)
     (hM : ∀ m, M m = ∑ a ∈ A, c a * a ^ m) (hne : ∃ m, M m ≠ 0) : ClaimForDisc M := by
   set N : ℝ := ∑ a ∈ A, ‖a‖ with hN
@@ -258,8 +258,8 @@ end BranchClaim
 
 open BranchClaim Problem26
 
-/-- **Claim 11.4 for semialgebraic pairs with algebraic generating function.**  If the moments
-are algebraic numbers, not all zero, and `Σ M_m t^m` is algebraic over `ℂ(t)`, then by
+/-- **The branch space claim for semialgebraic pairs with algebraic generating function.**  If the
+moments are algebraic numbers, not all zero, and `Σ M_m t^m` is algebraic over `ℂ(t)`, then by
 Theorem 1.10 (i) the moments are an exponential sum, the series is rational, and the claim holds
 with `V = ℂ Y`, `W = 0`. -/
 theorem claimForDisc_pair_of_algebraic (P : SemialgPair) (hm : ∀ m, P.moment m ∈ KZ.Qbar)

@@ -10,7 +10,7 @@ For a cube datum and a stratum `Y_{I₀,I₁} = Y ∩ {z_j = 0, j ∈ I₀} ∩ 
 *critical* if `DU` vanishes on the tangent space `{v : D eqs (v) = 0, v_j = 0 (j ∈ I₀ ∪ I₁)}`.
 
 * **`critVal_finite`**: the set of critical values `U(Crit I₀ I₁)` is finite.
-  This is the generic smoothness step of the manuscript's §4.3, proved by o-minimality.
+  This is the generic smoothness step of Section 8.3 of the paper, proved by o-minimality.
   * Suppose `re U` (or `im U`) took infinitely many critical values.
   * By o-minimality, these values would fill an interval.
   * Definable choice then gives a semialgebraic curve of critical points along which `re U = t`.

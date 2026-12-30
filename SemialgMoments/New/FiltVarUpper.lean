@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 /-!
 # Filtered variation, the sharp test: the upper bound `π^k/(m+1)^d` in `k + d` variables
 
-Advice note of 20 December, §3 ("Upper bound").  Everything here is unconditional.
+The upper bound. Everything here is unconditional.
 
 * `OneTerm N f g M`: the one-term data `(f, g)` on `ℝ^N` is semialgebraic over `ℝ_alg`, with
   moments `M`.
@@ -514,7 +514,7 @@ theorem exists_polyPair_pi_pow_div (k d : ℕ) :
     exact ⟨A, hg⟩
   · rw [h'.pair_moment, pow_succ, div_div, mul_comm]
 
-/-- The same, indexed as in the note: `π^k/(m+1)^d` in exactly `k + d` variables, `d ≥ 1`. -/
+/-- The same, indexed by the power `d`: `π^k/(m+1)^d` in exactly `k + d` variables, `d ≥ 1`. -/
 theorem exists_polyPair_pi_pow_div' (k : ℕ) {d : ℕ} (hd : 1 ≤ d) :
     ∃ P : SemialgPair, (∀ i, P.N i = k + d) ∧ P.IsPolyData ∧
       ∀ m : ℕ, P.moment m = (Real.pi : ℂ) ^ k / ((m : ℂ) + 1) ^ d := by

@@ -5,7 +5,7 @@ public import SemialgMoments.Families.RootExt
 /-!
 # Hardt over `(0, ε)` from a level-preserving triangulation
 
-Hardt over `(0, ε)`, stage H4, as used in Lemma transport of `variation.tex`.
+Hardt over `(0, ε)`, stage H4, as used in Lemma transport of the paper.
 
 `RTri K r ρ S T Φ` says that `Φ : |K| → S` is a continuous injection onto `S` with
 `ρ ∘ Φ = r`, for a linear form `r`. Each `T i` is a union of images of open simplices.

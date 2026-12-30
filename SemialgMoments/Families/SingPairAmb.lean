@@ -6,7 +6,7 @@ public import SemialgMoments.Families.SingPairing
 /-!
 # Lemma `pairing` for the transport of Section `trivial`
 
-The manuscript transports a class `κ ∈ Λ_{s_0} = H_p(Y ∖ F_{s_0}, D ∖ F_{s_0}; ℤ)` (singular
+The paper transports a class `κ ∈ Λ_{s_0} = H_p(Y ∖ F_{s_0}, D ∖ F_{s_0}; ℤ)` (singular
 homology) along a path `s_τ` by one family of maps `Ψ_τ` of `Y` which preserve `D` and carry the
 fibre over `s_0` to the fibre over `s_τ`: `κ_τ = (Ψ_τ)_* κ`.
 

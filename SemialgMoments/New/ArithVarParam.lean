@@ -8,7 +8,7 @@ public import SemialgMoments.New.SASpan
 /-!
 # Arithmetic variation: closure properties of the parameter-integral classes `ℐ_q`
 
-`paper/arithmetic_variation.tex`, §1.1, §2.2 and the remark after Prop. 3.2.  All statements are
+All statements are
 for `InIM` (parameter integrals whose presentation satisfies the weighted mass bound); `InIM.inI`
 forgets the mass bound.
 

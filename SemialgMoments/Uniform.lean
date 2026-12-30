@@ -559,7 +559,7 @@ theorem local_bound (hG : Continuous fun p : T × (Fin n → ℂ) => ev (G p.1) 
   simp only [hγ, Complex.ofReal_zero, mul_zero, add_zero] at this
   gcongr
 
-/-! ## Lower semicontinuity (paper, Proposition `prop:lsc`) -/
+/-! ## Lower semicontinuity -/
 
 /-- `ρ(G t) ≤ r` is a closed condition on `t`. -/
 theorem isClosed_rho_le [FirstCountableTopology T] [LocallyCompactSpace T]
@@ -668,7 +668,7 @@ theorem continuous_ev_polyOf (n d : ℕ) :
     Continuous fun p : (Expo n d → ℂ) × (Fin n → ℂ) => ev (polyOf p.1) p.2 := by
   simp only [ev_polyOf]; fun_prop
 
-/-- **Proposition `prop:lsc`**: `ρ(f) = limsup |∫ f^m|^{1/m}` is lower semicontinuous on the space of
+/-- **Lower semicontinuity**: `ρ(f) = limsup |∫ f^m|^{1/m}` is lower semicontinuous on the space of
 polynomials of degree at most `d` (with the coefficients as coordinates). -/
 theorem lowerSemicontinuous_rho (n d : ℕ) :
     LowerSemicontinuous fun c : Expo n d → ℂ => limsupRoot (unifMom (polyOf c)) :=

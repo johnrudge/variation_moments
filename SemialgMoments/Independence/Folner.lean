@@ -8,7 +8,7 @@ public import Mathlib.Algebra.BigOperators.Pi
 /-!
 # Shift-invariant families in a matroid
 
-The combinatorial core of the "overlap" half of the survey's Proposition 11.1 (positive
+The combinatorial core of the "overlap" half of the dilation independence theorem (positive
 dilations), in a form with no analysis in it.
 
 * `exists_folner`: a finitely generated commutative group has finite sets that are almost

@@ -10,7 +10,7 @@ public import SemialgMoments.Monodromy.Continuation
 /-!
 # The `±2πi` jump across a boundary arc
 
-This is step (b) of the second half of Proposition `branch` of `notes/shape/structure.tex`:
+This is the jump step in the analysis of a branch on the boundary:
 
 > Across a regular image arc continuation differs from the fixed contour integral on the new side
 > by `±2πi` times the local branch `u(a)` for each crossing, by deforming a short subarc and
