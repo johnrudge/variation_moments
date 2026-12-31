@@ -40,13 +40,14 @@ sources:
   - title: "How many variables does a moment integral need?"
     authors:
       - "John F. Rudge"
-    id: "paper/paper.tex"
-    type: "paper"
+    id: "https://hexagonmath.org/2612.13145"
+    type: "preprint"
     location: "Theorems A-E, Corollaries 2.3-2.6, and all numbered results"
     relationship: "formalizes"
     note: >-
-      By the author of this repository; the LaTeX source is in paper/. Its Appendix B describes the
-      formalisation. SemialgMoments/Paper.lean indexes the formal results by its numbering.
+      By the author of this repository; Hexagon preprint hexagon:2612.13145 (v1). The LaTeX source is
+      in paper/ (https://github.com/johnrudge/variation_moments/tree/main/paper). Its Appendix B
+      describes the formalisation. SemialgMoments/Paper.lean indexes the formal results by its numbering.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Polynomials with vanishing moments on the unit cube"

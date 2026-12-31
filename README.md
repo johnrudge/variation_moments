@@ -1,7 +1,11 @@
 # How many variables does a moment integral need? (in Lean)
 
-This repository proves, in Lean 4 with Mathlib, the results of the paper *How many variables does a
-moment integral need?* (LaTeX source in `paper/`).
+This repository proves, in Lean 4 with Mathlib, the results of the paper
+
+> J. F. Rudge, *How many variables does a moment integral need?*, Hexagon preprint
+> [hexagon:2612.13145](https://hexagonmath.org/2612.13145) (2026).
+
+Its LaTeX source is in `paper/`.
 
 The paper studies sequences of the form `M_m = Σ_ν ∫ f_ν(x)^m b_ν(x) dx`, with semialgebraic
 observables `f_ν` and densities `b_ν` over the real algebraic numbers, and asks how many
