@@ -4,10 +4,10 @@ public import SemialgMoments.New.ArithVarInclOneVar
 public import SemialgMoments.New.OneVarStructurePuiseux
 
 /-!
-# Lemma 2.1 for `q = 0`, and the unconditional theorems in dimension one
+# Lemma 4.3 for `q = 0`, and the unconditional theorems in dimension one
 
 For `q = 0` the class `ℐ_0` consists of the semialgebraic germs (`inI_zero_iff`), and both
-conclusions of Lemma 2.1 (Cluckers–Miller) follow from the Puiseux expansion of a semialgebraic
+conclusions of Lemma 4.3 (Cluckers–Miller) follow from the Puiseux expansion of a semialgebraic
 function of one variable (`puiseux_right`):
 
 * `sa_expansion`: a semialgebraic `k : ℝ → ℂ` is `r^{-n/N} G(r^{1/N})` near `0+`, `G` holomorphic
@@ -107,7 +107,7 @@ theorem sa_expansion {k : ℝ → ℂ} (hk : Geo.SA ∅ k) :
   push_cast
   field_simp
 
-/-- **Lemma 2.1 (expansion) for `q = 0`.** -/
+/-- **Lemma 4.3 (expansion) for `q = 0`.** -/
 theorem expHyp_zero : ExpHyp 0 := by
   intro K P hK
   obtain ⟨k, hk, hPk⟩ := (inI_zero_iff P).1 ⟨K, hK⟩
@@ -117,7 +117,7 @@ theorem expHyp_zero : ExpHyp 0 := by
   rw [h1, h2]
   simp
 
-/-- **Lemma 2.1 (mass bound) for `q = 0`.** -/
+/-- **Lemma 4.3 (mass bound) for `q = 0`.** -/
 theorem massHyp_zero : MassHyp 0 := by
   intro K P hK
   set k : ℝ → ℂ := fun r => K (fun _ => r) with hkdef
@@ -206,7 +206,7 @@ theorem min_dim_iff_one (k : ℕ) {d : ℕ} (hd : 1 ≤ d) :
     HasPres 1 (fun m : ℕ => (Real.pi : ℂ) ^ k / ((m : ℂ) + 1) ^ d) ↔ k + d ≤ 1 :=
   min_dim_iff' varInclusion_one massHyp_one_succ k hd
 
-/-- Corollary 6.1 at `t = 0` for `n = 1`: no logarithms in the branch differences. -/
+/-- Corollary 13.1 at `t = 0` for `n = 1`: no logarithms in the branch differences. -/
 theorem cor61_zero_one {Δ : ℝ → ℂ} (hΔ : InV 1 Δ) {e : ℕ} {k₀ : ℤ} {J : ℕ} {c : ℤ → ℕ → ℂ}
     (h : PLExp' Δ e k₀ J c) (k : ℤ) (hk : k₀ ≤ k) (j : ℕ) (hj : j ≤ J) (hjn : 1 ≤ j) :
     c k j = 0 :=
@@ -225,7 +225,7 @@ theorem not_hasPres_one_pi' : ¬ HasPres 1 (fun m : ℕ => (Real.pi : ℂ) / ((m
 
 /-- **Theorem B for the polytope class, in every dimension.**  For a pair whose terms are of
 dimension `≤ 1`, planar terms or polytope terms (of any dimension), every difference of two
-branches has a convergent expansion (eqB) whose coefficients satisfy the bound of dimension `1`:
+branches has a convergent expansion (2.5) whose coefficients satisfy the bound of dimension `1`:
 no logarithms, and coefficients in `π 𝒮_0`. -/
 theorem thmB_polytopeClass (P : SemialgPair)
     (hcl : ∀ i, P.N i ≤ 1 ∨ Planar.PlanarTerm (P.f i) (P.g i) ∨

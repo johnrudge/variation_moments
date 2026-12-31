@@ -135,7 +135,7 @@ that is recorded here, section by section.  Three warnings:
   system with a prescribed comparison matrix.  Such a system is now constructed
   (`isKummerShape_kummerA`), and `kummerShape_exists_rat` discharges the hypothesis outright for
   every rational `q > 0`, `q ≠ 1`.  The unconditional statement is `log_not_piP_alg`.
-* **§3 does not reach the algebraic case.**  The strengthened Theorem 1.10(i) is *not*
+* **§3 does not reach the algebraic case.**  The strengthened Theorem 1.6 of the mass paper is *not*
   proved.  What is proved is the single-valued (rational/meromorphic germ) case, plus a formal
   reduction of the general case to the atom-free case.
 * Results relying on `1/π ∉ 𝒫` are theorems here, not hypotheses: that statement is proved in the
@@ -186,10 +186,10 @@ alias kzSpan_le_saSpan := SemialgMoments.kzSpan_le_saSpan
 /-- **`𝒮_i · 𝒮_j ⊆ 𝒮_{i+j}`**, by Fubini on the product of the two domains. -/
 alias saSpan_mul_le := SemialgMoments.saSpan_mul_le
 
-/-- **Corollary 10.2, first half**: `𝒮_d ∩ π^{d+1}·𝒫 = {0}`, by the squaring argument. -/
+/-- **Proposition 6.1 (3), first half**: `𝒮_d ∩ π^{d+1}·𝒫 = {0}`, by the squaring argument. -/
 alias saSpan_period_level := SemialgMoments.saSpan_period_level
 
-/-- **Corollary 10.2, second half**: the filtration is strict, `𝒮_d ⊊ 𝒮_{d+1}`. -/
+/-- A consequence of Proposition 6.1 (3): the filtration is strict, `𝒮_d ⊊ 𝒮_{d+1}`. -/
 alias saSpan_lt := SemialgMoments.saSpan_lt
 
 /-- `π^{d+1} ∈ 𝒮_{d+1}` but `π^{d+1} ∉ 𝒮_d`: the exact level of `π^{d+1}`. -/
@@ -266,7 +266,7 @@ alias moments_ne_zero_of_mass_log := SemialgMoments.OAIExt.moments_ne_zero_of_ma
 infinitely many non-zero moments. -/
 alias moments_ne_zero_of_not_piP := SemialgMoments.moments_ne_zero_of_not_piP
 
-/-! ## 3. The strengthened Theorem 1.10(i)
+/-! ## 3. The strengthened Theorem 1.6 of the mass paper
 
 **Not proved in full generality.** Without the hypothesis that the moments are algebraic, the
 theorem needs monodromy, analytic continuation along arbitrary paths and Puiseux
@@ -310,9 +310,9 @@ meromorphic on `ℂ` with algebraic poles whose principal parts have all coeffic
 coefficient at infinity lies in `π𝒫`. -/
 alias piP_coeff_infty := SemialgMoments.piP_coeff_infty
 
-/-! ## 4. Consequences of Theorem 1.10 -/
+/-! ## 4. Consequences of Theorems 1.6 and 1.9 of the mass paper -/
 
-/-- Theorem 1.10(ii) for polytope unions, the prerequisite for the rest. -/
+/-- Theorem 1.9 (ii) of the mass paper for polytope unions, the prerequisite for the rest. -/
 theorem alg_ii_polytope {n : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
     (f h : MvPolynomial (Fin n) ℂ) (hf : ∀ c, f ≠ MvPolynomial.C c)
     (hne : ∃ m, ∫ x in A, evR f x ^ m * evR h x ≠ 0) :
@@ -526,7 +526,7 @@ alias prop6_3_det := SemialgMoments.prop6_3_det
 
 All unconditional.  `f = c·R + q` with `R` a non-zero real form of degree `d` and `deg q < d`. -/
 
-/-- **Corollary 1.2A.**  Degree gap at least two: the normalised moments tend to `1`, so
+/-- Degree gap at least two: the normalised moments tend to `1`, so
 `L(f^{2ℓ}) ≠ 0` for all large `ℓ`.  This settles the Factorial Conjecture for this family. -/
 theorem factorial_realTop_gap_two {a b d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial (Fin a) ℝ}
     (hR : R.IsHomogeneous d) (hR0 : R ≠ 0) {c : ℂ} (hc : c ≠ 0)
@@ -535,25 +535,25 @@ theorem factorial_realTop_gap_two {a b d : ℕ} (hd : 1 ≤ d) {R : MvPolynomial
       ∀ᶠ l in atTop, factorialL _ (realTopPoly c R q ^ (2 * l)) ≠ 0 :=
   SemialgMoments.factorial_realTop_gap_two hd hR hR0 hc hq
 
-/-- **Corollary 1.2B.**  A real sub-leading layer suffices. -/
+/-- A real sub-leading layer suffices. -/
 alias factorial_realTop_real := SemialgMoments.factorial_realTop_real
 
 /-- The stronger half-plane form: it is enough that `u · exp(q_{d-1}/(dcR))` lies in an open
 half-plane at the maximisers of `|R|`. -/
 alias factorial_realTop_halfPlane := SemialgMoments.factorial_realTop_halfPlane
 
-/-- **Corollary 1.2C.**  A unique maximiser gives the limit explicitly. -/
+/-- A unique maximiser gives the limit explicitly. -/
 alias factorial_realTop_unique := SemialgMoments.factorial_realTop_unique
 
 /-- `R = x₁⋯x_a`, with the maximiser at the barycentre by AM–GM: for every `q` of degree `< a`,
 `L((c x₁⋯x_a + q)^{2ℓ}) ≠ 0` for all large `ℓ`. -/
 alias factorial_prod_top := SemialgMoments.factorial_prod_top
 
-/-- **Theorem 1.2**, weak-limit form.  Convergence of the measures is a hypothesis. -/
+/-- **The asymptotic theorem**, weak-limit form.  Convergence of the measures is a hypothesis. -/
 alias factorial_realTop_weak := SemialgMoments.factorial_realTop_weak
 
-/-- **Theorem 1.2**, with no hypothesis on the measures.  The convergent subsequence is produced
-by Prokhorov's theorem: the simplex is compact, so the normalised measures
+/-- **The asymptotic theorem**, with no hypothesis on the measures.  The convergent subsequence is
+produced by Prokhorov's theorem: the simplex is compact, so the normalised measures
 `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` live in a compact metrisable space of probability measures. -/
 alias factorial_realTop_subseq := SemialgMoments.factorial_realTop_subseq
 
@@ -561,7 +561,7 @@ alias factorial_realTop_subseq := SemialgMoments.factorial_realTop_subseq
 `factorial_realTop_subseq`. -/
 alias exists_subseq_weak_limit := SemialgMoments.exists_subseq_weak_limit
 
-/-- **Corollary 1.2D.**  Tied maximisers: if the limit measure is a finite atomic measure with
+/-- Tied maximisers: if the limit measure is a finite atomic measure with
 positive algebraic weights and algebraic exponents `λ_j = q_{d-1}(τ_j,0)/(dcR(τ_j))`, then
 `L(f^{2ℓ}) ≠ 0` along the subsequence.  This is the case a Fermat form `R = Σ xᵢ^d` falls into,
 where the `a` maximisers `e₁, …, e_a` all share the critical value `1`.  The arithmetic input is
@@ -580,7 +580,7 @@ alias sum_exp_pos_ne_zero := SemialgMoments.OAIExt.sum_exp_pos_ne_zero
 /-- Dirichlet's integral: `L(p) = (e+a-1)! ∫_Δ p` for `p` homogeneous of degree `e`. -/
 alias factorialL_eq_simplex := SemialgMoments.factorialL_eq_simplex
 
-/-- **Theorem 2.2**, Gaussian case: the critical layer is `d-2`, so a gap of three gives limit
+/-- Gaussian case: the critical layer is `d-2`, so a gap of three gives limit
 `1` and non-vanishing. -/
 alias gauss_realTop_gap_three := SemialgMoments.gauss_realTop_gap_three
 
@@ -1099,7 +1099,7 @@ alias stadiumStatement_proved := SemialgMoments.Stadium.stadiumStatement
 alias varInclusion_one := SemialgMoments.ArithVar.varInclusion_one
 /-- Planar `F(linear)` and polytope `F(affine)` terms in any dimension: variations in `2πi·ℐ_0`. -/
 alias inTwoPiI_one_of_polytopeClass := SemialgMoments.ArithVar.inTwoPiI_one_of_polytopeClass
-/-- Lemma 2.1 (Cluckers–Miller) at `q = 0`. -/
+/-- Lemma 4.3 (Cluckers–Miller) at `q = 0`. -/
 alias massHyp_zero := SemialgMoments.ArithVar.massHyp_zero
 alias expHyp_zero := SemialgMoments.ArithVar.expHyp_zero
 /-- Theorem C, unconditionally, for presentations in one variable. -/

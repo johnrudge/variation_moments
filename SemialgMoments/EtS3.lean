@@ -3,7 +3,7 @@ module
 public import SemialgMoments.Et
 
 /-!
-# S3 in `ℂ^N`, preserving `Y` and a bent cone (paper, Proposition 3.7)
+# S3 in `ℂ^N`, preserving `Y` and a bent cone (mass paper, Proposition 4.6)
 
 The proof of `Problem26.Thimble.S3.s3Contract`, with one more set in the triangulated family (`Y`)
 and the cone replaced by its preimage under `mob c`.
@@ -53,7 +53,7 @@ lemma sa_famY {Y : Set (Fin n → ℂ)} (hY : SA ∅ (· ∈ Y)) {f : MvPolynomi
     · exact hlt.and (hc.comp ((sa_mob hcq).comp ((Problem26.S1.sa_eval_poly hfa).comp hPx)))
     · exact hlt.and (hY.comp hPx)
 
-/-- **S3 on `Y`** (paper, Proposition 3.7). -/
+/-- **S3 on `Y`** (mass paper, Proposition 4.6). -/
 theorem etContract : EtContract := by
   intro n Y hY f hf c hc γ₁ γ₂ h1 h12 h2 he1 he2
   have hfa : ∀ d, IsAlgebraic ℚ (f.coeff d) := fun d => mem_algebraicClosure_iff.1 (hf d)

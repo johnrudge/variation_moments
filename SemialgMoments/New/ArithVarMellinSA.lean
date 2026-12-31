@@ -5,7 +5,7 @@ public import SemialgMoments.New.ArithVarRpow
 public import SemialgMoments.New.FilteredPrincipalParts
 
 /-!
-# Arithmetic variation: the semialgebraic half of Proposition 3.2
+# Arithmetic variation: the semialgebraic half of Proposition 4.5
 
 If `P ∈ ℐ_q` (through a presentation with the mass bound) and the truncated Mellin transform of
 `P` at exponent `β` has polar part `Σ_{j ≤ J} A_j (-1)^j j! / w^{j+1}` at `0+` (`MellinSide`,
@@ -242,7 +242,7 @@ theorem msa_poly_ne {D : ℚ[X]} (hD : D.coeff 0 ≠ 0) :
   rw [this]
   exact_mod_cast hD
 
-/-- **Proposition 3.2, semialgebraic half.**  If `P ∈ ℐ_q` through a presentation with the mass
+/-- **Proposition 4.5, semialgebraic half.**  If `P ∈ ℐ_q` through a presentation with the mass
 bound, and the truncated Mellin transform of `P` at exponent `β` has polar part
 `Σ_{j ≤ J} A_j (-1)^j j! / w^{j+1}` at `0+`, then `A_j ∈ 𝒮_{q-j}`, and `A_j = 0` for `j > q`. -/
 theorem coeff_mem_of_mellinSide {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P : ℝ → ℂ}

@@ -237,7 +237,7 @@ theorem proposition_sharp_iff : (Real.pi : ℂ)⁻¹ ∈ (periodRing KR) ↔
 
 end Sharp
 
-/-! ## Theorem 1.6 over `k` -/
+/-! ## Theorem 1.8 over `k` -/
 
 /-- The moments of a semialgebraic pair grow at most exponentially. -/
 theorem SemialgPair.moment_bound (P : SemialgPair KR) :
@@ -247,7 +247,7 @@ theorem SemialgPair.moment_bound (P : SemialgPair KR) :
   rw [← hm m, mul_comm]
   exact norm_moment_le hn.meas_f hn.bd hn.int_g m
 
-/-- **Theorem 1.6** for functions semialgebraic over `k`. -/
+/-- **Theorem 1.8** for functions semialgebraic over `k`. -/
 theorem theorem_growth (P : SemialgPair KR) :
     limsupRoot P.moment = 0 ↔ ∃ m₀, ∀ m ≥ m₀, P.moment m = 0 := by
   refine ⟨fun h => ?_, limsupRoot_eventually_zero⟩

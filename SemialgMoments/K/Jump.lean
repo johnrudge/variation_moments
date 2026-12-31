@@ -236,7 +236,7 @@ theorem integrable_test {M : ℕ} {F G : (Fin M → ℝ) → ℂ} (hF : Geo.SA k
   integrable_pf (measurable_of_sa hF) (measurable_of_sa hG).aestronglyMeasurable hc hs.isCompact
     (fun z hz => image_eq_zero_of_notMem_tsupport hz) (hloc _ hs.isCompact hV)
 
-/-- **The jump theorem** (paper, Proposition 4.3). -/
+/-- **The jump theorem** (mass paper, Lemma 5.4). -/
 theorem jump (hn : Nice f g R) {V V' : Set ℂ} {e e' : ℂ → ℂ} (h : IsCont f g V e)
     (h' : IsCont f g V' e') {a : ℂ} (ha : a ∈ Qb) (haV : a ∈ V) (haV' : a ∈ V') :
     piP KR (e a - e' a) := by

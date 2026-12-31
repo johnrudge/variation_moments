@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 `prop3_1`: let `ν` be a finite measure on `ℝ` with compact support which is not finitely atomic
 (no finite set has full measure). If its Cauchy transform `G_ν(s) = Σ_m M_m s^{-m-1}` (as a formal
 series in `s⁻¹`, written `X · Σ_m M_m X^m`) is algebraic over `ℚ̄(s)`, then all moments are
-algebraic numbers (Lemma 3.1) and `(M_m)` is not the moment sequence of a semialgebraic pair.
+algebraic numbers and `(M_m)` is not the moment sequence of a semialgebraic pair.
 
 Examples: the semicircle moment sequence (Catalan numbers at even indices, `semicircle_not_moment`)
 and the arcsine moment sequence `CT((z + z⁻¹)^m)` (`arcsine_not_moment`).

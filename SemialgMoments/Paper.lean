@@ -218,6 +218,12 @@ alias prop_10_9_log_two := SemialgMoments.LogField.piFree_log_two
 alias lem_11_1 := SemialgMoments.DiagPres.diag_moment_gen
 alias lem_11_1_formula := SemialgMoments.DiagPres.diag_formula
 alias lem_11_1_pres := SemialgMoments.DiagPres.hasPres_diag
+/-- Lemma 11.2 (1): the set `𝔅 = ⋃_k π^{-k} 𝒮_k`, as an additive group. -/
+alias lem_11_2_i_set := SemialgMoments.ThmE.Analytic.BV
+/-- Lemma 11.2 (1): `𝔅` is stable under multiplication by `ℚ̄`. -/
+alias lem_11_2_i_smul := SemialgMoments.ThmE.Analytic.AQ_mul_BV
+/-- Lemma 11.2 (1): `𝔅 ∩ π𝒫 = {0}`. -/
+alias lem_11_2_i := SemialgMoments.ThmE.Analytic.piV_BV
 alias lem_11_2_ii := SemialgMoments.ThmE.Analytic.two2_core
 alias lem_11_2_iii := SemialgMoments.ThmE.Analytic.two3_core
 alias lem_11_2_iii_D0 := SemialgMoments.ThmE.Analytic.two3_D0

@@ -54,7 +54,7 @@ lemma dpart_Kf (w : ℝ) (j : Fin N) {y : BoxSpace N} (hy : y ∈ box) :
 
 end Step
 
-/-- One integration-by-parts step, for a fixed `w` (paper, Lemma 7.3). -/
+/-- One integration-by-parts step, for a fixed `w` (cube paper, Lemma 7.3). -/
 lemma ibp_step {a b : Fin N → ℤ} {u v : BoxSpace N → ℝ} (hu : SmoothSA u) (hv : SmoothSA v)
     (hpos : ∀ y ∈ tile, 0 < u y) (j : Fin N) {w : ℝ} (hc : ∀ i, -1 < cexp a b w i) :
     ((w * a j + b j + 1 : ℝ) : ℂ) * Jint a b u v w =

@@ -265,7 +265,7 @@ theorem piSub_antitone (n j : ℕ) : piSub n (j + 1) ≤ piSub n j := by
 
 /-! ## Expansions with coefficients in a filtration -/
 
-/-- `Δ` has a convergent expansion (eqB) whose coefficients of `(log t)^j` lie in `W j`. -/
+/-- `Δ` has a convergent expansion (2.5) whose coefficients of `(log t)^j` lie in `W j`. -/
 def CoeffIn (W : ℕ → Submodule Problem26.KZ.Qbar ℂ) (Δ : ℝ → ℂ) : Prop :=
   ∃ (e : ℕ) (k₀ : ℤ) (J : ℕ) (g : ℕ → ℂ → ℂ), ConvExp Δ e k₀ J g ∧
     ∀ (k : ℤ) (j : ℕ), j ≤ J → convCoeff g k₀ k j ∈ W j

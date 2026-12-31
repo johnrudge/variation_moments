@@ -149,7 +149,8 @@ theorem momSeries_mu0 (r : ℚ) (g : MvPolynomial (Fin 2) ℂ) :
   simp [evR]
 
 /-- **At `u = 0` every nonconstant polynomial has a transcendental series**: the rectangle part is
-transcendental (paper, Theorem 1.10(ii) for polytopes) and the two segment parts are algebraic. -/
+transcendental (mass paper, Theorem 1.9 (ii) for polytopes) and the two segment parts are
+algebraic. -/
 theorem mu0_transcendental {r : ℚ} (hr : 0 < r) (hr1 : r < 1) (g : MvPolynomial (Fin 2) ℂ)
     (hg : 0 < g.totalDegree) : ¬ IsAlgebraic (Polynomial ℂ) (momSeries (mu0 r) g) := by
   intro halg

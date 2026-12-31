@@ -7,9 +7,9 @@ public import SemialgMoments.New.ArithVarOps
 # Arithmetic variation: corollaries and the checks of the hypothesis `VarInclusion`
 
 * Checks of `VarInclusion` (non-vacuity, guards, cross-check with `FiltVarFor`).
-* Theorem B: stability under `ℚ̄(t)[∂_t]`; Corollary 6.1 at `t = 0` (log degree `< n`, sharp);
-  Taylor truncations (Corollary 6.2, finite part; the `e^t` example, finite part);
-  sharpness of Proposition 3.2.
+* Theorem B: stability under `ℚ̄(t)[∂_t]`; Corollary 13.1 at `t = 0` (log degree `< n`, sharp);
+  Taylor truncations (Proposition 13.2, finite part; the `e^t` example, finite part);
+  sharpness of Proposition 4.5.
 -/
 
 @[expose] public section
@@ -226,7 +226,7 @@ theorem thmB_coeffIn {q : ℕ} (hV : VarInclusion (q + 1)) (hM : MassHyp q) (hE 
 
 /-- **Theorem B, "the bound persists after applying any operator in `ℚ̄(t)[∂_t]`".**  For
 `Δ ∈ 𝒱_{q+1}` and `D = Σ_i (p_i/q_i) ∂_t^i` with `p_i, q_i ∈ ℚ̄[t]`, `q_i ≠ 0`, the function `DΔ`
-has a convergent expansion (eqB) with coefficients in `π 𝒮_{q-j}`. -/
+has a convergent expansion (2.5) with coefficients in `π 𝒮_{q-j}`. -/
 theorem thmB_diffOp {q : ℕ} (hV : VarInclusion (q + 1)) (hM : MassHyp q) (hE : ExpHyp q)
     {Δ : ℝ → ℂ} (hΔ : InV (q + 1) Δ) (m : ℕ) (p r : Fin (m + 1) → Polynomial ℂ)
     (hp : ∀ i k, (p i).coeff k ∈ KZ.Qbar) (hr : ∀ i k, (r i).coeff k ∈ KZ.Qbar)
@@ -239,9 +239,9 @@ theorem thmB_diffOp {q : ℕ} (hV : VarInclusion (q + 1)) (hM : MassHyp q) (hE :
     (thmB_coeffIn hV hM hE hΔ).diffOp (piSub_antitone (q + 1)) m p r hp hr hr0
   exact ⟨e, k₀, J, g, hg, fun k j hj => mem_piSub_iff.1 (hc k j hj)⟩
 
-/-! ## Corollary 6.1 at `t = 0`, Taylor truncations, sharpness of Prop. 3.2 -/
+/-! ## Corollary 13.1 at `t = 0`, Taylor truncations, sharpness of Prop. 4.5 -/
 
-/-- **Corollary 6.1 at the initial point** (the content of `(T^e - 1)^n W = 0` at `t = 0`): in
+/-- **Corollary 13.1 at the initial point** (the content of `(T^e - 1)^n W = 0` at `t = 0`): in
 every expansion of every `Δ ∈ 𝒱_n` the log degree is at most `n - 1`.  Sharp by `inV_lerch_one`
 (log degree exactly `n - 1` in `𝒱_n`). -/
 theorem cor61_zero {n : ℕ} (hV : VarInclusion n) (hM : ∀ q, n = q + 1 → MassHyp q)
@@ -252,8 +252,8 @@ theorem cor61_zero {n : ℕ} (hV : VarInclusion n) (hM : ∀ q, n = q + 1 → Ma
   · exact h0
   · omega
 
-/-- **Taylor truncations** (Corollary 6.2, finite part; the `e^t` example, finite part).  A nonzero
-finite sum without logarithms whose coefficients are nonzero rational multiples of `2πi A`
+/-- **Taylor truncations** (Proposition 13.2, finite part; the `e^t` example, finite part).  A
+nonzero finite sum without logarithms whose coefficients are nonzero rational multiples of `2πi A`
 (`A ≠ 0`) lies in `𝒱_n` iff `n ≥ 1` and `A ∈ 𝒮_{n-1}`: it requires exactly `1 + ℓ(A)` variables,
 whatever the degree of truncation.  This applies to the Taylor polynomials of
 `2πi A (log(1+t))^q` and of `2πi e^t` (`A = 1`: they all lie in `𝒱_1`). -/
@@ -288,7 +288,7 @@ theorem inV_one_of_rational (T : Finset (ℚ × ℕ)) (hT0 : ∀ p ∈ T, p.2 = 
   rw [this]
   exact qbar_mul_mem_saSpan (by exact_mod_cast SubfieldClass.ratCast_mem KZ.Qbar (ρ p)) (one_mem_saSpan _)
 
-/-- **Sharpness of Proposition 3.2** (the remark after it): for `A ≠ 0`, the monomial
+/-- **Sharpness of Proposition 4.5** (the remark after it): for `A ≠ 0`, the monomial
 `r^β (log r)^j A` is a parameter integral in `q` variables (with the mass bound) iff
 `j + ℓ(A) ≤ q`. -/
 theorem inIM_monomial_iff {q : ℕ} (β : ℚ) (j : ℕ) {A : ℂ} (hA : A ≠ 0) :

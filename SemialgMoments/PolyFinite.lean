@@ -4,7 +4,7 @@ public import SemialgMoments.PolyThms
 public import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
-# Finitely many moments suffice (paper, Proposition 1.17)
+# Finitely many moments suffice (mass paper, Proposition 7.3)
 
 For `f = Σ_{i<k} c_i x^{a_i}`, the moment `∫ f^m` times a product of non-zero denominators is the
 value at `(a, c)` of a polynomial `finPoly n k m`, and Hilbert's basis theorem applies.
@@ -98,7 +98,7 @@ theorem exists_sum_monomial {n k : ℕ} {f : MvPolynomial (Fin n) ℂ} (hf : f.s
     Finset.sum_coe_sort f.support fun s => monomial s (f.coeff s)]
   exact f.as_sum
 
-/-- **Proposition 1.17.** For all `n, k, b` there is `N` such that every non-zero `f` in `n`
+/-- **Proposition 7.3.** For all `n, k, b` there is `N` such that every non-zero `f` in `n`
 variables with at most `k` monomials, of any degree, has a non-zero moment `∫ f^m`,
 `b ≤ m ≤ N`. -/
 theorem proposition_finite (n k b : ℕ) :

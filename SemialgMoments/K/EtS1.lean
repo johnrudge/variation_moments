@@ -612,7 +612,7 @@ lemma sa_KD {U : MvPolynomial (Fin N) ℂ} (hU : QbarCoeffs U) : SA kk (fun a =>
 
 end EtData
 
-/-- **S1 on `Y`** (paper, Proposition 3.3). -/
+/-- **S1 on `Y`** (mass paper, Proposition 4.3). -/
 theorem etKDFinite : EtKDFinite := fun _ _ S _ hU =>
   ⟨S.kd_finite hU, fun _ ha => mem_Qb.2 ((S.sa_KD hU).const_of_finite (S.kd_finite hU) ha)⟩
 

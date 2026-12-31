@@ -19,7 +19,7 @@ poles returns the germ itself; so `V = ℂ Y`, `W = 0`, and the claim holds triv
   `q(0) ≠ 0`; convergence is proved, not assumed (`exists_bound_of_mul_eq`).
 * `claimForDisc_expSum` — `M_m = Σ_a c_a a^m` (finite sum).
 * `claimFor_pair_of_algebraic` — **every semialgebraic pair with algebraic moments, not all zero,
-  whose generating function is algebraic over `ℂ(t)` satisfies `ClaimFor`** (by Theorem 1.10 (i)
+  whose generating function is algebraic over `ℂ(t)` satisfies `ClaimFor`** (by Theorem 1.6
   the generating function is then rational).
 * `branchSpaceClaim_iff_transcendental` — `BranchSpaceClaim` is equivalent to its restriction to
   pairs with transcendental generating function.
@@ -260,7 +260,7 @@ open BranchClaim Problem26
 
 /-- **The branch space claim for semialgebraic pairs with algebraic generating function.**  If the
 moments are algebraic numbers, not all zero, and `Σ M_m t^m` is algebraic over `ℂ(t)`, then by
-Theorem 1.10 (i) the moments are an exponential sum, the series is rational, and the claim holds
+Theorem 1.6 the moments are an exponential sum, the series is rational, and the claim holds
 with `V = ℂ Y`, `W = 0`. -/
 theorem claimForDisc_pair_of_algebraic (P : SemialgPair) (hm : ∀ m, P.moment m ∈ KZ.Qbar)
     (halg : IsAlgebraic (Polynomial ℂ) (PowerSeries.mk P.moment)) (hne : ∃ m, P.moment m ≠ 0) :

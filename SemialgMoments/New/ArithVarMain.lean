@@ -7,10 +7,10 @@ public import SemialgMoments.New.ArithVarConv
 public import SemialgMoments.New.ArithVarBranches
 
 /-!
-# Arithmetic variation: Proposition 3.2 and Theorems A, B, C
+# Arithmetic variation: Proposition 4.5 and Theorems A, B, C
 
-* `prop_moving_approx`, `prop_moving`, `prop_moving_nilR`: **Proposition 3.2**.  If `P ∈ ℐ_q`
-  (presentation `K` with the mass bound of Lemma 2.1) then the coefficient of `r^β (log r)^j` in
+* `prop_moving_approx`, `prop_moving`, `prop_moving_nilR`: **Proposition 4.5**.  If `P ∈ ℐ_q`
+  (presentation `K` with the mass bound of Lemma 4.3) then the coefficient of `r^β (log r)^j` in
   any expansion of `P` lies in `𝒮_{q-j}` (and vanishes for `j > q`).
 * `thmB_coeff`, `thmB`, `thmB_finite_iff`: **Theorem B** from the hypothesis `VarInclusion`.
 * `thmC_iff`, `thmC`: **Theorem C** from the hypothesis `VarInclusion`.
@@ -24,9 +24,9 @@ namespace SemialgMoments.ArithVar
 open Complex Filter Topology Set MeasureTheory Problem26 Asymptotics
 open OAI.NumberTheory.Transcendence
 
-/-! ## Proposition 3.2 -/
+/-! ## Proposition 4.5 -/
 
-/-- **Proposition 3.2, finite-approximant form.**  Let `P ∈ ℐ_q` be given by `K` satisfying the
+/-- **Proposition 4.5, finite-approximant form.**  Let `P ∈ ℐ_q` be given by `K` satisfying the
 mass bound.  If near `0+`, `P(r) = Σ_{(β',l) ∈ T} a_{β',l} r^{β'} (log r)^l + O(r^{β+η})`, `η > 0`,
 then `a_{β,j} ∈ 𝒮_{q-j}`, and `a_{β,j} = 0` for `j > q`. -/
 theorem prop_moving_approx {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P : ℝ → ℂ}
@@ -39,7 +39,7 @@ theorem prop_moving_approx {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P : �
   have := coeff_mem_of_mellinSide hK hM β _ _ hside j (Finset.le_sup (f := Prod.snd) hj)
   simpa only [hj, ite_true] using this
 
-/-- **Proposition 3.2 for finite sums.** -/
+/-- **Proposition 4.5 for finite sums.** -/
 theorem prop_moving_nilR {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P : ℝ → ℂ}
     (hK : ParamRep q K P) (hM : MassBound K) (T : Finset (ℚ × ℕ)) (c : ℚ × ℕ → ℂ)
     (hP : ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ), P r = nilR T c r) (p : ℚ × ℕ) (hp : p ∈ T) :
@@ -72,7 +72,7 @@ theorem plPartial_eq_nilR {e : ℕ} (he : 0 < e) (k₀ K : ℤ) (J : ℕ) (c : �
     field_simp at this
     exact_mod_cast this
 
-/-- **Proposition 3.2.**  If `P ∈ ℐ_q` (presentation `K` with the mass bound) has the expansion
+/-- **Proposition 4.5.**  If `P ∈ ℐ_q` (presentation `K` with the mass bound) has the expansion
 `Σ c_{k,j} r^{k/e} (log r)^j`, then `c_{k,j} ∈ 𝒮_{q-j}`, and `c_{k,j} = 0` for `j > q`. -/
 theorem prop_moving {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P : ℝ → ℂ}
     (hK : ParamRep q K P) (hM : MassBound K) {e : ℕ} {k₀ : ℤ} {J : ℕ} {c : ℤ → ℕ → ℂ}
@@ -116,7 +116,7 @@ theorem coeff_scaled {q : ℕ} {K : (Fin (q + 1) → ℝ) → ℂ} {P Δ : ℝ �
   congr 1
   exact Finset.sum_congr rfl fun p _ => by ring
 
-/-- **The coefficient bound for elements of `2πi ℐ_{n-1}`** (with the mass bound of Lemma 2.1):
+/-- **The coefficient bound for elements of `2πi ℐ_{n-1}`** (with the mass bound of Lemma 4.3):
 the coefficients of a finite approximant lie in `π 𝒮_{n-1-j}`. -/
 theorem piSA_of_inTwoPiI {n : ℕ} {Δ : ℝ → ℂ} (hΔ : InTwoPiI n Δ)
     (hM : ∀ q, n = q + 1 → MassHyp q)
@@ -177,7 +177,7 @@ theorem piSA_of_plExp' {n : ℕ} {Δ : ℝ → ℂ} (hΔ : InTwoPiI n Δ)
 /-! ## Theorem B -/
 
 /-- **Theorem B, coefficient bound.**  Assume the geometric inclusion `𝒱_n ⊆ 2πi ℐ_{n-1}` and the
-mass bound of Lemma 2.1.  Then for every `Δ ∈ 𝒱_n` and EVERY expansion
+mass bound of Lemma 4.3.  Then for every `Δ ∈ 𝒱_n` and EVERY expansion
 `Δ ~ Σ c_{k,j} t^{k/e} (log t)^j`, `c_{k,j} ∈ π 𝒮_{n-1-j}` (in particular `c_{k,j} = 0` for
 `j ≥ n`). -/
 theorem thmB_coeff {n : ℕ} (hV : VarInclusion n) (hM : ∀ q, n = q + 1 → MassHyp q)
@@ -197,8 +197,8 @@ theorem ConvExp.const_mul {P : ℝ → ℂ} {e : ℕ} {k₀ : ℤ} {J : ℕ} {g 
     rw [hr', hr, Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by ring
 
-/-- **Theorem B, first part.**  Assume the geometric inclusion and both conclusions of Lemma 2.1
-in dimension `q = n - 1`.  Every `Δ ∈ 𝒱_{q+1}` has a convergent expansion (eqB), whose coefficients
+/-- **Theorem B, first part.**  Assume the geometric inclusion and both conclusions of Lemma 4.3
+in dimension `q = n - 1`.  Every `Δ ∈ 𝒱_{q+1}` has a convergent expansion (2.5), whose coefficients
 lie in `π 𝒮_{q-j}`.  (Uniqueness of the coefficients: `PLExp'.unique`.) -/
 theorem thmB {q : ℕ} (hV : VarInclusion (q + 1)) (hM : MassHyp q) (hE : ExpHyp q)
     {Δ : ℝ → ℂ} (hΔ : InV (q + 1) Δ) :

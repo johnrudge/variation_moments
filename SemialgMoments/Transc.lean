@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.PolarCoord
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-# Transcendental coefficients (paper, Proposition `prop:transc`)
+# Transcendental coefficients (mass paper, Proposition `prop:transc`)
 
 Continuous semialgebraic `φ, ψ` on `[0,1]³` such that `f = φ - (96/π) ψ` is non-zero almost
 everywhere and all moments `∫ f^m`, `m ≥ 1`, vanish.

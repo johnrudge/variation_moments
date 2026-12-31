@@ -6,7 +6,7 @@ public import Problem26.Thimble.E2
 /-!
 # S1 on `Y`: the weighted asymptotic critical values are finite in number and algebraic
 
-Proof of `EtKDFinite` (paper, Proposition 3.3), after `Problem26.S1.kd_finite`. The charts are
+Proof of `EtKDFinite` (mass paper, Proposition 4.3), after `Problem26.S1.kd_finite`. The charts are
 charts of `ℝ^{2N}` followed by the retraction `σ : O → Y`.
 -/
 
@@ -618,7 +618,7 @@ lemma sa_KD {U : MvPolynomial (Fin N) ℂ} (hU : QbarCoeffs U) : SA ∅ (fun a =
 
 end EtData
 
-/-- **S1 on `Y`** (paper, Proposition 3.3). -/
+/-- **S1 on `Y`** (mass paper, Proposition 4.3). -/
 theorem etKDFinite : EtKDFinite := fun _ _ S _ hU =>
   ⟨S.kd_finite hU, fun _ ha => mem_algebraicClosure_iff.2
     (SA.const_complex_empty_iff.mp ((S.sa_KD hU).const_of_finite (S.kd_finite hU) ha))⟩

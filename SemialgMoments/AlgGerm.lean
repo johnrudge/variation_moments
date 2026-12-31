@@ -3,7 +3,7 @@ module
 public import SemialgMoments.Jump
 
 /-!
-# An algebraic germ with algebraic coefficients is rational (analytic part of Theorem 1.10 (i))
+# An algebraic germ with algebraic coefficients is rational (analytic part of Theorem 1.6)
 -/
 
 open MeasureTheory Metric Set Filter Bornology Topology Problem26 Problem26.Thimble

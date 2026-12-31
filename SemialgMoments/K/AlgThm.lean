@@ -160,7 +160,7 @@ theorem principal_part_qbar {p q : Polynomial ℂ} (hp : QPoly p) (hq : QPoly q)
       rw [this, inv_pow]; field_simp
     rw [h4]; field_simp
 
-/-! ## Theorem 1.10 (i) -/
+/-! ## Theorem 1.6 -/
 
 variable {N : ℕ} {f g : (Fin N → ℝ) → ℂ} {R : ℝ}
 
@@ -424,7 +424,7 @@ theorem alg_nice (hpi : (Real.pi : ℂ)⁻¹ ∉ periodRing KR) (hn : Nice f g R
   rw [h4, circleIntegral.integral_fun_sum h5, Finset.sum_congr rfl h2, ← Finset.mul_sum] at h1
   exact (mul_left_cancel₀ Complex.two_pi_I_ne_zero h1).symm
 
-/-- **Theorem 1.10 (i).** If all moments of a semialgebraic pair are algebraic, and the generating
+/-- **Theorem 1.6.** If all moments of a semialgebraic pair are algebraic, and the generating
 function `Σ M_m t^m` is algebraic over `ℂ(t)`, then `Σ_m M_m s^{-m-1} = Σ_a c_a/(s-a)`, a finite
 sum with `a, c_a ∈ ℚ̄` and `c_a - μ(f = a) ∈ π𝒫`. -/
 theorem theorem_alg_i (hpi : (Real.pi : ℂ)⁻¹ ∉ periodRing KR) (P : SemialgPair KR) (hm : ∀ m, P.moment m ∈ Qb)
@@ -443,7 +443,7 @@ theorem theorem_alg_i (hpi : (Real.pi : ℂ)⁻¹ ∉ periodRing KR) (P : Semial
   · rw [← hT s ((le_max_right _ _).trans_lt hs), ← e]
     exact hasSum_Phi hn.meas_f hn.bd hn.int_g ((le_max_left _ _).trans_lt hs)
 
-/-- **Corollary 1.11.** Moments of a semialgebraic pair that are algebraic numbers with algebraic
+/-- **Corollary 1.7 (i).** Moments of a semialgebraic pair that are algebraic numbers with algebraic
 generating function are finite sums `Σ c_α α^m`, with `α, c_α ∈ ℚ̄`. -/
 theorem corollary_catalan (hpi : (Real.pi : ℂ)⁻¹ ∉ periodRing KR) {a : ℕ → ℂ} (ha : ∀ m, a m ∈ Qb)
     (halg : IsAlgebraic (Polynomial ℂ) (PowerSeries.mk a)) (P : SemialgPair KR)

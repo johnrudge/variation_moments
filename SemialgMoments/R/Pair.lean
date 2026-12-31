@@ -7,7 +7,7 @@ public import SemialgMoments.PairThms
 public import SemialgMoments.PolyDefs
 
 /-!
-# The growth theorem over `ℝ` (paper, Theorem 1.6)
+# The growth theorem over `ℝ` (mass paper, Theorem 1.8)
 
 * `SemialgSetR A`, `SemialgFunR f`, `SemialgPairR`: semialgebraic sets, functions and pairs with
   real coefficients (trusted definitions, Mathlib only; they follow `SemialgMoments.Defs`).
@@ -41,7 +41,7 @@ def SemialgFunR {n : ℕ} (f : (Fin n → ℝ) → ℂ) : Prop :=
     y (Fin.natAdd n 0) = (f fun i => y (Fin.castAdd 2 i)).re ∧
     y (Fin.natAdd n 1) = (f fun i => y (Fin.castAdd 2 i)).im}
 
-/-- A semialgebraic pair over `ℝ` (paper, Definition 1.1). `ℝ⁰` is a point of mass `1`. -/
+/-- A semialgebraic pair over `ℝ` (mass paper, Definition 1.1). `ℝ⁰` is a point of mass `1`. -/
 structure SemialgPairR where
   /-- number of terms -/
   r : ℕ
@@ -259,7 +259,7 @@ theorem SemialgPairR.moment_bound (P : SemialgPairR) :
   rw [← hm m, mul_comm]
   exact norm_moment_le hn.meas_f hn.bd hn.int_g m
 
-/-- **The growth theorem over `ℝ`** (paper, Theorem 1.6). -/
+/-- **The growth theorem over `ℝ`** (mass paper, Theorem 1.8). -/
 theorem theorem_growth_real (P : SemialgPairR) :
     limsupRoot P.moment = 0 ↔ ∃ m₀, ∀ m ≥ m₀, P.moment m = 0 := by
   refine ⟨fun h => ?_, limsupRoot_eventually_zero⟩

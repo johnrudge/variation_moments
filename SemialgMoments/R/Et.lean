@@ -60,14 +60,14 @@ def D (U : MvPolynomial (Fin N) ℂ) (Z : Fin N → ℂ) : ℝ :=
     S3.Nn (fun k => ∑ j, (weight (Z (S.c j)) : ℂ) * w j * S.E j Z k) ≤ gr Z ∧
     t = ‖∑ j, (weight (Z (S.c j)) : ℂ) * w j * S.dU U j Z‖}
 
-/-- The weighted asymptotic critical values of `U` on `Y` (paper, Proposition 3.3). -/
+/-- The weighted asymptotic critical values of `U` on `Y` (mass paper, Proposition 4.3). -/
 def KD (U : MvPolynomial (Fin N) ℂ) : Set ℂ :=
   {a | ∃ z : ℕ → (Fin N → ℂ), (∀ k, z k ∈ S.Y) ∧ Tendsto (fun k => S.D U (z k)) atTop (𝓝 0) ∧
     Tendsto (fun k => ev U (z k)) atTop (𝓝 a)}
 
 end EtData
 
-/-- A cube in a smooth affine variety, with its data (paper, Proposition 2.4). -/
+/-- A cube in a smooth affine variety, with its data (mass paper, Proposition 3.3). -/
 structure Piece where
   n : ℕ
   N : ℕ
@@ -91,11 +91,11 @@ end Piece
 
 /-! ## Statements of the geometric blocks -/
 
-/-- **S1 on `Y`** (paper, Proposition 3.3). -/
+/-- **S1 on `Y`** (mass paper, Proposition 4.3). -/
 def EtKDFinite : Prop := ∀ (n N : ℕ) (S : EtData n N) (U : MvPolynomial (Fin N) ℂ), QbarCoeffs U →
   (S.KD U).Finite ∧ S.KD U ⊆ (Qb : Set ℂ)
 
-/-- **S2 on `Y`: the push** (paper, Proposition 3.6; here for a cone bent by `mob c`). -/
+/-- **S2 on `Y`: the push** (mass paper, Proposition 4.5; here for a cone bent by `mob c`). -/
 def EtPush : Prop := ∀ (p : Piece) (c : ℂ), c ∈ Qb →
   (∀ x ∈ cube p.n, ‖c‖ * (‖ev p.U (p.q x)‖ + 1) ≤ 1 / 2) →
   ∀ (α₁ γ₁ γ₂ α₂ : ℝ), -Real.pi < α₁ → α₁ < γ₁ → γ₁ < γ₂ → γ₂ < α₂ →
@@ -108,7 +108,7 @@ def EtPush : Prop := ∀ (p : Piece) (c : ℂ), c ∈ Qb →
     (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ cube p.n, ‖c‖ * ‖ev p.U (P (t, x))‖ ≤ 3 / 4) ∧
     (∀ x ∈ cube p.n, mob c (ev p.U (P (1, x))) ∈ openCone γ₁ γ₂ → ‖ev p.U (P (1, x))‖ < δ)
 
-/-- **S3 in `ℂ^N`, preserving a closed `Y`** (paper, Proposition 3.7). -/
+/-- **S3 in `ℂ^N`, preserving a closed `Y`** (mass paper, Proposition 4.6). -/
 def EtContract : Prop := ∀ (N : ℕ) (Y : Set (Fin N → ℂ)), Geo.SA Set.univ (· ∈ Y) →
   ∀ f : MvPolynomial (Fin N) ℂ, QbarCoeffs f → ∀ c : ℂ, c ∈ Qb →
   ∀ γ₁ γ₂ : ℝ, -Real.pi < γ₁ → γ₁ < γ₂ → γ₂ ≤ Real.pi →
@@ -124,7 +124,7 @@ def EtContract : Prop := ∀ (N : ℕ) (Y : Set (Fin N → ℂ)), Geo.SA Set.uni
         ∀ s ∈ Set.Ico s₀ 1, ∀ z, ‖ev f z‖ < δ → ‖ev f (G (s, z))‖ < ε) ∧
       (∀ s ∈ Set.Ico (0 : ℝ) 1, ∀ z, ‖ev f (G (s, z))‖ ≤ max ‖ev f z‖ 1)
 
-/-- **S4 on `Y`: Stokes** for `X(U) B dz_1 ∧ … ∧ dz_n` (paper, proof of Theorem 3.2). -/
+/-- **S4 on `Y`: Stokes** for `X(U) B dz_1 ∧ … ∧ dz_n` (mass paper, proof of Theorem 4.2). -/
 def EtStokes : Prop := ∀ (n N : ℕ) (S : EtData n N) (U B : MvPolynomial (Fin N) ℂ), QbarCoeffs U →
   QbarCoeffs B → ∀ (T : ℚ) (P : (Fin (n + 1) → ℝ) → (Fin N → ℂ)), 0 < T → Geo.SA Set.univ P →
     ContinuousOn P (box n T) → (∀ u ∈ box n T, P u ∈ S.Y) →
@@ -137,7 +137,7 @@ def EtStokes : Prop := ∀ (n N : ℕ) (S : EtData n N) (U B : MvPolynomial (Fin
           - ∫ x in cube n, X (ev U (P (Fin.cons 0 x))) * ev B (P (Fin.cons 0 x))
               * etFaceDet S.c P 0 x
 
-/-- A thimble current of the functional `ν` on `reg a ω c γ₁ γ₂` (paper, Definition 3.1). -/
+/-- A thimble current of the functional `ν` on `reg a ω c γ₁ γ₂` (mass paper, Definition 4.1). -/
 def HasThimble (ν : (ℂ → ℂ) → ℂ) (a ω c : ℂ) (γ₁ γ₂ : ℝ) : Prop :=
   ∃ (N : ℕ) (F g : (Fin N → ℝ) → ℂ), Geo.SA Set.univ F ∧ Geo.SA Set.univ g ∧
     (∀ K, IsCompact K → K ⊆ reg a ω c γ₁ γ₂ → IntegrableOn g (F ⁻¹' K)) ∧
@@ -148,13 +148,13 @@ def HasThimble (ν : (ℂ → ℂ) → ℂ) (a ω c : ℂ) (γ₁ γ₂ : ℝ) :
 def GoodAngles (γ₁ γ₂ : ℝ) : Prop := -Real.pi < γ₁ ∧ γ₁ < γ₂ ∧ γ₂ < Real.pi ∧ γ₂ - γ₁ < Real.pi ∧
   Complex.exp (γ₁ * Complex.I) ∈ Qb ∧ Complex.exp (γ₂ * Complex.I) ∈ Qb
 
-/-- **Thimble theorem for one piece** (paper, Theorem 3.2). -/
+/-- **Thimble theorem for one piece** (mass paper, Theorem 4.2). -/
 def EtThimble : Prop := ∀ (p : Piece) (a ω c : ℂ), a ∈ Qb → ω ∈ Qb → ω ≠ 0 →
   c ∈ Qb → (∀ x ∈ cube p.n, ‖c‖ * (‖ω * (ev p.U (p.q x) - a)‖ + 1) ≤ 1 / 2) →
   ∀ γ₁ γ₂ : ℝ, GoodAngles γ₁ γ₂ → (∀ s ∈ cReg a ω c γ₁ γ₂, s ∉ p.S.KD p.U) →
     HasThimble p.int a ω c γ₁ γ₂
 
-/-- **Decomposition into pieces** (paper, Lemma 2.3 and Proposition 2.4). -/
+/-- **Decomposition into pieces** (mass paper, Lemma 3.1 and Proposition 3.3). -/
 def PieceDecomp : Prop := ∀ (N : ℕ) (f g : (Fin N → ℝ) → ℂ), Geo.SA Set.univ f → Geo.SA Set.univ g →
   (∀ m : ℕ, Integrable (fun x => f x ^ m * g x)) →
   ∃ (r : ℕ) (p : Fin r → Piece), ∀ X : ℂ → ℂ, Measurable X →

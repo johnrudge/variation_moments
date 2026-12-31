@@ -341,7 +341,7 @@ theorem HasThimble.affine {ν ν' : (ℂ → ℂ) → ℂ} {a ω c : ℂ} (ha : 
   · have := hR' u (right_ne_zero_of_mul hu)
     rwa [hback, ← one_mul (F u), ← sub_zero (F u)]
 
-/-- **Thimble theorem for one piece** (paper, Theorem 3.2) from the blocks. -/
+/-- **Thimble theorem for one piece** (mass paper, Theorem 4.2) from the blocks. -/
 theorem etThimble_of_blocks (h1 : EtKDFinite) (h2 : EtPush) (h3 : EtContract) (h4 : EtStokes) :
     EtThimble := by
   intro p a ω c ha hωq hω hc hcU γ₁ γ₂ hγ hKD

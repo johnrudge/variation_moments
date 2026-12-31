@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
-# Superexponentially small moments vanish (paper, Theorem 1.6, for a pair over `ℝ_alg`)
+# Superexponentially small moments vanish (mass paper, Theorem 1.8, for a pair over `ℝ_alg`)
 -/
 
 open MeasureTheory Metric Set Filter Topology Problem26 Problem26.Thimble

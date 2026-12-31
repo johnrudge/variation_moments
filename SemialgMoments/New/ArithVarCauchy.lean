@@ -5,7 +5,7 @@ public import SemialgMoments.New.CurveContourCross
 public import SemialgMoments.Monodromy.Continuation
 
 /-!
-# Arithmetic variation: a prescribed change around an endpoint (Lemma 2.2, analytic part)
+# Arithmetic variation: a prescribed change around an endpoint (Lemma 5.1, analytic part)
 
 For `Pc` holomorphic near the real segment `[a, b]`, the Cauchy transform
 `cauJ Pc a b t = -∫_a^b Pc(u)/(u - t) du` is holomorphic off `[a, b]`
@@ -175,7 +175,7 @@ theorem cau_local {Pc : ℂ → ℂ} {a b r : ℝ} (hr0 : 0 < r) (hrb : r < b - 
 /-- The time `1/2` of the unit interval. -/
 def cauHalf : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- **Lemma 2.2 (analytic part).**  The Cauchy transform of a holomorphic density on `[a, b]`
+/-- **Lemma 5.1 (analytic part).**  The Cauchy transform of a holomorphic density on `[a, b]`
 changes by `2πi · Pc` after one positive circuit about the left endpoint `a`. -/
 theorem exists_cauJ_continuation {Pc : ℂ → ℂ} {a b r : ℝ} (hab : a < b) (hr0 : 0 < r)
     (hrb : r < b - a)

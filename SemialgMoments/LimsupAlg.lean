@@ -3,7 +3,7 @@ module
 public import SemialgMoments.PairThms
 
 /-!
-# The upper limit `limsup |M_m|^{1/m}` is algebraic (paper, Theorem 1.6, last sentence)
+# The upper limit `limsup |M_m|^{1/m}` is algebraic (mass paper, Theorem 1.8, last sentence)
 
 If the circle `|s| = ρ` misses the exceptional set of the thimble theorem, the germ
 `Σ M_m s^{-m-1}` continues across every point of the circle, hence to `|s| > ρ - δ`, and the moments
@@ -400,7 +400,7 @@ theorem isAlgebraic_norm {e : ℂ} (he : IsAlgebraic ℚ e) : IsAlgebraic ℚ �
     (isAlgebraic_algebraMap_iff (R := ℚ) (A := ℂ) Complex.ofReal_injective).1 h2
   exact h3.of_pow two_pos
 
-/-- **Theorem 1.6**, last sentence: `limsup |M_m|^{1/m}` is an algebraic number. -/
+/-- **Theorem 1.8**, last sentence: `limsup |M_m|^{1/m}` is an algebraic number. -/
 theorem theorem_growth_algebraic (P : SemialgPair) : IsAlgebraic ℚ (limsupRoot P.moment) := by
   obtain ⟨M, f, g, R, hn, hm, -⟩ := P.exists_nice
   have hfun : mom f g = P.moment := funext hm

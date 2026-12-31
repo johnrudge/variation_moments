@@ -3,7 +3,7 @@ module
 public import SemialgMoments.New.ArithVarDefs
 
 /-!
-# Arithmetic variation: convergent expansions of the shape (eqB)
+# Arithmetic variation: convergent expansions of the shape (2.5)
 
 * `ConvExp.holExt'`: a convergent Puiseux–log expansion extends holomorphically to a slit disc.
 * `PLExp'`: the correct asymptotic notion (remainder after the exponents `< K/e` is

@@ -14,7 +14,7 @@ Definitions for the formalisation of the paper.
   cube `Q_q`; a function on the cube is extended by zero, and conversely `ℝ^q` is mapped to the
   cube by a coordinatewise semialgebraic change of variables, as in the paper's remark on
   unbounded domains.)
-* `MassBound K`: the weighted mass bound of Lemma 2.1, `∫_0^ε ∫ r^L |K(r,x)| dx dr < ∞`.
+* `MassBound K`: the weighted mass bound of Lemma 4.3, `∫_0^ε ∫ r^L |K(r,x)| dx dr < ∞`.
 * `HasPres n M`: the sequence `M` has a presentation of dimension at most `n`; `mdim`.
 * `ell A`: the level `ℓ(A) = min {q : A ∈ 𝒮_q}`.
 * `VarOf M Δ`, `InV n Δ`: the class `𝒱_n` of germs on `0 < t ≪ 1` of differences of two
@@ -24,7 +24,7 @@ Definitions for the formalisation of the paper.
 * `InTwoPiI n Δ`: `Δ ∈ 2πi ℐ_{n-1}` (zero space for `n = 0`); `VarInclusion n`: the geometric
   inclusion `𝒱_n ⊆ 2πi ℐ_{n-1}` of Theorem A, stated here as a `Prop`; it is **proved** for every
   `n` in `Families/LiftProof.lean` (`LiftProof.varInclusion_all`).
-* `MassHyp q`, `ExpHyp q`: the two conclusions of Lemma 2.1 (Cluckers–Miller), stated as `Prop`s.
+* `MassHyp q`, `ExpHyp q`: the two conclusions of Lemma 4.3 (Cluckers–Miller), stated as `Prop`s.
   `MassHyp q` is proved for every `q` (`massHyp`, in `MassHypCor`).  `ExpHyp q` is proved for `q = 0`
   (`expHyp_zero`); for presentations with a continuous germ the expansion is proved for every `q`
   (`ExpHypC`, via `Families/CoreMProof.lean`), which is what Theorem B needs (`thmB_uncond`).
@@ -58,7 +58,7 @@ def InIK (k : Set ℝ) (q : ℕ) (P : ℝ → ℂ) : Prop := ∃ K : (Fin (q + 1
 /-- `P ∈ ℐ_q` (as a germ at `0+`). -/
 def InI (q : ℕ) (P : ℝ → ℂ) : Prop := InIK ∅ q P
 
-/-- The weighted mass bound of Lemma 2.1: for some `L` and `ε > 0`,
+/-- The weighted mass bound of Lemma 4.3: for some `L` and `ε > 0`,
 `∫_0^ε ∫ r^L |K(r, x)| dx dr < ∞` (joint integrability on `ℝ^{q+1}`, the same by Tonelli). -/
 def MassBound {q : ℕ} (K : (Fin (q + 1) → ℝ) → ℂ) : Prop :=
   ∃ (L : ℕ) (ε : ℝ), 0 < ε ∧
@@ -68,7 +68,7 @@ def MassBound {q : ℕ} (K : (Fin (q + 1) → ℝ) → ℂ) : Prop :=
 def InIM (q : ℕ) (P : ℝ → ℂ) : Prop :=
   ∃ K : (Fin (q + 1) → ℝ) → ℂ, ParamRep q K P ∧ MassBound K
 
-/-- **Lemma 2.1, mass bound** (Cluckers–Miller): every presentation of an element of `ℐ_q`
+/-- **Lemma 4.3, mass bound** (Cluckers–Miller): every presentation of an element of `ℐ_q`
 satisfies the weighted mass bound.  Proved for every `q` in `massHyp` (`MassHypCor`). -/
 def MassHyp (q : ℕ) : Prop :=
   ∀ (K : (Fin (q + 1) → ℝ) → ℂ) (P : ℝ → ℂ), ParamRep q K P → MassBound K
@@ -81,7 +81,7 @@ def plPartial (e : ℕ) (k₀ K : ℤ) (J : ℕ) (c : ℤ → ℕ → ℂ) (r : 
     c k j * ((r ^ ((k : ℝ) / (e : ℝ)) : ℝ) : ℂ) * ((Real.log r : ℝ) : ℂ) ^ j
 
 /-- `P(r) ~ Σ_{k ≥ k₀} Σ_{j ≤ J} c_{k,j} r^{k/e} (log r)^j` as `r → 0+`: an asymptotic expansion of
-the shape (eqB).  The coefficient of `r^β (log r)^j` is `c (e β) j`.
+the shape (2.5).  The coefficient of `r^β (log r)^j` is `c (e β) j`.
 
 WARNING: this remainder condition `O(r^{K/e})` is too strong when a logarithm occurs at the
 exponent `K/e` (`cex_not_plExp` in `ArithVarConv`: `r log r` has no `PLExp`).  The notion used in
@@ -92,7 +92,7 @@ structure PLExp (P : ℝ → ℂ) (e : ℕ) (k₀ : ℤ) (J : ℕ) (c : ℤ → 
   asymp : ∀ K : ℤ, (fun r : ℝ => P r - plPartial e k₀ K J c r) =O[𝓝[>] (0 : ℝ)]
     fun r : ℝ => r ^ ((K : ℝ) / (e : ℝ))
 
-/-- A convergent expansion of the shape (eqB): `P(r) = Σ_{j ≤ J} (log r)^j r^{k₀/e} g_j(r^{1/e})`
+/-- A convergent expansion of the shape (2.5): `P(r) = Σ_{j ≤ J} (log r)^j r^{k₀/e} g_j(r^{1/e})`
 with each `g_j` holomorphic at `0`, i.e. each coefficient of `(log r)^j` is a convergent Laurent
 series in `r^{1/e}`. -/
 structure ConvExp (P : ℝ → ℂ) (e : ℕ) (k₀ : ℤ) (J : ℕ) (g : ℕ → ℂ → ℂ) : Prop where
@@ -106,8 +106,8 @@ structure ConvExp (P : ℝ → ℂ) (e : ℕ) (k₀ : ℤ) (J : ℕ) (g : ℕ �
 def convCoeff (g : ℕ → ℂ → ℂ) (k₀ : ℤ) (k : ℤ) (j : ℕ) : ℂ :=
   if k₀ ≤ k then iteratedDeriv (k - k₀).toNat (g j) 0 / ((k - k₀).toNat.factorial : ℂ) else 0
 
-/-- **Lemma 2.1, expansion** (Cluckers–Miller, Puiseux), as a `Prop`: every element of `ℐ_q`
-has a convergent expansion of the shape (eqB).  Proved for `q = 0` (`expHyp_zero`).  The variant
+/-- **Lemma 4.3, expansion** (Cluckers–Miller, Puiseux), as a `Prop`: every element of `ℐ_q`
+has a convergent expansion of the shape (2.5).  Proved for `q = 0` (`expHyp_zero`).  The variant
 `ExpHypC` (continuous germ), which suffices for Theorem B, is proved for every `q`
 (`Families/CoreMProof.lean`). -/
 def ExpHyp (q : ℕ) : Prop :=
@@ -167,7 +167,7 @@ def VarInclusion (n : ℕ) : Prop := ∀ Δ : ℝ → ℂ, InV n Δ → InTwoPiI
 def circA (a r : ℝ) (s : unitInterval) : ℂ :=
   (a : ℂ) - r * exp (2 * Real.pi * I * ((s : ℝ) : ℂ))
 
-/-! ## The Mellin side (interface between the analytic and the semialgebraic halves of Prop. 3.2) -/
+/-! ## The Mellin side (interface between the analytic and the semialgebraic halves of Prop. 4.5) -/
 
 /-- The truncated Mellin transform `∫_0^ε r^{w-β-1} P(r) dr`. -/
 def mellinTr (P : ℝ → ℂ) (β : ℚ) (ε : ℝ) (w : ℝ) : ℂ :=

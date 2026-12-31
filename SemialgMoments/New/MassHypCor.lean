@@ -77,7 +77,7 @@ theorem thmB_coeffIn_of_var {q : ℕ} (hV : VarInclusion (q + 1)) (hE : ExpHyp q
     {Δ : ℝ → ℂ} (hΔ : InV (q + 1) Δ) : CoeffIn (piSub (q + 1)) Δ :=
   thmB_coeffIn hV (massHyp q) hE hΔ
 
-/-- Corollary 6.1 at `t = 0` (log degree `< n`), given only `VarInclusion n`. -/
+/-- Corollary 13.1 at `t = 0` (log degree `< n`), given only `VarInclusion n`. -/
 theorem cor61_zero_of_var {n : ℕ} (hV : VarInclusion n)
     {Δ : ℝ → ℂ} (hΔ : InV n Δ) {e : ℕ} {k₀ : ℤ} {J : ℕ} {c : ℤ → ℕ → ℂ}
     (h : PLExp' Δ e k₀ J c) (k : ℤ) (hk : k₀ ≤ k) (j : ℕ) (hj : j ≤ J) (hjn : n ≤ j) :

@@ -121,7 +121,7 @@ theorem re_integral {K : (Fin (q + 1) → ℝ) → ℂ} (hK : Geo.SA ∅ K) {L :
   · rw [integral_neg, integral_div, hP u h]; rfl
   · simp
 
-/-- **Lemma 2.2, as a statement about `VarOf`.**  If `Σ M_m t^m = σ·(-∫_a^b Pc(u)/(u-t) du) +
+/-- **Lemma 5.1, as a statement about `VarOf`.**  If `Σ M_m t^m = σ·(-∫_a^b Pc(u)/(u-t) du) +
 Tail(t)` on `‖t‖ < a`, with `Pc` holomorphic on the slit disc of radius `b` and `Tail` holomorphic
 on the closed disc of radius `a + r`, then `σ · 2πi · Pc` is a difference of two branches: the
 branch obtained by one positive circuit about `a` from the base point `a - r`, minus the original
@@ -185,7 +185,7 @@ theorem varOf_cauchy {M : ℕ → ℂ} {Pc Tail : ℂ → ℂ} {a b r : ℝ} (σ
   · exact Eventually.of_forall fun t => by ring
 
 /-- **Theorem A, the inclusion `2πi ℐ_q ⊆ 𝒱_{q+1}`.**  For `P ∈ ℐ_q` given by `K`, with the two
-conclusions of Lemma 2.1 for it (the mass bound for `K`, and — a consequence of the convergent
+conclusions of Lemma 4.3 for it (the mass bound for `K`, and — a consequence of the convergent
 expansion, `ConvExp.holExt'` — a holomorphic extension of `P` to a slit disc), `2πi P ∈ 𝒱_{q+1}`.
 The presentation is a single term on `[a, b] × ℝ^q` with observable `1/u`, and the two branches
 differ by one positive circuit about `a`. -/

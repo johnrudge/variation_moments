@@ -7,9 +7,9 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.Algebraic.Integral
 
 /-!
-# Consequences of Theorem 1.10: basic tools
+# Consequences of Theorems 1.6 and 1.9 of the mass paper: basic tools
 
-* `alg_ii_family`, `alg_ii_polytope`: Theorem 1.10 (ii) for finite unions of polytopes (several
+* `alg_ii_family`, `alg_ii_polytope`: Theorem 1.9 (ii) for finite unions of polytopes (several
   dimensions at once, respectively one polytope union), with an arbitrary polynomial weight.
 * `PS`: elementary facts on power series which are algebraic over `k[t]`, `k ⊆ ℂ`; in particular
   `PS.coeff_mem` : the coefficients of a power series which is algebraic over
@@ -23,9 +23,9 @@ noncomputable section
 
 namespace SemialgMoments
 
-/-! ## Theorem 1.10 (ii) for polytopes -/
+/-! ## Theorem 1.9 (ii) for polytopes -/
 
-/-- **Theorem 1.10 (ii) for families of polytope unions**: for non-constant polynomials `f_i` on
+/-- **Theorem 1.9 (ii) for families of polytope unions**: for non-constant polynomials `f_i` on
 finite unions of polytopes `A_i ⊆ ℝ^{n_i}`, if `M_m = Σ_i ∫_{A_i} f_i^m h_i` is not identically zero,
 then `Σ_m M_m t^m` is transcendental over `ℂ(t)`. -/
 theorem alg_ii_family {r : ℕ} {n : Fin r → ℕ} {A : ∀ i, Set (Fin (n i) → ℝ)}
@@ -57,7 +57,7 @@ theorem alg_ii_family {r : ℕ} {n : Fin r → ℕ} {A : ∀ i, Set (Fin (n i) �
   simp_rw [hM'] at hne ⊢
   exact theorem_alg_ii _ _ (fun j => hf' _ _) hne
 
-/-- **Theorem 1.10 (ii) for a polytope union** `A` with a polynomial weight `h`. -/
+/-- **Theorem 1.9 (ii) for a polytope union** `A` with a polynomial weight `h`. -/
 theorem alg_ii_polytope {n : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
     (f h : MvPolynomial (Fin n) ℂ) (hf : ∀ c, f ≠ MvPolynomial.C c)
     (hne : ∃ m : ℕ, ∫ x in A, evR f x ^ m * evR h x ≠ 0) :

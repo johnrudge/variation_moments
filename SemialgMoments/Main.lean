@@ -16,7 +16,14 @@ public import SemialgMoments.Disc
 /-!
 # Vanishing moments of semialgebraic measures: the main theorems
 
-The theorems of the paper, with its numbering and without auxiliary hypotheses.
+The theorems of the companion paper on `mass_moments` (the "mass paper"), without auxiliary
+hypotheses. The names of the theorems below keep the numbering of an earlier version of that paper.
+The present numbers are: `thm_1_6` is Theorem 1.8; `cor_1_7`, `thm_1_8_i`, `thm_1_8_ii`,
+`thm_1_8_iii` and `thm_1_10_ii` belong to Theorem 1.9; `cor_1_9` is Corollary 1.10; `thm_1_10_i` is
+Theorem 1.6; `cor_1_11` is Corollary 1.7 (i); `thm_1_12_*` is Theorem 1.11; `thm_1_13` is
+Theorem 1.12; `thm_1_14` is Theorem 1.13; `cor_1_15` is Corollary 1.14; `prop_1_17` is
+Proposition 7.3; `thm_1_18` is Theorem 7.5; `prop_1_19` is Proposition 10.1; `thm_6_2` belongs to
+Theorem 10.4. The comments in this library use the present numbers.
 
 Definitions needed to read the statements:
 `Defs` (`SemialgSet`, `SemialgFun`, `SemialgPair`, `moment`, `mass`, `piP c : c ∈ π𝒫`),
@@ -183,7 +190,7 @@ theorem cor_1_15 {n : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
 /-! ## Further results -/
 
 open scoped Nat in
-/-- The transcendence of the function in Corollary 1.16 (not the statements on E-functions). -/
+/-- The transcendence of the exponential generating function (not the statements on E-functions). -/
 theorem cor_1_16 {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ)
     (hf : ∀ i c, f i ≠ MvPolynomial.C c) (hne : ∃ m, polyMoment f h m ≠ 0) :
     (∀ t : ℂ, HasSum (fun m => polyMoment f h m / (m ! : ℂ) * t ^ m)

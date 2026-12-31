@@ -10,12 +10,12 @@ public import Mathlib.Analysis.MeanInequalities
 `q ∈ ℂ[x, y]` with `deg q < d`. `L = factorialL`. The ratios
 `ρ_ℓ = L(f^{2ℓ}) / (c^{2ℓ} L(R^{2ℓ}))` satisfy:
 
-* `factorial_realTop_weak` (Theorem 1.2): along a subsequence for which the probability measures
-  `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` converge weakly to `ν`, `ν` is carried by the maximisers of `|R|` on the
-  simplex and `ρ_ℓ → ∫ exp(q_{d-1}(τ,0) / (d c R(τ))) dν`.
-* `factorial_realTop_const` (Corollaries 1.2A, 1.2C): if `q_{d-1}(τ,0)/(d c R(τ)) = w` at all
+* `factorial_realTop_weak` (the asymptotic theorem): along a subsequence for which the probability
+  measures `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` converge weakly to `ν`, `ν` is carried by the maximisers of
+  `|R|` on the simplex and `ρ_ℓ → ∫ exp(q_{d-1}(τ,0) / (d c R(τ))) dν`.
+* `factorial_realTop_const`: if `q_{d-1}(τ,0)/(d c R(τ)) = w` at all
   maximisers then `ρ_ℓ → exp w`.
-* `factorial_realTop_halfPlane` (Corollary 1.2B, generalised): if the values
+* `factorial_realTop_halfPlane`: if the values
   `u exp(q_{d-1}(τ,0)/(d c R(τ)))` at the maximisers are in the open right half plane, then
   `L(f^{2ℓ}) ≠ 0` for all large `ℓ`.
 -/

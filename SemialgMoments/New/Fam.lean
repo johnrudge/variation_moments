@@ -12,7 +12,7 @@ public import SemialgMoments.Bridge
   empty interior.
 * `VolumeTame r`: the consequence of the theorem of Comte, Lion and Rolin which is used here.
   In this file it is a **hypothesis**. It is proved in `New/VolTameMain.lean` (`volumeTame`).
-* `lemma_10_1`, `family_ae`: Lemma 10.1 and Proposition 1.18, under `VolumeTame r`.
+* `lemma_10_1`, `family_ae`: Lemma 10.3 and Proposition 10.2, under `VolumeTame r`.
 -/
 
 open MeasureTheory Set Filter Topology Problem26
@@ -343,7 +343,7 @@ theorem family_algebraic {t : Fin r → ℝ} (ht : ∀ i, IsAlgebraic ℚ (t i))
     ¬ ∃ m₀, ∀ m ≥ m₀, P.moment t m = 0 :=
   not_vanish_of P hs (inv_pi_not_mem_of_algebraic ht) h0
 
-/-- **Proposition 1.18, weak form (unconditional).** If the mass of `{f_t ≠ 0}` is a semialgebraic
+/-- **Proposition 10.2, weak form (unconditional).** If the mass of `{f_t ≠ 0}` is a semialgebraic
 function of `t` which is not zero for almost every `t`, then the set of `t` for which the moments
 vanish eventually has empty interior. -/
 theorem family_interior (hs : SemialgFun fun t => P.mass t {0}ᶜ)
@@ -385,7 +385,7 @@ theorem volume_fibre_mem {r N : ℕ} {t : Fin r → ℝ} {A : Set (Fin (r + N) �
   rw [integral_indicator hm, setIntegral_const] at h4
   simpa [Measure.real] using h4
 
-/-- **Lemma 10.1**, under the hypothesis `VolumeTame r`. -/
+/-- **Lemma 10.3**, under the hypothesis `VolumeTame r`. -/
 theorem lemma_10_1 {r : ℕ} (hV : VolumeTame r) :
     ∀ᵐ t : Fin r → ℝ, (Real.pi : ℂ)⁻¹ ∉ K.periodRing (paramField t) := by
   let Z : (Σ N : ℕ, List (List (MvPolynomial (Fin (r + N)) KZ.RealAlg × Bool)) ×
@@ -415,7 +415,7 @@ theorem lemma_10_1 {r : ℕ} (hV : VolumeTame r) :
   obtain ⟨N, A, B, ⟨a, rfl⟩, ⟨b, rfl⟩, h⟩ := exists_volumes ht.1
   exact mem_iUnion.2 ⟨⟨N, a, b⟩, h⟩
 
-/-- **Proposition 1.18**, under the hypothesis `VolumeTame r`. -/
+/-- **Proposition 10.2**, under the hypothesis `VolumeTame r`. -/
 theorem family_ae {r : ℕ} (hV : VolumeTame r) (P : SemialgFamily r)
     (hs : SemialgFun fun t => P.mass t {0}ᶜ) (h0 : ∀ᵐ t : Fin r → ℝ, P.mass t {0}ᶜ ≠ 0) :
     ∀ᵐ t : Fin r → ℝ, ¬ ∃ m₀, ∀ m ≥ m₀, P.moment t m = 0 := by

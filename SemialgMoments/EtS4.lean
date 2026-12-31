@@ -4,7 +4,7 @@ public import SemialgMoments.Et
 public import Problem26.S4.Bridge
 
 /-!
-# S4 on `Y`: Stokes (paper, proof of Theorem 3.2)
+# S4 on `Y`: Stokes (mass paper, proof of Theorem 4.2)
 
 As in `Problem26/S4/Bridge.lean`: rescale time, realify `Z = (U∘Q, Q) ∈ ℂ^{N+1}`, take the
 coefficient `a = X(z₀) B(z₁, …, z_N)` and the covectors `dz_{c j}`. Along `Y` the differentials of

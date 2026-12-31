@@ -201,7 +201,7 @@ lemma sum {ι : Type*} (s : Finset ι) {I : ι → ℝ → ℂ} (h : ∀ i ∈ s
     simpa only [Finset.sum_insert hi] using h.1.add (ih h.2)
 
 /-- **The limit of `w · A(w)` is a period** (compare the end of the proof of Theorem 6.5 in the
-paper). -/
+cube paper). -/
 theorem mem_of_tendsto (hw₀ : 0 < w₀) (hI : PeriodRep w₀ I) {A : ℝ → ℂ}
     (hA : AnalyticOnNhd ℝ A (Ioi 0)) (hAI : ∀ w, w₀ ≤ w → A w = I w) {L : ℂ}
     (hL : Tendsto (fun w : ℝ => (w : ℂ) * A w) (𝓝[>] 0) (𝓝 L)) : L ∈ (periodRing KR) := by

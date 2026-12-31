@@ -103,7 +103,7 @@ theorem bridgeTwo_rational (P : SemialgPair) (r : RatFunc ℂ) (h : P.GermIs r) 
   (theorem_rational_moments P r h).2 m
 
 /-- **The algebraic-transform claim when the moments are algebraic numbers** (the setting of Theorem
-1.10(i)). -/
+1.6 of the mass paper). -/
 theorem bridgeTwo_of_qbar_moments (P : SemialgPair) (hm : ∀ m, P.moment m ∈ KZ.Qbar)
     (halg : P.AlgebraicGerm) (m : ℕ) : piP (P.momentStar m) := by
   classical
@@ -139,7 +139,7 @@ theorem bridgeTwo_of_fixedDimension (h : FixedDimensionStatement) : BridgeTwoSta
 
 /-- **The lower bound on the dimension, conditional on the fixed-dimension claim.**  If `H` is
 algebraic and `M*_0 = π^k` with `k ≥ 1`, then some summand has at least `k` variables: the
-fixed-dimension claim puts `π^{k-1}` in `𝒮_{n-1}`, and Corollary 10.2 (`pi_pow_mem_saSpan_iff`,
+fixed-dimension claim puts `π^{k-1}` in `𝒮_{n-1}`, and Proposition 6.1 (3) (`pi_pow_mem_saSpan_iff`,
 proved) forbids that for `n < k`. -/
 theorem fixedDimension_pi_pow_bound (h : FixedDimensionStatement) {n k : ℕ} (hn : 1 ≤ n)
     (hk : 1 ≤ k) (P : SemialgPair) (hN : ∀ i, P.N i ≤ n) (halg : P.AlgebraicGerm)

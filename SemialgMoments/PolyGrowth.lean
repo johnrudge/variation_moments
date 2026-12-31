@@ -47,7 +47,7 @@ theorem polyMoment_bound {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomia
   refine h3.trans (le_of_eq ?_)
   ring
 
-/-- **Theorem 1.8 (ii)**: if no `f_i` is zero and `M_m ≠ 0` for some `m ≥ 0`, then
+/-- **Theorem 1.9 (iii)**: if no `f_i` is zero and `M_m ≠ 0` for some `m ≥ 0`, then
 `limsup |M_m|^{1/m} > 0`. -/
 theorem theorem_poly_ii (hG : PolyGrowth) {r : ℕ} {n : Fin r → ℕ}
     (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ) (hf : ∀ i, f i ≠ 0)
@@ -57,7 +57,8 @@ theorem theorem_poly_ii (hG : PolyGrowth) {r : ℕ} {n : Fin r → ℕ}
   obtain ⟨m, hm⟩ := hne
   exact hm (theorem_poly_i f h hf (hG f h h0.symm) m)
 
-/-- **Corollary 1.7**: `limsup |∫_{[0,1]^n} f^m|^{1/m} > 0` for every non-zero `f ∈ ℂ[x₁,…,xₙ]`. -/
+/-- **Theorem 1.9 (iii) for the cube**: `limsup |∫_{[0,1]^n} f^m|^{1/m} > 0` for every non-zero
+`f ∈ ℂ[x₁,…,xₙ]`. -/
 theorem corollary_cubegrowth (hG : PolyGrowth) {n : ℕ} {f : MvPolynomial (Fin n) ℂ} (hf : f ≠ 0) :
     0 < limsupRoot fun m => ∫ x in Icc (0 : Fin n → ℝ) 1, evR f x ^ m := by
   have key : (fun m => ∫ x in Icc (0 : Fin n → ℝ) 1, evR f x ^ m) =

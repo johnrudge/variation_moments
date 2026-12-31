@@ -6,7 +6,7 @@ public import Problem26.Thimble.E2
 public import Problem26.ThmZ.Meas
 
 /-!
-# The thimble theorem for one piece, from the blocks S1–S4 on `Y` (paper, proof of Theorem 3.2)
+# The thimble theorem for one piece, from the blocks S1–S4 on `Y` (mass paper, proof of Theorem 4.2)
 
 Model: `Problem26/Thimble/Assembly.lean`. `etThimble_base` is the case `a = 0`, `ω = 1`;
 `etThimble_of_blocks` reduces the general case to it, with `U' = ω (U - a)`.
@@ -437,7 +437,7 @@ theorem HasThimble.affine {ν ν' : (ℂ → ℂ) → ℂ} {a ω c : ℂ} (ha : 
   · have := hR' u (right_ne_zero_of_mul hu)
     rwa [hback, ← one_mul (F u), ← sub_zero (F u)]
 
-/-- **Thimble theorem for one piece** (paper, Theorem 3.2) from the blocks. -/
+/-- **Thimble theorem for one piece** (mass paper, Theorem 4.2) from the blocks. -/
 theorem etThimble_of_blocks (h1 : EtKDFinite) (h2 : EtPush) (h3 : EtContract) (h4 : EtStokes) :
     EtThimble := by
   intro p a ω c ha hωq hω hc hcU γ₁ γ₂ hγ hKD

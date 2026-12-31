@@ -11,8 +11,9 @@ public import SemialgMoments.New.RealTopFactorialCor
 With `p_{d-2}` the homogeneous part of degree `d - 2` of `q`, the ratios
 `E(f^{2ℓ}) / (c^{2ℓ} E(R^{2ℓ}))` satisfy:
 
-* `gauss_realTop_weak` (Theorem 2.2): along a subsequence for which `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ`
-  converges weakly to `ν` (on the unit sphere), the limit is `∫ exp(2 p_{d-2}/(d c R)) dν`;
+* `gauss_realTop_weak` (the asymptotic theorem): along a subsequence for which
+  `R^{2ℓ} dσ / ∫ R^{2ℓ} dσ` converges weakly to `ν` (on the unit sphere), the limit is
+  `∫ exp(2 p_{d-2}/(d c R)) dν`;
 * `gauss_realTop_const`: limit `exp w` if `2 p_{d-2}/(d c R) = w` at all maximisers of `|R|`;
 * `gauss_realTop_gap_three` (item 1): `deg q ≤ d - 3` gives the limit `1`;
 * `gauss_realTop_real` (item 2): `p_{d-2}/c` real gives `E(f^{2ℓ}) ≠ 0` for large `ℓ`;

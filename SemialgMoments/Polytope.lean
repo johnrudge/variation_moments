@@ -755,7 +755,7 @@ theorem polytope_pullback {n k : ℕ} (V : Fin k → Finset (Fin n → ℝ)) {A 
   rw [this, evR_pull, evR_pull, evR_map_ofReal]
   ring
 
-/-- Theorem 1.8 (i) of the paper (vanishing part for polynomial data on cubes). -/
+/-- Theorem 1.9 (i) of the mass paper (vanishing part for polynomial data on cubes). -/
 def PolyI : Prop :=
   ∀ {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ), (∀ i, f i ≠ 0) →
     (∃ m₀, ∀ m ≥ m₀, polyMoment f h m = 0) → ∀ m, polyMoment f h m = 0

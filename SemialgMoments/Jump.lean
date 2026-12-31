@@ -6,7 +6,7 @@ public import SemialgMoments.PairThms
 /-!
 # Two continuations of the germ differ by elements of `π𝒫` at algebraic points
 
-(paper, Proposition 4.3, by a different argument: the jump is the residue at `w = 0` of the Mellin
+(mass paper, Lemma 5.4, by a different argument: the jump is the residue at `w = 0` of the Mellin
 transform of the difference of two thimble currents.)
 -/
 
@@ -235,7 +235,7 @@ theorem integrable_test {M : ℕ} {F G : (Fin M → ℝ) → ℂ} (hF : Geo.SA �
   integrable_pf (measurable_of_sa hF) (measurable_of_sa hG).aestronglyMeasurable hc hs.isCompact
     (fun z hz => image_eq_zero_of_notMem_tsupport hz) (hloc _ hs.isCompact hV)
 
-/-- **The jump theorem** (paper, Proposition 4.3). -/
+/-- **The jump theorem** (mass paper, Lemma 5.4). -/
 theorem jump (hn : Nice f g R) {V V' : Set ℂ} {e e' : ℂ → ℂ} (h : IsCont f g V e)
     (h' : IsCont f g V' e') {a : ℂ} (ha : a ∈ KZ.Qbar) (haV : a ∈ V) (haV' : a ∈ V') :
     piP (e a - e' a) := by

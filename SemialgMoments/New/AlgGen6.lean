@@ -107,7 +107,7 @@ theorem Phi_contPart (hn : Nice f g R) {s : ℂ} (hs : R < ‖s‖) :
 theorem locVal_subset_qbar (hf : Geo.SA ∅ f) : ∀ a ∈ locVal f, a ∈ KZ.Qbar := fun a ha =>
   mem_algebraicClosure_iff.mpr (Geo.SA.const_complex_empty_iff.mp (const_of_mem_locVal hf ha))
 
-/-- **Theorem 1 (1) for a nice pair with a meromorphic Cauchy transform.** -/
+/-- **Moments modulo `π𝒫` for a nice pair with a meromorphic Cauchy transform.** -/
 theorem mom_sub_atoms_nice (hn : Nice f g R) {r : ℂ → ℂ} {Z : Finset ℂ}
     (hZQ : ∀ a ∈ Z, a ∈ KZ.Qbar) (hr : ∀ s ∉ (Z : Set ℂ), DifferentiableAt ℂ r s)
     (hmero : ∀ a ∈ Z, MeromorphicAt r a) {R₂ : ℝ}

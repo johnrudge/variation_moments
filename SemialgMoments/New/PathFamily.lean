@@ -15,7 +15,7 @@ This file specialises it to the family `pathDomain u` (defined in `New/Transform
 * `exists_noConst_of_algebraicAtInfty`: removing the constant term.  The substitution
   `G_{f+c}(t) = (1-ct)⁻¹ G_f(t/(1-ct))` is, for `H`, the translation `H_{f+c}(s) = H_f(s-c)`.
 * `square_transcendental`: at `u = 1` the domain is the square `(-1,1)²`, where every nonconstant
-  polynomial has a transcendental moment series (Theorem 1.10(ii)).
+  polynomial has a transcendental moment series (Theorem 1.9 (ii)).
 * `tendsto_domTable_pathDomain`: the moments tend to those of the square as `u → 1⁻`.
 * `momSeries_domTable_smul`: rescaling the domain.
 * `analyticPathStatement_of_analytic_moments`: the analytic path argument, given that the moments
@@ -315,7 +315,7 @@ end Planar
 /-! ### The limiting square
 
 At `u = 1` the domain is the open square `(-1,1)²`.  Up to a null set this is the polytope
-`[-1,1]²`, so Theorem 1.10(ii) of the paper applies: every
+`[-1,1]²`, so Theorem 1.9 (ii) of the mass paper applies: every
 nonconstant polynomial has a transcendental moment series. -/
 
 theorem isPolytopeUnion_square : IsPolytopeUnion (Set.Icc (-1 : Fin 2 → ℝ) 1) := by

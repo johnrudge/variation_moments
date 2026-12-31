@@ -18,8 +18,8 @@ For a normalised moment series `G = Σ M_m t^m` (`M_0 = 1`) which is transcenden
 * Voiculescu's `S`-transform, characterised by `(G - 1) · S(G - 1) = t G`
   (`S_transcendental`; existence when `M_1 ≠ 0` in `exists_S`)
 
-are all transcendental. Applied to polynomial pairs on polytopes (Theorem 1.10(ii)) and to matrix
-ensembles (Theorem 1.12(ii)) in `prop3_3` and `prop3_3_matrix`.
+are all transcendental. Applied to polynomial pairs on polytopes (Theorem 1.9 (ii)) and to matrix
+ensembles (Theorem 1.11 (ii)) in `prop3_3` and `prop3_3_matrix`.
 -/
 
 open MeasureTheory Set Filter Problem26
@@ -264,7 +264,7 @@ theorem prop3_3 {n : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
   (normSeries_transcendental (by simpa using h0)
     (alg_ii_polytope hA f h hf ⟨0, by simpa using h0⟩)).2
 
-/-- **Proposition 3 (3)** for matrix ensembles (Theorem 1.12(ii)). -/
+/-- **Proposition 3 (3)** for matrix ensembles (Theorem 1.11 (ii)). -/
 theorem prop3_3_matrix {n k : ℕ} {A : Set (Fin n → ℝ)} (hA : IsPolytopeUnion A)
     {h : MvPolynomial (Fin n) ℂ} (hh : ∫ x in A, evR h x ≠ 0)
     (F : Matrix (Fin k) (Fin k) (MvPolynomial (Fin n) ℂ))

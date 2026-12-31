@@ -17,7 +17,7 @@ Two parts.
 * `moments_ne_zero_of_not_piP`: **the mass consequence.**  If the total mass `μ(f ≠ 0)` of a
   semialgebraic pair over `ℝ_alg` is not in `π·𝒫`, then infinitely many moments are non-zero
   (and, with `theorem_growth`, the moments grow exponentially).  This is Theorem 1.2 of the
-  paper read contrapositively, and needs no transcendence input at all.
+  mass paper read contrapositively, and needs no transcendence input at all.
 
 ## Part 2 (conditional on a geometric input that the OAI library does not provide)
 
@@ -87,7 +87,7 @@ theorem exists_galC_ne {u : ℂ} (hu : ∀ q : ℚ, u ≠ (q : ℂ)) : ∃ σ : 
 
 /-- **Mass consequence of an excluded mass.**  If the mass of `{f ≠ 0}` is not in `π·𝒫`, then
 the moments of the pair do not eventually vanish: there are infinitely many non-zero ones.
-(Theorem 1.2 of the paper, contrapositive.) -/
+(Theorem 1.2 of the mass paper, contrapositive.) -/
 theorem moments_ne_zero_of_not_piP (P : SemialgPair) (h : ¬ piP (P.mass {0}ᶜ)) :
     ∀ m₀, ∃ m ≥ m₀, P.moment m ≠ 0 := by
   intro m₀

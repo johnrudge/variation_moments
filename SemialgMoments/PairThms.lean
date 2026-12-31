@@ -284,7 +284,7 @@ theorem proposition_sharp_iff : (Real.pi : ℂ)⁻¹ ∈ Problem26.KZ.periodRing
 
 end Sharp
 
-/-! ## Theorem 1.6 over `ℝ_alg` -/
+/-! ## Theorem 1.8 over `ℝ_alg` -/
 
 /-- `limsup |M_m|^{1/m}`. -/
 def limsupRoot (M : ℕ → ℂ) : ℝ := limsup (fun m : ℕ => ‖M m‖ ^ (1 / (m : ℝ))) atTop
@@ -353,7 +353,7 @@ theorem SemialgPair.moment_bound (P : SemialgPair) :
   rw [← hm m, mul_comm]
   exact norm_moment_le hn.meas_f hn.bd hn.int_g m
 
-/-- **Theorem 1.6** for functions semialgebraic over `ℝ_alg`. -/
+/-- **Theorem 1.8** for functions semialgebraic over `ℝ_alg`. -/
 theorem theorem_growth (P : SemialgPair) :
     limsupRoot P.moment = 0 ↔ ∃ m₀, ∀ m ≥ m₀, P.moment m = 0 := by
   refine ⟨fun h => ?_, limsupRoot_eventually_zero⟩

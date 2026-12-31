@@ -4,7 +4,7 @@ public import SemialgMoments.Et
 public import OAI.NumberTheory.Transcendence.MumfordTate.KZ.GateSystem
 
 /-!
-# Étale data from a square polynomial system (paper, Proposition 2.4)
+# Étale data from a square polynomial system (mass paper, Proposition 3.3)
 
 `etOfEqns p hp`: if the vertical Jacobian of the `ℚ`-system `p` (in `n` base and `M` fibre
 variables) is non-zero at every complex zero, the zero set is the `Y` of some `EtData n (n + M)`.

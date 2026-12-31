@@ -83,8 +83,8 @@ theorem goodClass_sac : GoodClass SAC := by
     · simp only [graph, Fin.append_right]
       exact (continuous_apply m).comp_continuousOn h.2
 
-/-- **Stokes' theorem for continuous `SA Set.univ` maps of the cube** (all basis forms; paper,
-Theorem 11.1). -/
+/-- **Stokes' theorem for continuous `SA Set.univ` maps of the cube** (all basis forms; cube
+paper, Theorem 11.1). -/
 theorem stokesSA {Φ : (Fin (n + 1) → ℝ) → (Fin N → ℝ)} (hsa : SA Set.univ Φ)
     (hc : ContinuousOn Φ (S4.Cube (n + 1))) {a : (Fin N → ℝ) → ℂ} (ha : ContDiff ℝ ∞ a)
     (c : Fin n → Fin N) :

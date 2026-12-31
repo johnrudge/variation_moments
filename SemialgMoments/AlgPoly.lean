@@ -4,7 +4,7 @@ public import SemialgMoments.AlgThm
 public import SemialgMoments.PolyThms
 
 /-!
-# Theorem 1.10 (ii): transcendence of the generating function for polynomials
+# Theorem 1.9 (ii): transcendence of the generating function for polynomials
 
 `exists_qbar_point_algebraic`: specialisation to `ℚ̄` which keeps the algebraicity of a power series.
 -/
@@ -129,7 +129,7 @@ theorem exists_coeff_of_nonconst {n : ℕ} {f : MvPolynomial (Fin n) ℂ}
   · rw [h]
   · exact hcon s (Ne.symm h)
 
-/-- **Theorem 1.10 (ii).** In the situation of Theorem 1.8, if no `f_i` is constant and some moment is
+/-- **Theorem 1.9 (ii).** If no `f_i` is constant and some moment is
 non-zero, then `Σ_m M_m t^m` is transcendental over `ℂ(t)`. -/
 theorem theorem_alg_ii {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ)
     (hf : ∀ i c, f i ≠ MvPolynomial.C c) (hne : ∃ m, polyMoment f h m ≠ 0) :

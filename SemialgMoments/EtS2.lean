@@ -3,7 +3,7 @@ module
 public import SemialgMoments.EtS2Step
 
 /-!
-# S2 on `Y`: the push (paper, Proposition 3.6)
+# S2 on `Y`: the push (mass paper, Proposition 4.5)
 
 `etPush : EtPush`. The map `P` is a concatenation of `K` steps `Z ↦ σ(Z + θ h Λw(Z))`
 (`exists_step`); in the coordinate `mob c (U)` each step is `s ↦ (1 - h χ(s)) s` up to a small
@@ -155,7 +155,7 @@ theorem sa_conc {X Z : Type*} [Geo.SACoord X] [Geo.SACoord Z] {q : X → Z} {stp
     exact Geo.SA.comp (g := stp) hs (h1.prod_mk ih)
 
 set_option maxHeartbeats 1600000 in
-/-- **S2 on `Y`** (paper, Proposition 3.6). -/
+/-- **S2 on `Y`** (mass paper, Proposition 4.5). -/
 theorem etPush : EtPush := by
   intro p c hc hcq α₁ γ₁ γ₂ α₂ h1 h2 h3 h4 h5 hKD δ' hδ'
   obtain ⟨n, N, S, q, saq, cq, qm, qc, U, B, hU, hB⟩ := p
@@ -476,7 +476,7 @@ theorem etPush : EtPush := by
 
 end SemialgMoments.EtS2
 
-/-- **S2 on `Y`: the push** (paper, Proposition 3.6). -/
+/-- **S2 on `Y`: the push** (mass paper, Proposition 4.5). -/
 theorem SemialgMoments.etPush : SemialgMoments.EtPush := SemialgMoments.EtS2.etPush
 
 end

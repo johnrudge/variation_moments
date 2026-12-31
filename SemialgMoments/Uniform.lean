@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Topology.Semicontinuity.Basic
 
 /-!
-# A uniform lower bound for the growth (paper, Theorem `thm:uniform`)
+# A uniform lower bound for the growth (mass paper, Theorem `thm:uniform`)
 
 For `n`, `d` there is a `c > 0` with `limsup |∫_{[0,1]^n} f^m|^{1/m} ≥ c max |f|` for all `f` of degree
 at most `d` (`theorem_uniform`). The main step is the lower semicontinuity of

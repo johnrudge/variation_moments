@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
-# Semialgebraic pairs (paper, Definition 1.1): trusted definitions
+# Semialgebraic pairs (mass paper, Definition 1.1): trusted definitions
 
 Everything here is stated with Mathlib and the Mathlib-only file `Problem26.KZPeriods`
 (`KZ.Qbar`, `KZ.periodRing`, and `KZ.Domain`: semialgebraic sets over the real algebraic numbers in
@@ -36,7 +36,7 @@ def SemialgFun {n : ℕ} (f : (Fin n → ℝ) → ℂ) : Prop :=
     y (Fin.natAdd n 0) = (f fun i => y (Fin.castAdd 2 i)).re ∧
     y (Fin.natAdd n 1) = (f fun i => y (Fin.castAdd 2 i)).im}
 
-/-- A semialgebraic pair `(μ, f)` (paper, Definition 1.1). `ℝ⁰` is a point of mass `1`. -/
+/-- A semialgebraic pair `(μ, f)` (mass paper, Definition 1.1). `ℝ⁰` is a point of mass `1`. -/
 structure SemialgPair where
   /-- number of terms -/
   r : ℕ

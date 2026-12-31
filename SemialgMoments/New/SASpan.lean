@@ -277,7 +277,7 @@ theorem sq_mem_saSpan {d : ℕ} {z : ℂ} (hz : z ∈ saSpan d) : z ^ 2 ∈ saSp
   rw [sq]
   exact saSpan_mul_le d d (Submodule.mul_mem_mul hz hz)
 
-/-- **Corollary 10.2, first half.**  `𝒮_d ∩ π^{d+1}·𝒫 = {0}`: a `ℚ̄`-linear combination of
+/-- **Proposition 6.1 (3), first half.**  `𝒮_d ∩ π^{d+1}·𝒫 = {0}`: a `ℚ̄`-linear combination of
 absolutely convergent integrals of semialgebraic functions in at most `d` variables is never
 `π^{d+1}` times a period, unless it is zero.
 
@@ -326,7 +326,7 @@ theorem pi_pow_not_mem_saSpan (d : ℕ) : ((Real.pi : ℂ) ^ (d + 1)) ∉ saSpan
     saSpan_period_level hmem (one_mem _) (by rw [mul_one])
   exact (pow_ne_zero _ (by exact_mod_cast Real.pi_ne_zero)) h0
 
-/-- **Corollary 10.2, second half: the filtration is strict.**  `𝒮_d ⊊ 𝒮_{d+1}`. -/
+/-- **The filtration is strict** (a consequence of Proposition 6.1 (3)).  `𝒮_d ⊊ 𝒮_{d+1}`. -/
 theorem saSpan_lt (d : ℕ) : saSpan d < saSpan (d + 1) :=
   lt_of_le_of_ne (saSpan_mono (Nat.le_succ d)) fun h =>
     pi_pow_not_mem_saSpan d (h ▸ pi_pow_mem_saSpan d)

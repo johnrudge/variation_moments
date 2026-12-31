@@ -5,7 +5,7 @@ public import SemialgMoments.New.FiltVarMellinRep
 public import Mathlib.Analysis.MellinTransform
 
 /-!
-# Arithmetic variation: the analytic half of Proposition 3.2
+# Arithmetic variation: the analytic half of Proposition 4.5
 
 The truncated Mellin transform of a function with a finite log-power approximant at `0+`
 continues to `H / D₂` on `(0, ∞)` and its polar part at `w = 0` reads off the coefficients at
@@ -228,7 +228,7 @@ theorem mel_ofReal_an {g : ℝ → ℝ} {w : ℝ} (h : AnalyticAt ℝ g w) :
     AnalyticAt ℝ (fun w : ℝ => ((g w : ℝ) : ℂ)) w :=
   (Complex.ofRealCLM.analyticAt _).comp h
 
-/-- **The analytic half of Proposition 3.2.** -/
+/-- **The analytic half of Proposition 4.5.** -/
 theorem mellinSide_of_expansion (P : ℝ → ℂ) (T : Finset (ℚ × ℕ)) (a : ℚ × ℕ → ℂ) (β : ℚ)
     {η : ℝ} (hη : 0 < η) (J : ℕ) (hJ : ∀ p ∈ T, p.2 ≤ J)
     (hexp : (fun r : ℝ => P r - ∑ p ∈ T, a p * ((r ^ ((p.1 : ℚ) : ℝ) : ℝ) : ℂ) * ((Real.log r : ℝ) : ℂ) ^ p.2)

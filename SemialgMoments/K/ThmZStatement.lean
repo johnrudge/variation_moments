@@ -20,8 +20,8 @@ namespace SemialgMoments.K.ThmZ
 
 open OAI.NumberTheory.Transcendence MeasureTheory Filter Topology Set
 
-/-- **Theorem Z** (the last assertion of Theorem 6.5 of the paper), as in `Problem26.ZGen` but with
-OAI's period ring. Proved: `zGen` (`ThmZ/Main.lean`). -/
+/-- **Theorem Z** (the last assertion of Theorem 6.5 of the cube paper), as in `Problem26.ZGen` but
+with OAI's period ring. Proved: `zGen` (`ThmZ/Main.lean`). -/
 def ZGen : Prop :=
   ∀ (N : ℕ) (t : (Fin N → ℝ) → ℝ) (g : (Fin N → ℝ) → ℂ) (C w₀ : ℝ) (A : ℝ → ℂ) (L : ℂ),
     Geo.SA kk t → Geo.SA kk g → (∀ u, 0 ≤ t u ∧ t u ≤ C) → 0 < w₀ →

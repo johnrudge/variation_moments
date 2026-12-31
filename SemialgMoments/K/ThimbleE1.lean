@@ -113,7 +113,7 @@ namespace SemialgMoments.K
 
 open_orig Problem26.TameMassProof
 
-/-- **E1 (`TameMass`)** (paper, Lemma 6.3). -/
+/-- **E1 (`TameMass`)** (cube paper, Lemma 6.3). -/
 theorem tameMass : TameMass := by
   classical
   intro N F₀ g₀ ρ hF hg hFm hgm hρ hmass

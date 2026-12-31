@@ -22,7 +22,7 @@ This file settles all such sums.
   pairs over `ℝ_alg` are closed under sums and differences.
 * `not_moment_add_algebraic` — **the split case.**  If `Q` is *any* semialgebraic pair and `a` is
   a sequence of algebraic numbers whose generating function is algebraic and not rational, then
-  `Q.moment + a` is not the moment sequence of a semialgebraic pair.  Theorem 1.10(i) therefore
+  `Q.moment + a` is not the moment sequence of a semialgebraic pair.  Theorem 1.6 therefore
   does forbid the algebraic part inside a transcendental sum, as soon as the transcendental
   summand is itself a moment series.
 * `logSqrt_not_moment`: `1/(m+1) + C(2m,m)/4^m` (the series `-log(1-t)/t + 1/√(1-t)`) is not a

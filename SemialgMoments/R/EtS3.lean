@@ -43,7 +43,7 @@ lemma sa_famY {Y : Set (Fin n → ℂ)} (hY : SA Set.univ (· ∈ Y)) {f : MvPol
     · exact hlt.and (hc.comp ((sa_mob hcq).comp ((S1.sa_eval_poly hfa).comp hPx)))
     · exact hlt.and (hY.comp hPx)
 
-/-- **S3 on `Y`** (paper, Proposition 3.7). -/
+/-- **S3 on `Y`** (mass paper, Proposition 4.6). -/
 theorem etContract : EtContract := by
   intro n Y hY f hf c hc γ₁ γ₂ h1 h12 h2 he1 he2
   have hfa : ∀ d, (f.coeff d) ∈ Qb := hf

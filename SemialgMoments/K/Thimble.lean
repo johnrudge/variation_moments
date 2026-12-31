@@ -61,8 +61,8 @@ theorem HasThimble.sum {r : ℕ} {ν : Fin r → (ℂ → ℂ) → ℂ} {a ω c 
     obtain ⟨i, x, hx, he⟩ := hsupp u hu
     rw [he]; exact hR' i x hx
 
-/-- **Thimble theorem for a semialgebraic pair** (paper, Theorem 3.2). The radius `R'` only enters
-the condition on the bending parameter `c`; it is void for `c = 0`. -/
+/-- **Thimble theorem for a semialgebraic pair** (mass paper, Theorem 4.2). The radius `R'` only
+enters the condition on the bending parameter `c`; it is void for `c = 0`. -/
 theorem thimble_of_pieces (hT : EtThimble) (h1 : EtKDFinite) (hD : PieceDecomp) {N : ℕ}
     (f g : (Fin N → ℝ) → ℂ) (hf : Geo.SA kk f) (hg : Geo.SA kk g)
     (hint : ∀ m : ℕ, Integrable (fun x => f x ^ m * g x)) :

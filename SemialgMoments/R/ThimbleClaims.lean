@@ -30,12 +30,12 @@ variable {n : ℕ}
 
 /-! ## The auxiliary blocks E1 and E2 -/
 
-/-- **E1 (`TameMass`)** (paper, Lemma 6.3). An `SA Set.univ` density `g₀` pushed forward by an `SA Set.univ` map
-`F₀`, with `|F₀| ≤ ρ` on `{g₀ ≠ 0}` and finite mass over every `{|F₀| ≥ r}`, `r > 0`, has
-`|F₀|^{w₀-1} |g₀|` integrable for some `w₀ > 0`. Idea of proof: in a `Rect` chart `|F₀∘τ| ~ u^a`,
-`|g₀∘τ · Jτ| ~ u^b`; finite mass over `{|F₀| ≥ r}` forces `b_j > -1` whenever `a_j = 0`, so every
-chart integral converges for large `w₀`. (Equivalently: `r ↦ ∫_{|F₀| ≥ r} |g₀|` is a constructible
-function, hence `O(r^{-A})`.)
+/-- **E1 (`TameMass`)** (cube paper, Lemma 6.3). An `SA Set.univ` density `g₀` pushed forward by an
+`SA Set.univ` map `F₀`, with `|F₀| ≤ ρ` on `{g₀ ≠ 0}` and finite mass over every `{|F₀| ≥ r}`,
+`r > 0`, has `|F₀|^{w₀-1} |g₀|` integrable for some `w₀ > 0`. Idea of proof: in a `Rect` chart
+`|F₀∘τ| ~ u^a`, `|g₀∘τ · Jτ| ~ u^b`; finite mass over `{|F₀| ≥ r}` forces `b_j > -1` whenever
+`a_j = 0`, so every chart integral converges for large `w₀`. (Equivalently: `r ↦ ∫_{|F₀| ≥ r} |g₀|`
+is a constructible function, hence `O(r^{-A})`.)
 
 Proved: `Problem26.Thimble.tameMass`. -/
 def TameMass : Prop :=

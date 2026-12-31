@@ -7,7 +7,7 @@ public import Problem26.ThmZ.Main
 public import Problem26.ThmZ.RepMore
 
 /-!
-# Principal parts of rational germs (paper, Theorem 1.4)
+# Principal parts of rational germs (mass paper, Theorem 1.4)
 
 If `Φ` agrees near `∞` with a function `r`, holomorphic off a finite set, with principal part
 `Σ_j c_j s^{-j-1}` at `0`, then `c_0 - ν({0}) ∈ π𝒫` and `c_j ∈ π𝒫` for `j ≥ 1`.

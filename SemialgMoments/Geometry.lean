@@ -9,7 +9,7 @@ public import SemialgMoments.Pieces
 public import SemialgMoments.Assembly
 
 /-!
-# The thimble theorem (paper, Theorem 3.2), with all blocks discharged
+# The thimble theorem (mass paper, Theorem 4.2), with all blocks discharged
 -/
 
 @[expose] public section

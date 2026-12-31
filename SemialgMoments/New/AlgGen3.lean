@@ -95,7 +95,7 @@ theorem alg_sub_atomic {M : ℕ → ℂ} (S : Finset ℂ) (c : ℂ → ℂ)
 
 /-! ## The reduction -/
 
-/-- **Theorem 1 (1) follows from the case of a pair without atoms.**  If every semialgebraic pair
+/-- **Reduction to the case of a pair without atoms.**  If every semialgebraic pair
 with no atoms and with algebraic generating function has all its moments in `π𝒫`, then for every
 semialgebraic pair with algebraic generating function the atoms form a finite set `S` and
 `M_m - Σ_{a ∈ S} a^m μ({f = a}) ∈ π𝒫` for every `m`. -/

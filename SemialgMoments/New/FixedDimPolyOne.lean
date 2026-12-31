@@ -20,7 +20,7 @@ polynomial densities and polynomial observables, and asserts `M*_m ∈ π𝒮_{n
 * `fixedDimensionPoly_one`: **the case `n = 1` of `FixedDimensionPolyStatement`**, unconditionally.
 * `fixedDimensionPolyStatement_iff`: hence the second row is equivalent to its cases `n ≥ 2`.
 
-The proofs do not cut the data at a level of the observable: they reduce to Theorem 1.10 (ii)
+The proofs do not cut the data at a level of the observable: they reduce to Theorem 1.9 (ii)
 (`alg_ii_family`), which is why they give `0` and not only `π𝒮_{n-2}`.
 -/
 
@@ -146,7 +146,7 @@ theorem volume_evR_fibre {n : ℕ} {f : MvPolynomial (Fin n) ℂ}
 /-- **The fixed-dimension claim, second row, for polytope domains: `M*_m = 0` in every dimension.**
 If the transform of polynomial data on polytopes is algebraic, then every moment, after removal of
 the point masses (which come from the terms with a constant observable), vanishes.  This is
-Theorem 1.10 (ii) for sums over polytopes, combined with the removal of the atoms. -/
+Theorem 1.9 (ii) for sums over polytopes, combined with the removal of the atoms. -/
 theorem momentStar_eq_zero_of_polytopeData (P : SemialgPair) (hP : P.IsPolytopeData)
     (halg : P.AlgebraicGerm) (m : ℕ) : P.momentStar m = 0 := by
   classical

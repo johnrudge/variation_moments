@@ -7,7 +7,7 @@ public import Problem26.S1.Poly
 public import OAI.NumberTheory.Transcendence.MumfordTate.KZ.SAMeasure
 
 /-!
-# Polynomials with arbitrary complex coefficients (paper, Theorem 1.8 (i), (iii), Corollary 1.9)
+# Polynomials with arbitrary complex coefficients (mass paper, Theorem 1.9, Corollary 1.10)
 
 `theorem_poly_i`, `theorem_poly_iii`, `corollary_cube` (the unit cube case).
 -/
@@ -108,9 +108,9 @@ theorem polyPair_mass (h0 : ∀ i, f i ≠ 0) :
 
 end Pair
 
-/-! ## Theorem 1.8 (i) -/
+/-! ## Theorem 1.9 (i) -/
 
-/-- **Theorem 1.8 (i)**: if `M_m = 0` for all large `m`, then `M_m = 0` for all `m ≥ 0`. -/
+/-- **Theorem 1.9 (i)**: if `M_m = 0` for all large `m`, then `M_m = 0` for all `m ≥ 0`. -/
 theorem theorem_poly_i {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomial (Fin (n i)) ℂ)
     (hf : ∀ i, f i ≠ 0) (h0 : ∃ m₀, ∀ m ≥ m₀, polyMoment f h m = 0) :
     ∀ m, polyMoment f h m = 0 := by
@@ -152,7 +152,7 @@ theorem theorem_poly_i {r : ℕ} {n : Fin r → ℕ} (f h : ∀ i, MvPolynomial 
   · rwa [polyPair_mass _ _ _ _ hne] at h3
   · rw [← polyPair_moment _ _ hf' hh']; exact h4 j hpos
 
-/-! ## Theorem 1.8 (iii) -/
+/-! ## Theorem 1.9 (ii), linear recurrences -/
 
 theorem integrableOn_evR {n : ℕ} (p : MvPolynomial (Fin n) ℂ) :
     IntegrableOn (evR p) (Icc 0 1) :=
@@ -233,7 +233,8 @@ theorem polyL_eq_zero (hf : ∀ i c, f i ≠ MvPolynomial.C c) :
       map_smul, h1, smul_zero, zero_add, mul_right_comm, mul_comm, ← mul_assoc]
     rw [mul_assoc]; exact hL _
 
-/-- **Theorem 1.8 (iii)**, with the characteristic polynomial `Q` of the recurrence. -/
+/-- **Theorem 1.9 (ii), linear recurrences**, with the characteristic polynomial `Q` of the
+recurrence. -/
 theorem theorem_poly_iii' (hf : ∀ i c, f i ≠ MvPolynomial.C c) {Q : Polynomial ℂ} (hQ : Q ≠ 0)
     (h0 : ∃ m₀, ∀ m ≥ m₀, ∑ j ∈ Q.support, Q.coeff j * polyMoment f h (m + j) = 0) :
     ∀ m, polyMoment f h m = 0 := by
@@ -257,8 +258,9 @@ theorem theorem_poly_iii' (hf : ∀ i c, f i ≠ MvPolynomial.C c) {Q : Polynomi
   simp only [Polynomial.aeval_X] at h2
   rw [← h2]; exact h1 m
 
-/-- **Theorem 1.8 (iii)**: if no `f_i` is constant and `(M_m)` satisfies a non-trivial linear
-recurrence with constant coefficients for all large `m`, then `M_m = 0` for all `m ≥ 0`. -/
+/-- **Theorem 1.9 (ii), linear recurrences**: if no `f_i` is constant and `(M_m)` satisfies a
+non-trivial linear recurrence with constant coefficients for all large `m`, then `M_m = 0` for all
+`m ≥ 0`. -/
 theorem theorem_poly_iii (hf : ∀ i c, f i ≠ MvPolynomial.C c) {d : ℕ} (a : Fin (d + 1) → ℂ)
     (ha : a ≠ 0) (h0 : ∃ m₀, ∀ m ≥ m₀, ∑ j, a j * polyMoment f h (m + j) = 0) :
     ∀ m, polyMoment f h m = 0 := by
@@ -288,7 +290,7 @@ end polyL
 
 /-! ## The cube -/
 
-/-- **Corollary 1.9 for the unit cube**: if `∫ f^m h = 0` for all large `m`, then this holds for
+/-- **Corollary 1.10 for the unit cube**: if `∫ f^m h = 0` for all large `m`, then this holds for
 all `m ≥ 0`; in particular `∫ h = 0`. -/
 theorem corollary_cube {n : ℕ} {f : MvPolynomial (Fin n) ℂ} (hf : f ≠ 0)
     (h : MvPolynomial (Fin n) ℂ)

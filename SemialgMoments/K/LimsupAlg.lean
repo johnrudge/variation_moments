@@ -253,7 +253,7 @@ theorem exists_exc_norm_eq (hn : Nice f g R) {E : Set ℂ} {R' : ℝ}
 /-- `k` contains the absolute values of the elements of `k(i)`. -/
 theorem norm_mem_KR {z : ℂ} (hz : z ∈ Qb) : ‖z‖ ∈ KR := mem_KR.2 (Geo.SA.norm (mem_Qb.1 hz))
 
-/-- **Theorem 1.6**, last sentence: `limsup |M_m|^{1/m}` lies in `k`. -/
+/-- **Theorem 1.8**, last sentence: `limsup |M_m|^{1/m}` lies in `k`. -/
 theorem theorem_growth_algebraic (P : SemialgPair KR) : limsupRoot P.moment ∈ KR := by
   obtain ⟨M, f, g, R, hn, hm, -⟩ := P.exists_nice
   have hfun : mom f g = P.moment := funext hm

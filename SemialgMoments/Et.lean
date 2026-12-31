@@ -5,7 +5,7 @@ public import Problem26.Thimble.S2Push
 public import Problem26.ThmZ.JacSA
 
 /-!
-# Étale data: the interface for the deformation in `Y` (paper, Sections 2 and 3)
+# Étale data: the interface for the deformation in `Y` (mass paper, Sections 3 and 4)
 
 `EtData n N`: a closed `SA ∅` subset `Y ⊆ ℂ^N`, "étale over `ℂ^n`" through the coordinates
 `Z ↦ (Z (c j))_j`, presented by a retraction: `σ` is holomorphic on an open `O ⊇ Y`, maps `O` into
@@ -66,14 +66,14 @@ def D (U : MvPolynomial (Fin N) ℂ) (Z : Fin N → ℂ) : ℝ :=
     S3.Nn (fun k => ∑ j, (weight (Z (S.c j)) : ℂ) * w j * S.E j Z k) ≤ gr Z ∧
     t = ‖∑ j, (weight (Z (S.c j)) : ℂ) * w j * S.dU U j Z‖}
 
-/-- The weighted asymptotic critical values of `U` on `Y` (paper, Proposition 3.3). -/
+/-- The weighted asymptotic critical values of `U` on `Y` (mass paper, Proposition 4.3). -/
 def KD (U : MvPolynomial (Fin N) ℂ) : Set ℂ :=
   {a | ∃ z : ℕ → (Fin N → ℂ), (∀ k, z k ∈ S.Y) ∧ Tendsto (fun k => S.D U (z k)) atTop (𝓝 0) ∧
     Tendsto (fun k => ev U (z k)) atTop (𝓝 a)}
 
 end EtData
 
-/-- A cube in a smooth affine variety, with its data (paper, Proposition 2.4). -/
+/-- A cube in a smooth affine variety, with its data (mass paper, Proposition 3.3). -/
 structure Piece where
   n : ℕ
   N : ℕ
@@ -97,14 +97,14 @@ end Piece
 
 /-! ## Statements of the geometric blocks -/
 
-/-- **S1 on `Y`** (paper, Proposition 3.3). -/
+/-- **S1 on `Y`** (mass paper, Proposition 4.3). -/
 def EtKDFinite : Prop := ∀ (n N : ℕ) (S : EtData n N) (U : MvPolynomial (Fin N) ℂ), QbarCoeffs U →
   (S.KD U).Finite ∧ S.KD U ⊆ (KZ.Qbar : Set ℂ)
 
 /-- The Möbius map `s ↦ s/(1 - c s)`. It is used to bend cones, so that they avoid given points. -/
 def mob (c s : ℂ) : ℂ := s / (1 - c * s)
 
-/-- **S2 on `Y`: the push** (paper, Proposition 3.6; here for a cone bent by `mob c`). -/
+/-- **S2 on `Y`: the push** (mass paper, Proposition 4.5; here for a cone bent by `mob c`). -/
 def EtPush : Prop := ∀ (p : Piece) (c : ℂ), c ∈ KZ.Qbar →
   (∀ x ∈ cube p.n, ‖c‖ * (‖ev p.U (p.q x)‖ + 1) ≤ 1 / 2) →
   ∀ (α₁ γ₁ γ₂ α₂ : ℝ), -Real.pi < α₁ → α₁ < γ₁ → γ₁ < γ₂ → γ₂ < α₂ →
@@ -117,7 +117,7 @@ def EtPush : Prop := ∀ (p : Piece) (c : ℂ), c ∈ KZ.Qbar →
     (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ cube p.n, ‖c‖ * ‖ev p.U (P (t, x))‖ ≤ 3 / 4) ∧
     (∀ x ∈ cube p.n, mob c (ev p.U (P (1, x))) ∈ openCone γ₁ γ₂ → ‖ev p.U (P (1, x))‖ < δ)
 
-/-- **S3 in `ℂ^N`, preserving a closed `Y`** (paper, Proposition 3.7). -/
+/-- **S3 in `ℂ^N`, preserving a closed `Y`** (mass paper, Proposition 4.6). -/
 def EtContract : Prop := ∀ (N : ℕ) (Y : Set (Fin N → ℂ)), Geo.SA ∅ (· ∈ Y) →
   ∀ f : MvPolynomial (Fin N) ℂ, QbarCoeffs f → ∀ c : ℂ, c ∈ KZ.Qbar →
   ∀ γ₁ γ₂ : ℝ, -Real.pi < γ₁ → γ₁ < γ₂ → γ₂ ≤ Real.pi →
@@ -144,7 +144,7 @@ def etJac {n N : ℕ} (c : Fin n → Fin N) (U : MvPolynomial (Fin N) ℂ)
 def etFaceDet {n N : ℕ} (c : Fin n → Fin N) (P : (Fin (n + 1) → ℝ) → (Fin N → ℂ)) (t : ℝ)
     (x : Fin n → ℝ) : ℂ := faceDet (fun u j => P u (c j)) t x
 
-/-- **S4 on `Y`: Stokes** for `X(U) B dz_1 ∧ … ∧ dz_n` (paper, proof of Theorem 3.2). -/
+/-- **S4 on `Y`: Stokes** for `X(U) B dz_1 ∧ … ∧ dz_n` (mass paper, proof of Theorem 4.2). -/
 def EtStokes : Prop := ∀ (n N : ℕ) (S : EtData n N) (U B : MvPolynomial (Fin N) ℂ), QbarCoeffs U →
   QbarCoeffs B → ∀ (T : ℚ) (P : (Fin (n + 1) → ℝ) → (Fin N → ℂ)), 0 < T → Geo.SA ∅ P →
     ContinuousOn P (box n T) → (∀ u ∈ box n T, P u ∈ S.Y) →
@@ -164,7 +164,7 @@ def reg (a ω c : ℂ) (γ₁ γ₂ : ℝ) : Set ℂ := {s | mob c (ω * (s - a)
 /-- The closed version of `reg`, without the apex. -/
 def cReg (a ω c : ℂ) (γ₁ γ₂ : ℝ) : Set ℂ := {s | mob c (ω * (s - a)) ∈ closedCone γ₁ γ₂}
 
-/-- A thimble current of the functional `ν` on `reg a ω c γ₁ γ₂` (paper, Definition 3.1). -/
+/-- A thimble current of the functional `ν` on `reg a ω c γ₁ γ₂` (mass paper, Definition 4.1). -/
 def HasThimble (ν : (ℂ → ℂ) → ℂ) (a ω c : ℂ) (γ₁ γ₂ : ℝ) : Prop :=
   ∃ (N : ℕ) (F g : (Fin N → ℝ) → ℂ), Geo.SA ∅ F ∧ Geo.SA ∅ g ∧
     (∀ K, IsCompact K → K ⊆ reg a ω c γ₁ γ₂ → IntegrableOn g (F ⁻¹' K)) ∧
@@ -175,13 +175,13 @@ def HasThimble (ν : (ℂ → ℂ) → ℂ) (a ω c : ℂ) (γ₁ γ₂ : ℝ) :
 def GoodAngles (γ₁ γ₂ : ℝ) : Prop := -Real.pi < γ₁ ∧ γ₁ < γ₂ ∧ γ₂ < Real.pi ∧ γ₂ - γ₁ < Real.pi ∧
   Complex.exp (γ₁ * Complex.I) ∈ KZ.Qbar ∧ Complex.exp (γ₂ * Complex.I) ∈ KZ.Qbar
 
-/-- **Thimble theorem for one piece** (paper, Theorem 3.2). -/
+/-- **Thimble theorem for one piece** (mass paper, Theorem 4.2). -/
 def EtThimble : Prop := ∀ (p : Piece) (a ω c : ℂ), a ∈ KZ.Qbar → ω ∈ KZ.Qbar → ω ≠ 0 →
   c ∈ KZ.Qbar → (∀ x ∈ cube p.n, ‖c‖ * (‖ω * (ev p.U (p.q x) - a)‖ + 1) ≤ 1 / 2) →
   ∀ γ₁ γ₂ : ℝ, GoodAngles γ₁ γ₂ → (∀ s ∈ cReg a ω c γ₁ γ₂, s ∉ p.S.KD p.U) →
     HasThimble p.int a ω c γ₁ γ₂
 
-/-- **Decomposition into pieces** (paper, Lemma 2.3 and Proposition 2.4). -/
+/-- **Decomposition into pieces** (mass paper, Lemma 3.1 and Proposition 3.3). -/
 def PieceDecomp : Prop := ∀ (N : ℕ) (f g : (Fin N → ℝ) → ℂ), Geo.SA ∅ f → Geo.SA ∅ g →
   (∀ m : ℕ, Integrable (fun x => f x ^ m * g x)) →
   ∃ (r : ℕ) (p : Fin r → Piece), ∀ X : ℂ → ℂ, Measurable X →

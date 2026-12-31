@@ -7,7 +7,7 @@ public import Problem26.ThmZ.OneChart
 public import OAI.NumberTheory.Transcendence.MumfordTate.KZ.Cylinder
 
 /-!
-# Decomposition of a semialgebraic push-forward into pieces (paper, Lemma 2.3, Proposition 2.4)
+# Decomposition of a semialgebraic push-forward into pieces (mass paper, Lemma 3.1, Proposition 3.3)
 
 `pieceDecomp : PieceDecomp`.
 -/

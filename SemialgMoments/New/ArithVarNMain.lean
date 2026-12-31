@@ -210,7 +210,7 @@ theorem eventually_nhdsNE_germ {a : ℂ} {P : ℂ → Prop} (h : ∀ᶠ t in �
   filter_upwards [h2, self_mem_nhdsWithin] with t ht hta
   filter_upwards [ht, continuousAt_id.eventually_ne hta] with z hz hza using hz hza
 
-/-- **`VarInclusion n` from the four classical inputs** (paper, Theorem 4.x): rectilinearisation
+/-- **`VarInclusion n` from the four classical inputs** (paper, Theorem 5.2 (2)): rectilinearisation
 and Lemma lift (`LiftHyp n`), local triviality of the period local system (`LocSysHyp`), the Leray
 residue formula (`LerayHyp`) and the transport along the ray (`TransportHyp n`). -/
 theorem varInclusion_of_hyps {n : ℕ} (hL : LiftHyp n)

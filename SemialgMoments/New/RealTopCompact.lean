@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Prokhorov
 public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
 /-!
-# Removing the weak-convergence hypothesis from Theorem 1.2
+# Removing the weak-convergence hypothesis from the asymptotic theorem
 
 `RealTopLimits.tendsto_of_weak` and `factorial_realTop_weak` take the weak convergence of the
 normalised measures `|P|^{2ℓ} dμ / ∫ |P|^{2ℓ} dμ` as a hypothesis.  On a compact space that

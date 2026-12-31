@@ -35,7 +35,7 @@ lemma measurable_Gp {m h : BoxSpace N → ℝ} (hm : SA kk m) (hh : SA kk h) :
   rw [this]
   exact (sa_measurable (sa_Gs hm hh)).comp (KZ.splitCoords N k).symm.measurable
 
-/-- **`LogPeriodClaim` holds** (paper, Lemma 7.4). -/
+/-- **`LogPeriodClaim` holds** (cube paper, Lemma 7.4). -/
 theorem logPeriodClaim : LogPeriodClaim := by
   intro N k m h hm hh hpos hi
   have hint : Integrable (Gp (k := k) m h) ((volume : Measure (BoxSpace N)).prod volume) := by

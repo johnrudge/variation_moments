@@ -62,7 +62,7 @@ theorem sa_conc {X Z : Type*} [Geo.SACoord X] [Geo.SACoord Z] {q : X → Z} {stp
     exact Geo.SA.comp (g := stp) hs (h1.prod_mk ih)
 
 set_option maxHeartbeats 1600000 in
-/-- **S2 on `Y`** (paper, Proposition 3.6). -/
+/-- **S2 on `Y`** (mass paper, Proposition 4.5). -/
 theorem etPush : EtPush := by
   intro p c hc hcq α₁ γ₁ γ₂ α₂ h1 h2 h3 h4 h5 hKD δ' hδ'
   obtain ⟨n, N, S, q, saq, cq, qm, qc, U, B, hU, hB⟩ := p
@@ -383,7 +383,7 @@ theorem etPush : EtPush := by
 
 end SemialgMoments.K.EtS2
 
-/-- **S2 on `Y`: the push** (paper, Proposition 3.6). -/
+/-- **S2 on `Y`: the push** (mass paper, Proposition 4.5). -/
 theorem SemialgMoments.K.etPush : SemialgMoments.K.EtPush := SemialgMoments.K.EtS2.etPush
 
 end
